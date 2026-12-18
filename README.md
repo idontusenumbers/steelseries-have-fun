@@ -86,7 +86,7 @@ scripts/import-rivalcfg.py /path/to/rivalcfg
   sidebar; unplugged ones are listed greyed out, with ✕ to forget them). Mice with a serial number
   are remembered by it. Mice without one, like the Rival 3, are remembered per model, on any port:
   with one such mouse it just works; when it could be one of several (two identical mice), its
-  panel asks "Which mouse is this?". Right-click a mouse to name it ("Daily", "Spare").
+  panel asks "Which mouse is this?". Name a mouse ("Daily", "Spare") in the Name field at the top of its panel.
   The orange dot in the sidebar means the settings shown haven't been applied yet.
 - **Presets** (toolbar): save the current settings under a name, then load them onto any mouse
   of the same model and press Apply.

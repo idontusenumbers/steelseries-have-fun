@@ -46,6 +46,7 @@ struct DeviceDetailView: View {
     var body: some View {
         Form {
             Section {
+                MouseNameField(device: device)
                 LabeledContent("Model", value: device.profile.name)
                 LabeledContent("Product ID", value: String(format: "0x%04X", device.productID))
                 LabeledContent("Firmware", value: device.firmwareDescription)
@@ -630,5 +631,35 @@ private struct IdentityPrompt: View {
         if let nickname = saved.nickname { return nickname }
         guard let date = saved.lastApplied else { return saved.name }
         return "\(saved.name), set \(date.formatted(.relative(presentation: .named)))"
+    }
+}
+
+/// The mouse's name, saved when you press Return or leave the field. Empty means the model name.
+private struct MouseNameField: View {
+    @Environment(AppModel.self) private var model
+    let device: MouseDevice
+    @State private var text = ""
+    @FocusState private var focused: Bool
+
+    var body: some View {
+        TextField("Name", text: $text, prompt: Text(device.displayName))
+            .focused($focused)
+            .onSubmit(commit)
+            .onChange(of: focused) { _, isFocused in if !isFocused { commit() } }
+            .onAppear { text = model.record(for: device)?.nickname ?? "" }
+            .onChange(of: model.record(for: device)?.nickname) { _, name in
+                if !focused { text = name ?? "" }
+            }
+            .help("A name like \"Daily\" or \"Spare\", shown in the sidebar and used to tell identical mice apart")
+    }
+
+    private func commit() {
+        let name = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard name != (model.record(for: device)?.nickname ?? "") else { return }
+        if name.isEmpty {
+            if let key = model.record(for: device)?.key { model.rename(savedKey: key, to: "") }
+        } else {
+            model.rename(device, to: name)
+        }
     }
 }
