@@ -1,8 +1,12 @@
 import SwiftUI
+import Sparkle
 
 @main
 struct SteelSeriesHaveFunApp: App {
     @State private var model = AppModel()
+    /// Sparkle: checks the GitHub Releases feed daily and offers updates.
+    private let updater = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: nil,
+                                                       userDriverDelegate: nil)
     @AppStorage("showOutputLog") private var showOutputLog = false
 
     var body: some Scene {
@@ -24,6 +28,9 @@ struct SteelSeriesHaveFunApp: App {
         .commands {
             CommandGroup(replacing: .appInfo) {
                 Button("About SteelSeries Have Fun") { showAbout() }
+            }
+            CommandGroup(after: .appInfo) {
+                Button("Check for Updates…") { updater.checkForUpdates(nil) }
             }
             // One main window: no File › New items.
             CommandGroup(replacing: .newItem) {}
