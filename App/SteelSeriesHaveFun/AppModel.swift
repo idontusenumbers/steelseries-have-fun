@@ -15,11 +15,13 @@ final class AppModel {
     var lastError: String?
     var isBusy = false
 
-    /// Off by default and never persisted: every launch starts in dry-run mode.
-    var liveWritesEnabled = false
+    /// Debug option (View › Dry Run): log the bytes instead of sending them. Off by default.
+    var dryRun = UserDefaults.standard.bool(forKey: "dryRun") {
+        didSet { UserDefaults.standard.set(dryRun, forKey: "dryRun") }
+    }
     private let dryRunTransport = DryRunTransport()
     private let liveTransport = IOHIDTransport()
-    var transport: any HIDTransport { liveWritesEnabled ? liveTransport : dryRunTransport }
+    var transport: any HIDTransport { dryRun ? dryRunTransport : liveTransport }
     private let store = SettingsStore()
     private let presetStore = PresetStore()
     var presets: [Preset] = []

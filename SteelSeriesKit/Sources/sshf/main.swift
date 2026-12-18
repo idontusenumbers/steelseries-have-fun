@@ -109,6 +109,14 @@ case "save":
     let device = targetDevice(args)
     do { sendOrPrint(try CommandEncoder(model: device.model).save(), to: device, args: args) } catch { fail("\(error)") }
 
+case "show":
+    // Prints what the app has recorded for each connected mouse (read-only).
+    guard let defaults = UserDefaults(suiteName: "net.idontusenumbers.SteelSeriesHaveFun") else { fail("no defaults") }
+    for device in DeviceMonitor.connectedDevices() {
+        let saved = SettingsStore(defaults: defaults).load(for: device)
+        print("\(device.persistenceKey): \(saved.map { "\($0)" } ?? "nothing recorded")")
+    }
+
 case "remember":
     // Records settings already on the mouse in the app's store (no write to the mouse).
     // sshf remember --location <hex> --cpi 400,1200,3200 --active 1 --polling 500 --logo FF0000

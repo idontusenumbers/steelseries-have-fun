@@ -6,6 +6,7 @@ struct SteelSeriesHaveFunApp: App {
     @AppStorage("showOutputLog") private var showOutputLog = false
 
     var body: some Scene {
+        @Bindable var model = model
         Window("Steel Series Have Fun", id: "main") {
             ContentView()
                 .environment(model)
@@ -16,6 +17,7 @@ struct SteelSeriesHaveFunApp: App {
             CommandGroup(after: .sidebar) {
                 Toggle("Show Output Log", isOn: $showOutputLog)
                     .keyboardShortcut("l", modifiers: [.command, .option])
+                Toggle("Dry Run (Don't Send to Mouse)", isOn: $model.dryRun)
             }
         }
     }
