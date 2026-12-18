@@ -111,7 +111,6 @@ struct DeviceRow: View {
                     .rotationEffect(.degrees(isActive ? sin(t * 40) * 25 : 0))
                     .offset(x: isActive ? sin(t * 27) * 2 : 0)
                     .scaleEffect(isActive ? 1.2 : 1)
-                    .foregroundStyle(isActive && !isSelected ? Color.accentColor : .primary)
             }
             VStack(alignment: .leading) {
                 Text(label)
