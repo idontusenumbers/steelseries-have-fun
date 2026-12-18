@@ -35,6 +35,10 @@ final class AppModel {
     /// Sidebar/menu name: the user's name for the mouse, or its model name.
     func label(for device: MouseDevice) -> String { record(for: device)?.nickname ?? device.displayName }
 
+    /// A Mouse-menu command for the selected mouse's panel to carry out (it owns the
+    /// untested-model confirmation), then clear.
+    enum MenuRequest: Equatable { case apply, save, saveToAll, reset }
+    var menuRequest: MenuRequest?
     var log: [TransportLogEntry] = []
     var lastError: String?
     var isBusy = false

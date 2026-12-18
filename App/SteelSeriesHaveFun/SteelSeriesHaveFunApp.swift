@@ -25,6 +25,14 @@ struct SteelSeriesHaveFunApp: App {
             CommandGroup(replacing: .appInfo) {
                 Button("About SteelSeries Have Fun") { showAbout() }
             }
+            // One main window: no File › New items.
+            CommandGroup(replacing: .newItem) {}
+            // There's no help book; point at the README instead.
+            CommandGroup(replacing: .help) {
+                Link("SteelSeries Have Fun on GitHub",
+                     destination: URL(string: "https://github.com/idontusenumbers/steelseries-have-fun#readme")!)
+            }
+            SidebarCommands()
             MouseCommands(model: model)
             CommandGroup(after: .sidebar) {
                 Toggle("Show Output Log", isOn: $showOutputLog)
@@ -60,6 +68,20 @@ struct MouseCommands: Commands {
 
     var body: some Commands {
         CommandMenu("Mouse") {
+            let device = model.selectedDevice
+            Button("Apply") { model.menuRequest = .apply }
+                .keyboardShortcut(.return, modifiers: .command)
+                .disabled(device == nil)
+            Button("Save to Mouse") { model.menuRequest = .save }
+                .keyboardShortcut("s", modifiers: .command)
+                .disabled(device.map { !model.canSave($0) || $0.profile.saveCommand == nil } ?? true)
+            Button("Apply and Save to All \(device?.profile.name ?? "") Mice") { model.menuRequest = .saveToAll }
+                .disabled(device.map { d in model.devices.filter { $0.profile.key == d.profile.key }.count < 2
+                    || d.profile.saveCommand == nil } ?? true)
+            Divider()
+            Button("Reset to Defaults") { model.menuRequest = .reset }
+                .disabled(device == nil)
+            Divider()
             Button("Measure CPI…") {
                 if let id = model.selection { openWindow(id: "measure", value: id) }
             }

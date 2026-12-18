@@ -98,6 +98,16 @@ struct DeviceDetailView: View {
             }
         }
         .formStyle(.grouped)
+        .onChange(of: model.menuRequest) { _, request in
+            guard let request else { return }
+            model.menuRequest = nil
+            switch request {
+            case .apply: send(.apply)
+            case .save: if model.canSave(device) { send(.save) }
+            case .saveToAll: send(.saveTo(sameModelMice))
+            case .reset: model.resetToDefaults(device)
+            }
+        }
         .navigationTitle(model.label(for: device))
         .toolbar {
             ToolbarItemGroup {
