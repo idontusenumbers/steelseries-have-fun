@@ -4,9 +4,9 @@
 part of SteelSeries GG: CPI stages, polling rate and lighting, saved to the mouse's onboard memory.
 No background service and nothing that runs at login: the settings live on the mouse.
 
-> **Status: dry run.** The app finds connected mice and builds the exact HID reports, but it
-> **sends nothing to the hardware** yet. Apply and Save only log the bytes in the window.
-> A real transport will be added once it has been tested on a spare mouse.
+> **Status: early testing.** The app starts in dry-run mode: Apply and Save only log the bytes.
+> The ⚡ **Live writes** toolbar switch (asks for confirmation, off again at every launch) sends
+> them to the mouse through `IOHIDTransport`. So far one CPI command has been tested on real hardware.
 
 ![Dry-run window](docs/screenshots/dry-run-cpi.jpg)
 
@@ -43,6 +43,20 @@ cd SteelSeriesKit && swift test
 ```
 
 The app lands in `build/DerivedData/Build/Products/Debug/Steel Series Have Fun.app`.
+
+## Command-line tool
+
+`sshf` (in the package) lists mice and sends a CPI command for testing. It prints the report and
+sends nothing unless `--live` is given, and only if exactly one supported mouse is connected at
+the given USB location:
+
+```bash
+cd SteelSeriesKit && swift run sshf list
+```
+
+```bash
+cd SteelSeriesKit && swift run sshf cpi 800,1600 --active 1 --location 0x03124440
+```
 
 ## Credits
 

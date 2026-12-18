@@ -8,7 +8,7 @@ struct LogView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
-                Text(model.transport.isDryRun ? "Output reports (not sent)" : "Output reports")
+                Text(model.transport.isDryRun ? "Output reports (dry run: not sent)" : "Output reports (live)")
                     .font(.headline)
                 Spacer()
                 Button("Copy") {

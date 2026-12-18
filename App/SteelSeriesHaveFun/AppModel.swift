@@ -15,13 +15,15 @@ final class AppModel {
     var lastError: String?
     var isBusy = false
 
-    let transport: any HIDTransport
+    /// Off by default and never persisted: every launch starts in dry-run mode.
+    var liveWritesEnabled = false
+    private let dryRunTransport = DryRunTransport()
+    private let liveTransport = IOHIDTransport()
+    var transport: any HIDTransport { liveWritesEnabled ? liveTransport : dryRunTransport }
     private let store = SettingsStore()
     private let monitor = DeviceMonitor()
 
     init() {
-        let transport = DryRunTransport()
-        self.transport = transport
         monitor.onChange = { [weak self] devices in self?.devicesChanged(devices) }
         monitor.start()
         devicesChanged(monitor.devices)
@@ -76,7 +78,7 @@ final class AppModel {
         try await transport.send(command, to: device)
         log.append(TransportLogEntry(
             device: device.displayName,
-            label: command.label,
+            label: (transport.isDryRun ? "" : "SENT · ") + command.label,
             report: paddedReport(command.payload, length: device.model.outputReportLength)
         ))
     }
