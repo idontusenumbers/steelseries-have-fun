@@ -1,4 +1,6 @@
-# SteelSeries Have Fun
+<p align="center"><img src="design/app-icon/icon_256.png" width="128" height="128" alt="SteelSeries Have Fun icon"></p>
+
+<h1 align="center">SteelSeries Have Fun</h1>
 
 Vibe coded with Claude
 
