@@ -50,13 +50,8 @@ struct DeviceDetailView: View {
                 LabeledContent("Product ID", value: String(format: "0x%04X", device.productID))
                 LabeledContent("Firmware", value: device.firmwareDescription)
                 LabeledContent("USB location", value: device.locationDescription)
-                if device.storageKey == nil {
-                    Label {
-                        Text("This mouse has no serial number, so the app forgets its settings when it's unplugged or the app quits. Mice can't report their settings, so the values shown may not match the mouse until you press Apply.")
-                    } icon: {
-                        Image(systemName: "info.circle").foregroundStyle(.secondary)
-                    }
-                    .font(.callout)
+                if let keys = model.pendingIdentity[device.id] {
+                    IdentityPrompt(device: device, keys: keys)
                 } else if model.neverApplied.contains(device.id) {
                     Label {
                         Text("Not set by this app yet. Mice can't report their settings, so the values shown may not match the mouse. Press Apply to be sure.")
@@ -604,5 +599,36 @@ extension RGB {
         let ns = NSColor(color).usingColorSpace(.sRGB) ?? .black
         func byte(_ v: CGFloat) -> UInt8 { UInt8((min(max(v, 0), 1) * 255).rounded()) }
         self.init(red: byte(ns.redComponent), green: byte(ns.greenComponent), blue: byte(ns.blueComponent))
+    }
+}
+
+/// Asks which remembered mouse a newly connected one is, when it could be several.
+private struct IdentityPrompt: View {
+    @Environment(AppModel.self) private var model
+    let device: MouseDevice
+    let keys: [String]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label("Which mouse is this?", systemImage: "questionmark.circle")
+                .font(.headline)
+            Text("This \(device.profile.name) has no serial number, and the app remembers more than one. Move it and watch which sidebar icon jiggles.")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+            HStack {
+                ForEach(keys, id: \.self) { key in
+                    if let saved = model.savedMouse(key) {
+                        Button(title(for: saved)) { model.identify(device, as: key) }
+                    }
+                }
+                Button("New Mouse") { model.identify(device, as: nil) }
+            }
+        }
+    }
+
+    private func title(for saved: SavedMouse) -> String {
+        if let nickname = saved.nickname { return nickname }
+        guard let date = saved.lastApplied else { return saved.name }
+        return "\(saved.name), set \(date.formatted(.relative(presentation: .named)))"
     }
 }

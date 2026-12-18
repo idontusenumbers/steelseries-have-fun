@@ -10,7 +10,6 @@ import SteelSeriesKit
 //        values as rivalcfg takes them: 800,1600 / 1000 / steady / #ff0000 / off / rgbgradient(...)
 //   sshf save --location <hex> [--live]
 //   sshf show                                  what the app has recorded for each connected mouse
-//   sshf remember --location <hex> <setting>=<value> ...   record values already on a mouse
 //        (writes only the app's own settings, never the mouse)
 
 func fail(_ message: String) -> Never {
@@ -123,25 +122,14 @@ case "read-feature":
 
 case "show":
     guard let appDefaults else { fail("no defaults") }
-    for device in DeviceMonitor.connectedDevices() {
-        let saved = SettingsStore(defaults: appDefaults).load(for: device)
-        print("\(device.storageKey ?? "\(device.id) (no serial number, not stored)"): \(saved.map { "\($0.values)" } ?? "nothing recorded")")
+    let store = SettingsStore(defaults: appDefaults)
+    let mice = store.savedMice()
+    if mice.isEmpty { print("no remembered mice") }
+    for mouse in mice {
+        let values = store.load(key: mouse.key).map { "\($0.values)" } ?? "nothing recorded"
+        print("\(mouse.label) [\(mouse.profileKey)\(mouse.serialNumber.map { ", serial \($0)" } ?? "")]: \(values)")
     }
-
-case "remember":
-    guard let appDefaults else { fail("no defaults") }
-    let device = targetDevice(args)
-    var settings = SettingsStore(defaults: appDefaults).load(for: device) ?? .initial(for: device.profile)
-    for pair in args.dropFirst() where pair.contains("=") && !pair.hasPrefix("-") {
-        let parts = pair.split(separator: "=", maxSplits: 1).map(String.init)
-        guard let spec = device.profile.setting(named: parts[0]) else { fail("no setting '\(parts[0])'") }
-        settings[spec.name] = parse(parts[1], for: spec, active: value(after: "--active", in: args).flatMap(Int.init))
-    }
-    do { _ = try settings.commands(for: device.profile) } catch { fail("invalid settings: \(error)") }
-    SettingsStore(defaults: appDefaults).save(settings, for: device)
-    guard let key = device.storageKey else { fail("This mouse has no serial number, so its settings can't be remembered.") }
-    print("remembered for \(key): \(settings.values)")
 
 default:
-    print("usage: sshf list | models | settings | set | save | show | remember  (see the comment at the top of main.swift)")
+    print("usage: sshf list | models | settings | set | save | show  (see the comment at the top of main.swift)")
 }

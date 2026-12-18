@@ -5,6 +5,18 @@ struct ContentView: View {
     @Environment(AppModel.self) private var model
     @AppStorage("showOutputLog") private var showOutputLog = false
 
+    enum RenameTarget: Identifiable {
+        case device(MouseDevice), saved(String)
+        var id: String {
+            switch self {
+            case .device(let device): "device:" + device.id
+            case .saved(let key): "saved:" + key
+            }
+        }
+    }
+    @State private var renaming: RenameTarget?
+    @State private var renameText = ""
+
     var body: some View {
         @Bindable var model = model
         VStack(spacing: 0) {
@@ -19,8 +31,12 @@ struct ContentView: View {
                                       isSelected: model.selection == device.id)
                                 .tag(device.id)
                                 .contextMenu {
-                                    if model.hasSavedSettings(device), let key = device.storageKey {
-                                        Button("Forget Saved Settings") { model.forget(key: key) }
+                                    Button("Name This Mouse…") {
+                                        renameText = model.record(for: device)?.nickname ?? ""
+                                        renaming = .device(device)
+                                    }
+                                    if let record = model.record(for: device) {
+                                        Button("Forget This Mouse") { model.forget(key: record.key) }
                                     }
                                 }
                         }
@@ -31,6 +47,10 @@ struct ContentView: View {
                                 SavedMouseRow(saved: saved) { model.forget(key: saved.key) }
                                     .selectionDisabled()
                                     .contextMenu {
+                                        Button("Name This Mouse…") {
+                                            renameText = saved.nickname ?? ""
+                                            renaming = .saved(saved.key)
+                                        }
                                         Button("Forget This Mouse") { model.forget(key: saved.key) }
                                     }
                             }
@@ -75,6 +95,20 @@ struct ContentView: View {
                     }
                 }
             }
+        }
+        .alert("Name This Mouse", isPresented: Binding(
+            get: { renaming != nil }, set: { if !$0 { renaming = nil } }
+        ), presenting: renaming) { target in
+            TextField("Name", text: $renameText)
+            Button("Save") {
+                switch target {
+                case .device(let device): model.rename(device, to: renameText)
+                case .saved(let key): model.rename(savedKey: key, to: renameText)
+                }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: { _ in
+            Text("For example \"Daily\" or \"Spare\". The name is shown in the sidebar and used to tell identical mice apart when they're plugged back in.")
         }
         .toolbar {
             if model.dryRun {
@@ -158,7 +192,7 @@ struct SavedMouseRow: View {
         HStack {
             Image(systemName: "computermouse")
             VStack(alignment: .leading) {
-                Text(saved.name)
+                Text(saved.label)
                 if let serial = saved.serialNumber {
                     Text("Serial \(serial)").font(.caption)
                 }

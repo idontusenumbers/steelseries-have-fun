@@ -12,24 +12,29 @@ final class AppModel {
     var settings: [String: DeviceSettings] = [:]
     /// Last-applied settings per device, so the UI can show unapplied changes.
     private(set) var applied: [String: DeviceSettings] = [:]
-    /// Mice this app has never sent settings to (their values are a guess).
+    /// Mice with no remembered record (their values are a guess).
     private(set) var neverApplied: Set<String> = []
     /// Mice applied to since they were plugged in. Save to Mouse needs an Apply first.
     private(set) var appliedThisSession: Set<String> = []
-    /// Every mouse with remembered settings, connected or not.
+    /// Every remembered mouse, connected or not.
     private(set) var savedMice: [SavedMouse] = []
+    /// Which remembered record each connected mouse uses (for this connection).
+    private(set) var recordKeys: [String: String] = [:]
+    /// Connected mice that could be one of several remembered mice: the record keys to ask about.
+    private(set) var pendingIdentity: [String: [String]] = [:]
+
     /// Remembered mice that aren't plugged in (shown greyed out).
     var disconnectedSavedMice: [SavedMouse] {
-        let connected = Set(devices.compactMap(\.storageKey))
-        return savedMice.filter { !connected.contains($0.key) }
+        let inUse = Set(recordKeys.values)
+        return savedMice.filter { !inUse.contains($0.key) }
     }
-    func hasSavedSettings(_ device: MouseDevice) -> Bool {
-        guard let key = device.storageKey else { return false }
-        return savedMice.contains { $0.key == key }
-    }
+    func hasSavedSettings(_ device: MouseDevice) -> Bool { recordKeys[device.id] != nil }
+    func savedMouse(_ key: String) -> SavedMouse? { savedMice.first { $0.key == key } }
+    func record(for device: MouseDevice) -> SavedMouse? { recordKeys[device.id].flatMap(savedMouse) }
 
-    /// Sidebar/menu name. Identical mice share it; the activity highlight tells them apart.
-    func label(for device: MouseDevice) -> String { device.displayName }
+    /// Sidebar/menu name: the user's name for the mouse, or its model name.
+    func label(for device: MouseDevice) -> String { record(for: device)?.nickname ?? device.displayName }
+
     var log: [TransportLogEntry] = []
     var lastError: String?
     var isBusy = false
@@ -72,32 +77,94 @@ final class AppModel {
 
     private func devicesChanged(_ newDevices: [MouseDevice]) {
         devices = newDevices
-        appliedThisSession.formIntersection(newDevices.map(\.id))
+        let ids = Set(newDevices.map(\.id))
+        appliedThisSession.formIntersection(ids)
+        recordKeys = recordKeys.filter { ids.contains($0.key) }
+        pendingIdentity = pendingIdentity.filter { ids.contains($0.key) }
+        for id in settings.keys where !ids.contains(id) {
+            settings[id] = nil
+            applied[id] = nil
+        }
+        savedMice = store.savedMice()
         for device in newDevices where settings[device.id] == nil {
-            // Mice can't report their settings. For one the app hasn't set yet, the starting
-            // values are the best guess of what's on it, so they count as applied: the orange
-            // dot only appears once something is changed.
-            let saved = store.load(for: device)
-            let current = saved ?? .initial(for: device.profile)
-            settings[device.id] = current
-            applied[device.id] = current
-            if saved == nil { neverApplied.insert(device.id) }
+            // Mice can't report their settings. The starting values are the best guess of what's
+            // on the mouse, so they count as applied: the orange dot only appears after an edit.
+            let sameModel = newDevices.filter { $0.serialNumber == nil && $0.profile.key == device.profile.key }.count
+            switch MouseMatcher.match(device, records: savedMice, inUse: Set(recordKeys.values),
+                                      sameModelConnected: sameModel) {
+            case .record(let key):
+                use(key, for: device)
+            case .ask(let keys):
+                pendingIdentity[device.id] = keys
+                startFresh(device)
+            case .new:
+                startFresh(device)
+            }
         }
         if selection == nil || !devices.contains(where: { $0.id == selection }) {
             selection = devices.first?.id
         }
+    }
+
+    private func use(_ key: String, for device: MouseDevice) {
+        let values = store.load(key: key) ?? .initial(for: device.profile)
+        recordKeys[device.id] = key
+        settings[device.id] = values
+        applied[device.id] = values
+        neverApplied.remove(device.id)
+        pendingIdentity[device.id] = nil
+    }
+
+    private func startFresh(_ device: MouseDevice) {
+        let values = DeviceSettings.initial(for: device.profile)
+        settings[device.id] = values
+        applied[device.id] = values
+        neverApplied.insert(device.id)
+    }
+
+    /// The user's answer to "Which mouse is this?": a remembered record, or nil for a new mouse.
+    func identify(_ device: MouseDevice, as key: String?) {
+        if let key {
+            use(key, for: device)
+            // Another connected mouse that was waiting on the same record can't be this one.
+            for (id, keys) in pendingIdentity where keys.contains(key) {
+                let rest = keys.filter { $0 != key }
+                pendingIdentity[id] = rest.isEmpty ? nil : rest
+            }
+        } else {
+            pendingIdentity[device.id] = nil
+        }
+    }
+
+    /// Names a connected mouse, remembering it (with its applied settings) if it wasn't yet.
+    func rename(_ device: MouseDevice, to name: String) {
+        let key = recordKeys[device.id] ?? device.storageKey ?? SavedMouse.newKey()
+        if store.load(key: key) == nil, let values = applied[device.id] {
+            store.save(values, key: key, for: device)
+        }
+        recordKeys[device.id] = key
+        pendingIdentity[device.id] = nil
+        neverApplied.remove(device.id)
+        store.setNickname(name, key: key)
         savedMice = store.savedMice()
     }
 
-    /// Forgets the app's remembered settings for a mouse (by storage key). Nothing is sent to it.
+    func rename(savedKey key: String, to name: String) {
+        store.setNickname(name, key: key)
+        savedMice = store.savedMice()
+    }
+
+    /// Forgets a remembered mouse. Nothing is sent to any mouse.
     func forget(key: String) {
         store.remove(key: key)
         savedMice = store.savedMice()
-        if let device = devices.first(where: { $0.storageKey == key }) {
-            let initial = DeviceSettings.initial(for: device.profile)
-            settings[device.id] = initial
-            applied[device.id] = initial
-            neverApplied.insert(device.id)
+        for (id, recordKey) in recordKeys where recordKey == key {
+            recordKeys[id] = nil
+            neverApplied.insert(id)
+        }
+        for (id, keys) in pendingIdentity where keys.contains(key) {
+            let rest = keys.filter { $0 != key }
+            pendingIdentity[id] = rest.isEmpty ? nil : rest
         }
     }
 
@@ -164,7 +231,10 @@ final class AppModel {
             self.applied[device.id] = current
             self.neverApplied.remove(device.id)
             self.appliedThisSession.insert(device.id)
-            self.store.save(current, for: device)
+            let key = self.recordKeys[device.id] ?? device.storageKey ?? SavedMouse.newKey()
+            self.recordKeys[device.id] = key
+            self.pendingIdentity[device.id] = nil
+            self.store.save(current, key: key, for: device)
             self.savedMice = self.store.savedMice()
         }
     }

@@ -82,9 +82,11 @@ scripts/import-rivalcfg.py /path/to/rivalcfg
 
 - **Apply** sends every setting shown to the selected mouse.
   **Save to Mouse** stores them in the mouse's onboard memory so they survive unplugging.
-  The mouse can't report its settings back, so the app remembers what it last applied, keyed by the
-  mouse's serial number (✓ in the sidebar; unplugged ones are listed greyed out, with ✕ to forget
-  them). Mice without a serial number, like the Rival 3, are only remembered while plugged in.
+  The mouse can't report its settings back, so the app remembers what it last applied (✓ in the
+  sidebar; unplugged ones are listed greyed out, with ✕ to forget them). Mice with a serial number
+  are remembered by it. Mice without one, like the Rival 3, are remembered per model, on any port:
+  with one such mouse it just works; when it could be one of several (two identical mice), its
+  panel asks "Which mouse is this?". Right-click a mouse to name it ("Daily", "Spare").
   The orange dot in the sidebar means the settings shown haven't been applied yet.
 - **Presets** (toolbar): save the current settings under a name, then load them onto any mouse
   of the same model and press Apply.
@@ -165,7 +167,7 @@ cd SteelSeriesKit && swift run sshf set sensitivity 800,1600 --active 1 --locati
 ```
 
 Also: `models` (every supported model), `settings` (a mouse's settings), `save`, `show` (what the
-app has recorded per mouse) and `remember` (record settings that are already on a mouse).
+app has recorded per mouse).
 
 ## Credits and acknowledgements
 
