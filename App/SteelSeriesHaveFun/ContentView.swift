@@ -11,7 +11,8 @@ struct ContentView: View {
             NavigationSplitView {
                 List(model.devices, selection: $model.selection) { device in
                     DeviceRow(device: device, hasChanges: model.hasUnappliedChanges(device),
-                              isActive: model.activeDevices.contains(device.id))
+                              isActive: model.activeDevices.contains(device.id),
+                              isSelected: model.selection == device.id)
                         .tag(device.id)
                 }
                 .navigationSplitViewColumnWidth(min: 200, ideal: 240)
@@ -73,12 +74,16 @@ struct DeviceRow: View {
     let hasChanges: Bool
     /// The mouse is moving or clicking right now.
     let isActive: Bool
+    /// Selected rows already use the accent (or gray) background, so their highlight is white.
+    let isSelected: Bool
+
+    private var highlight: Color { isSelected ? .white : .accentColor }
 
     var body: some View {
         HStack {
             Image(systemName: "computermouse.fill")
                 .symbolEffect(.bounce, value: isActive)
-                .foregroundStyle(isActive ? Color.accentColor : .primary)
+                .foregroundStyle(isActive && !isSelected ? Color.accentColor : .primary)
             VStack(alignment: .leading) {
                 Text(device.displayName)
                 Text("PID \(String(format: "0x%04X", device.productID)) · \(device.locationDescription)")
@@ -99,7 +104,7 @@ struct DeviceRow: View {
         .padding(.vertical, 2)
         .background {
             RoundedRectangle(cornerRadius: 6)
-                .fill(Color.accentColor.opacity(isActive ? 0.35 : 0))
+                .fill(highlight.opacity(isActive ? (isSelected ? 0.45 : 0.35) : 0))
                 .padding(.horizontal, -6)
                 .animation(isActive ? .easeOut(duration: 0.08) : .easeIn(duration: 0.4), value: isActive)
         }
