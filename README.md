@@ -204,6 +204,11 @@ app has recorded per mouse).
 
 ## Credits and acknowledgements
 
+The device data follows rivalcfg's releases automatically: a weekly workflow
+(`.github/workflows/rivalcfg-sync.yml`) imports the latest tagged rivalcfg, runs every byte test and,
+if the Rival 3 is unaffected, releases a new patch version; otherwise it opens a pull request.
+The imported version is in `scripts/rivalcfg-version.txt`.
+
 Updates use [Sparkle](https://sparkle-project.org) (MIT licence). Each release's `appcast.xml`
 is signed with an EdDSA key kept only as the `SPARKLE_ED_PRIVATE_KEY` repository secret.
 

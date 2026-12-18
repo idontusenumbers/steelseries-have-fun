@@ -1,0 +1,89 @@
+# Weekly: imports the latest tagged rivalcfg release (device definitions + byte-for-byte tests).
+#  - Nothing new: does nothing.
+#  - Changes, all tests pass, Rival 3 untouched: commits to main and releases the next patch
+#    version (users get it through Sparkle). New models still show the in-app "untested" warning.
+#  - Changes that touch the Rival 3 (the one model tested on hardware), or failing tests:
+#    opens a pull request for a person to look at instead.
+# rivalcfg's sources are only parsed by scripts/import-rivalcfg.py, never run.
+name: rivalcfg sync
+
+on:
+  schedule:
+    - cron: "17 9 * * 1"   # Mondays 09:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: rivalcfg-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Find the latest rivalcfg release
+        run: |
+          LATEST=$(gh api repos/flozz/rivalcfg/releases/latest -q .tag_name)
+          CURRENT=$(cat scripts/rivalcfg-version.txt)
+          echo "Imported: $CURRENT, latest: $LATEST"
+          echo "LATEST=$LATEST" >> "$GITHUB_ENV"
+          echo "CURRENT=$CURRENT" >> "$GITHUB_ENV"
+
+      - name: Import
+        if: env.LATEST != env.CURRENT
+        run: |
+          mkdir -p "$RUNNER_TEMP/old" "$RUNNER_TEMP/new" "$RUNNER_TEMP/src"
+          cp SteelSeriesKit/Sources/SteelSeriesKit/Resources/rivalcfg-devices.json \
+             SteelSeriesKit/Tests/SteelSeriesKitTests/Resources/rivalcfg-tests.json "$RUNNER_TEMP/old/"
+          curl -sSfL "https://github.com/flozz/rivalcfg/archive/refs/tags/$LATEST.tar.gz" \
+            | tar -xz -C "$RUNNER_TEMP/src" --strip-components 1
+          python3 -I scripts/import-rivalcfg.py "$RUNNER_TEMP/src"
+          echo "$LATEST" > scripts/rivalcfg-version.txt
+          cp SteelSeriesKit/Sources/SteelSeriesKit/Resources/rivalcfg-devices.json \
+             SteelSeriesKit/Tests/SteelSeriesKitTests/Resources/rivalcfg-tests.json "$RUNNER_TEMP/new/"
+          set +e
+          python3 -I scripts/rivalcfg-sync-check.py "$RUNNER_TEMP/old" "$RUNNER_TEMP/new" > "$RUNNER_TEMP/summary.md"
+          echo "CHANGE=$?" >> "$GITHUB_ENV"
+          cat "$RUNNER_TEMP/summary.md"
+
+      - name: Test
+        if: env.LATEST != env.CURRENT
+        run: |
+          if swift test --package-path SteelSeriesKit; then echo "TESTS=pass" >> "$GITHUB_ENV"
+          else echo "TESTS=fail" >> "$GITHUB_ENV"; fi
+
+      - name: Commit and release, or open a pull request
+        if: env.LATEST != env.CURRENT
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          MSG="Update rivalcfg device data to $LATEST"
+          if [ "$CHANGE" = "0" ]; then
+            # Nothing that matters changed: just remember the version.
+            git commit -am "Note rivalcfg $LATEST (no device changes)" && git push origin HEAD:main
+          elif [ "$CHANGE" = "1" ] && [ "$TESTS" = "pass" ]; then
+            git commit -am "$MSG" && git push origin HEAD:main
+            LAST=$(git tag -l 'v*' --sort=-v:refname | head -1)
+            IFS=. read -r MAJ MIN PATCH <<< "${LAST#v}"
+            NEXT="v$MAJ.${MIN:-0}.$(( ${PATCH:-0} + 1 ))"
+            echo "Releasing $NEXT"
+            # A tag pushed with this workflow's token wouldn't start release.yml, so start it directly.
+            gh workflow run release.yml --ref main -f tag="$NEXT"
+          else
+            BRANCH="rivalcfg/$LATEST"
+            git switch -c "$BRANCH" && git commit -am "$MSG" && git push -f origin "$BRANCH"
+            { echo "rivalcfg $CURRENT → $LATEST. Tests: **$TESTS**."; echo; cat "$RUNNER_TEMP/summary.md"; } > "$RUNNER_TEMP/body.md"
+            gh pr create --base main --head "$BRANCH" --title "$MSG" --body-file "$RUNNER_TEMP/body.md" \
+              || echo "::warning::Couldn't open the pull request (is 'Allow GitHub Actions to create pull requests' on?)"
+          fi
