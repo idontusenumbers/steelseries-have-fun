@@ -22,6 +22,36 @@ func describe(_ d: MouseDevice) -> String {
     "\(d.displayName)  PID \(String(format: "0x%04X", d.productID))  location \(d.locationDescription)  firmware \(d.firmwareDescription)  registry \(d.registryEntryID)"
 }
 
+/// Re-enumerates and returns the single supported mouse at `--location`, or exits.
+func targetDevice(_ args: [String]) -> MouseDevice {
+    guard let locationText = value(after: "--location", in: args),
+          let location = Int(locationText.replacingOccurrences(of: "0x", with: ""), radix: 16)
+    else { fail("--location <hex> is required") }
+    let devices = DeviceMonitor.connectedDevices()
+    devices.forEach { print("found: \(describe($0))") }
+    guard devices.count == 1 else { fail("expected exactly one supported mouse, found \(devices.count); nothing sent") }
+    guard devices[0].locationID == location else {
+        fail("mouse is at \(devices[0].locationDescription), expected \(String(format: "0x%08X", location)); nothing sent")
+    }
+    return devices[0]
+}
+
+func sendOrPrint(_ payload: [UInt8], to device: MouseDevice, args: [String]) -> Never {
+    let report = args.contains("--unpadded") ? payload : paddedReport(payload, length: device.model.outputReportLength)
+    print("report (\(report.count) bytes, report ID 0): \(report.hexString)")
+    guard args.contains("--live") else {
+        print("dry run: not sent (add --live to send)")
+        exit(0)
+    }
+    do {
+        try IOHIDTransport.sendOutputReport(report, to: device)
+        print("sent: IOHIDDeviceSetReport returned kIOReturnSuccess (0x00000000)")
+        exit(0)
+    } catch {
+        fail("\(error)")
+    }
+}
+
 let args = Array(CommandLine.arguments.dropFirst())
 switch args.first {
 case "list":
@@ -64,6 +94,21 @@ case "cpi":
     do {
         try IOHIDTransport.sendOutputReport(report, to: device)
         print("sent: IOHIDDeviceSetReport returned kIOReturnSuccess (0x00000000)")
+    } catch {
+        fail("\(error)")
+    }
+
+case "led":
+    // sshf led <address 1-4> <RRGGBB> [--brightness 0-100] --location <hex> [--live]
+    guard args.count >= 3, let address = UInt8(args[1]),
+          let rgb = UInt32(args[2].replacingOccurrences(of: "#", with: ""), radix: 16)
+    else { fail("usage: sshf led <1-4> <RRGGBB> [--brightness n] --location <hex> [--live]") }
+    let brightness = UInt8(value(after: "--brightness", in: args) ?? "100") ?? 100
+    let device = targetDevice(args)
+    let color = LEDColor(red: UInt8(rgb >> 16 & 0xFF), green: UInt8(rgb >> 8 & 0xFF), blue: UInt8(rgb & 0xFF))
+    do {
+        sendOrPrint(try CommandEncoder(model: device.model).ledColor(address, color: color, brightness: brightness),
+                    to: device, args: args)
     } catch {
         fail("\(error)")
     }
