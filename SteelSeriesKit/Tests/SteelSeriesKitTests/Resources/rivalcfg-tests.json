@@ -1,0 +1,7265 @@
+[
+ {
+  "device": "aerox3",
+  "method": "set_sensitivity",
+  "args": [
+   200
+  ],
+  "expected": "02002d010104"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_sensitivity",
+  "args": [
+   "200"
+  ],
+  "expected": "02002d010104"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_sensitivity",
+  "args": [
+   "200,400"
+  ],
+  "expected": "02002d02010408"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_sensitivity",
+  "args": [
+   "200,400,800,1600"
+  ],
+  "expected": "02002d040104081224"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_polling_rate",
+  "args": [
+   125
+  ],
+  "expected": "02002b04"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_polling_rate",
+  "args": [
+   250
+  ],
+  "expected": "02002b03"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_polling_rate",
+  "args": [
+   500
+  ],
+  "expected": "02002b02"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_polling_rate",
+  "args": [
+   1000
+  ],
+  "expected": "02002b01"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_z1_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "02002101abcdef"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_z1_color",
+  "args": [
+   "red"
+  ],
+  "expected": "02002101ff0000"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_z2_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "02002102000000abcdef"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_z2_color",
+  "args": [
+   "red"
+  ],
+  "expected": "02002102000000ff0000"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_z3_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "02002104000000000000abcdef"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_z3_color",
+  "args": [
+   "red"
+  ],
+  "expected": "02002104000000000000ff0000"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_reactive_color",
+  "args": [
+   "red"
+  ],
+  "expected": "0200260100ff0000"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_reactive_color",
+  "args": [
+   "#ff1802"
+  ],
+  "expected": "0200260100ff1802"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_reactive_color",
+  "args": [
+   "disable"
+  ],
+  "expected": "0200260000000000"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_reactive_color",
+  "args": [
+   "off"
+  ],
+  "expected": "0200260000000000"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_led_brightness",
+  "args": [
+   0
+  ],
+  "expected": "02002300"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_led_brightness",
+  "args": [
+   100
+  ],
+  "expected": "02002364"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_rainbow_effect",
+  "args": [
+   "all"
+  ],
+  "expected": "02002207"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_rainbow_effect",
+  "args": [
+   "bottom"
+  ],
+  "expected": "02002204"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_rainbow_effect",
+  "args": [
+   "middle"
+  ],
+  "expected": "02002202"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_rainbow_effect",
+  "args": [
+   "top"
+  ],
+  "expected": "02002201"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_rainbow_effect",
+  "args": [
+   "bottom-middle"
+  ],
+  "expected": "02002206"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_rainbow_effect",
+  "args": [
+   "middle-top"
+  ],
+  "expected": "02002203"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_rainbow_effect",
+  "args": [
+   "bottom-top"
+  ],
+  "expected": "02002205"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_buttons_mapping",
+  "args": [
+   "default"
+  ],
+  "expected": "02002a01000000000200000000030000000004000000000500000000300000000031000000003200000000"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(button2=button6)"
+  ],
+  "expected": "02002a01000000000600000000030000000004000000000500000000300000000031000000003200000000"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_buttons_mapping",
+  "args": [
+   {
+    "buttons": {
+     "button2": "button6"
+    }
+   }
+  ],
+  "expected": "02002a01000000000600000000030000000004000000000500000000300000000031000000003200000000"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(ScrollUp=ScrollDown; ScrollDown=ScrollUp)"
+  ],
+  "expected": "02002a01000000000200000000030000000004000000000500000000300000000032000000003100000000"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_default_lighting",
+  "args": [
+   "off"
+  ],
+  "expected": "0200270000"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_default_lighting",
+  "args": [
+   "reactive"
+  ],
+  "expected": "0200270001"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_default_lighting",
+  "args": [
+   "rainbow"
+  ],
+  "expected": "0200270100"
+ },
+ {
+  "device": "aerox3",
+  "method": "set_default_lighting",
+  "args": [
+   "reactive-rainbow"
+  ],
+  "expected": "0200270101"
+ },
+ {
+  "device": "aerox3",
+  "method": "save",
+  "args": [],
+  "expected": "02001100"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_sensitivity",
+  "args": [
+   100
+  ],
+  "expected": "02002d010000"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_sensitivity",
+  "args": [
+   200
+  ],
+  "expected": "02002d010002"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_sensitivity",
+  "args": [
+   300
+  ],
+  "expected": "02002d010003"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_sensitivity",
+  "args": [
+   18000
+  ],
+  "expected": "02002d0100d6"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_sensitivity",
+  "args": [
+   "200,400"
+  ],
+  "expected": "02002d02000204"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_sensitivity",
+  "args": [
+   "200,400,800,1600"
+  ],
+  "expected": "02002d040002040912"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_polling_rate",
+  "args": [
+   125
+  ],
+  "expected": "02002b04"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_polling_rate",
+  "args": [
+   250
+  ],
+  "expected": "02002b03"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_polling_rate",
+  "args": [
+   500
+  ],
+  "expected": "02002b02"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_polling_rate",
+  "args": [
+   1000
+  ],
+  "expected": "02002b01"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_z1_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "02002101abcdef"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_z1_color",
+  "args": [
+   "red"
+  ],
+  "expected": "02002101ff0000"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_z2_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "02002102000000abcdef"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_z2_color",
+  "args": [
+   "red"
+  ],
+  "expected": "02002102000000ff0000"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_z3_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "02002104000000000000abcdef"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_z3_color",
+  "args": [
+   "red"
+  ],
+  "expected": "02002104000000000000ff0000"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_reactive_color",
+  "args": [
+   "red"
+  ],
+  "expected": "0200260100ff0000"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_reactive_color",
+  "args": [
+   "#ff1802"
+  ],
+  "expected": "0200260100ff1802"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_reactive_color",
+  "args": [
+   "disable"
+  ],
+  "expected": "0200260000000000"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_reactive_color",
+  "args": [
+   "off"
+  ],
+  "expected": "0200260000000000"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_led_brightness",
+  "args": [
+   0
+  ],
+  "expected": "02002300"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_led_brightness",
+  "args": [
+   50
+  ],
+  "expected": "02002332"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_led_brightness",
+  "args": [
+   100
+  ],
+  "expected": "02002364"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_rainbow_effect",
+  "args": [
+   "all"
+  ],
+  "expected": "02002207"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_rainbow_effect",
+  "args": [
+   "bottom"
+  ],
+  "expected": "02002204"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_rainbow_effect",
+  "args": [
+   "middle"
+  ],
+  "expected": "02002202"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_rainbow_effect",
+  "args": [
+   "top"
+  ],
+  "expected": "02002201"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_rainbow_effect",
+  "args": [
+   "bottom-middle"
+  ],
+  "expected": "02002206"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_rainbow_effect",
+  "args": [
+   "middle-top"
+  ],
+  "expected": "02002203"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_rainbow_effect",
+  "args": [
+   "bottom-top"
+  ],
+  "expected": "02002205"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_buttons_mapping",
+  "args": [
+   "default"
+  ],
+  "expected": "02002a01000000000200000000030000000004000000000500000000300000000000000000000000000000000000000031000000003200000000"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(button2=button6)"
+  ],
+  "expected": "02002a01000000000600000000030000000004000000000500000000300000000000000000000000000000000000000031000000003200000000"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_buttons_mapping",
+  "args": [
+   {
+    "buttons": {
+     "button2": "button6"
+    }
+   }
+  ],
+  "expected": "02002a01000000000600000000030000000004000000000500000000300000000000000000000000000000000000000031000000003200000000"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(ScrollUp=ScrollDown; ScrollDown=ScrollUp)"
+  ],
+  "expected": "02002a01000000000200000000030000000004000000000500000000300000000000000000000000000000000000000032000000003100000000"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_default_lighting",
+  "args": [
+   "off"
+  ],
+  "expected": "0200270000"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_default_lighting",
+  "args": [
+   "reactive"
+  ],
+  "expected": "0200270001"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_default_lighting",
+  "args": [
+   "rainbow"
+  ],
+  "expected": "0200270100"
+ },
+ {
+  "device": "aerox5",
+  "method": "set_default_lighting",
+  "args": [
+   "reactive-rainbow"
+  ],
+  "expected": "0200270101"
+ },
+ {
+  "device": "aerox5",
+  "method": "save",
+  "args": [],
+  "expected": "02001100"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_sensitivity",
+  "args": [
+   100
+  ],
+  "expected": "02002d010000"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_sensitivity",
+  "args": [
+   200
+  ],
+  "expected": "02002d010002"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_sensitivity",
+  "args": [
+   300
+  ],
+  "expected": "02002d010003"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_sensitivity",
+  "args": [
+   18000
+  ],
+  "expected": "02002d0100d6"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_sensitivity",
+  "args": [
+   "200,400"
+  ],
+  "expected": "02002d02000204"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_sensitivity",
+  "args": [
+   "200,400,800,1600"
+  ],
+  "expected": "02002d040002040912"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_polling_rate",
+  "args": [
+   125
+  ],
+  "expected": "02002b03"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_polling_rate",
+  "args": [
+   250
+  ],
+  "expected": "02002b02"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_polling_rate",
+  "args": [
+   500
+  ],
+  "expected": "02002b01"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_polling_rate",
+  "args": [
+   1000
+  ],
+  "expected": "02002b00"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_z1_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "0200210100abcdef"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_z1_color",
+  "args": [
+   "red"
+  ],
+  "expected": "0200210100ff0000"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_z2_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "0200210101abcdef"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_z2_color",
+  "args": [
+   "red"
+  ],
+  "expected": "0200210101ff0000"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_z3_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "0200210102abcdef"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_z3_color",
+  "args": [
+   "red"
+  ],
+  "expected": "0200210102ff0000"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_reactive_color",
+  "args": [
+   "red"
+  ],
+  "expected": "0200260100ff0000"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_reactive_color",
+  "args": [
+   "#ff1802"
+  ],
+  "expected": "0200260100ff1802"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_reactive_color",
+  "args": [
+   "disable"
+  ],
+  "expected": "0200260000000000"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_reactive_color",
+  "args": [
+   "off"
+  ],
+  "expected": "0200260000000000"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_sleep_timer",
+  "args": [
+   0
+  ],
+  "expected": "020029000000"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_sleep_timer",
+  "args": [
+   1
+  ],
+  "expected": "02002960ea00"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_sleep_timer",
+  "args": [
+   5
+  ],
+  "expected": "020029e09304"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_sleep_timer",
+  "args": [
+   20
+  ],
+  "expected": "020029804f12"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_dim_timer",
+  "args": [
+   0
+  ],
+  "expected": "0200230f010000000000"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_dim_timer",
+  "args": [
+   30
+  ],
+  "expected": "0200230f010000307500"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_dim_timer",
+  "args": [
+   60
+  ],
+  "expected": "0200230f01000060ea00"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_dim_timer",
+  "args": [
+   300
+  ],
+  "expected": "0200230f010000e09304"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_dim_timer",
+  "args": [
+   1200
+  ],
+  "expected": "0200230f010000804f12"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_buttons_mapping",
+  "args": [
+   "default"
+  ],
+  "expected": "02002a01000000000200000000030000000004000000000500000000300000000000000000000000000000000000000031000000003200000000"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(button2=button6)"
+  ],
+  "expected": "02002a01000000000600000000030000000004000000000500000000300000000000000000000000000000000000000031000000003200000000"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_buttons_mapping",
+  "args": [
+   {
+    "buttons": {
+     "button2": "button6"
+    }
+   }
+  ],
+  "expected": "02002a01000000000600000000030000000004000000000500000000300000000000000000000000000000000000000031000000003200000000"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(ScrollUp=ScrollDown; ScrollDown=ScrollUp)"
+  ],
+  "expected": "02002a01000000000200000000030000000004000000000500000000300000000000000000000000000000000000000032000000003100000000"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_rainbow_effect",
+  "args": [],
+  "expected": "020022ff"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_default_lighting",
+  "args": [
+   "off"
+  ],
+  "expected": "0200270000"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_default_lighting",
+  "args": [
+   "reactive"
+  ],
+  "expected": "0200270001"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_default_lighting",
+  "args": [
+   "rainbow"
+  ],
+  "expected": "0200270100"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "set_default_lighting",
+  "args": [
+   "reactive-rainbow"
+  ],
+  "expected": "0200270101"
+ },
+ {
+  "device": "aerox5_wireless_wired",
+  "method": "save",
+  "args": [],
+  "expected": "02001100"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_sensitivity",
+  "args": [
+   100
+  ],
+  "expected": "02006d010000"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_sensitivity",
+  "args": [
+   200
+  ],
+  "expected": "02006d010002"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_sensitivity",
+  "args": [
+   300
+  ],
+  "expected": "02006d010003"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_sensitivity",
+  "args": [
+   18000
+  ],
+  "expected": "02006d0100d6"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_sensitivity",
+  "args": [
+   "200,400"
+  ],
+  "expected": "02006d02000204"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_sensitivity",
+  "args": [
+   "200,400,800,1600"
+  ],
+  "expected": "02006d040002040912"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_polling_rate",
+  "args": [
+   125
+  ],
+  "expected": "02006b03"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_polling_rate",
+  "args": [
+   250
+  ],
+  "expected": "02006b02"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_polling_rate",
+  "args": [
+   500
+  ],
+  "expected": "02006b01"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_polling_rate",
+  "args": [
+   1000
+  ],
+  "expected": "02006b00"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_z1_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "0200610100abcdef"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_z1_color",
+  "args": [
+   "red"
+  ],
+  "expected": "0200610100ff0000"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_z2_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "0200610101abcdef"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_z2_color",
+  "args": [
+   "red"
+  ],
+  "expected": "0200610101ff0000"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_z3_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "0200610102abcdef"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_z3_color",
+  "args": [
+   "red"
+  ],
+  "expected": "0200610102ff0000"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_reactive_color",
+  "args": [
+   "red"
+  ],
+  "expected": "0200660100ff0000"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_reactive_color",
+  "args": [
+   "#ff1802"
+  ],
+  "expected": "0200660100ff1802"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_reactive_color",
+  "args": [
+   "disable"
+  ],
+  "expected": "0200660000000000"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_reactive_color",
+  "args": [
+   "off"
+  ],
+  "expected": "0200660000000000"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_sleep_timer",
+  "args": [
+   0
+  ],
+  "expected": "020069000000"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_sleep_timer",
+  "args": [
+   1
+  ],
+  "expected": "02006960ea00"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_sleep_timer",
+  "args": [
+   5
+  ],
+  "expected": "020069e09304"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_sleep_timer",
+  "args": [
+   20
+  ],
+  "expected": "020069804f12"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_dim_timer",
+  "args": [
+   0
+  ],
+  "expected": "0200630f010000000000"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_dim_timer",
+  "args": [
+   30
+  ],
+  "expected": "0200630f010000307500"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_dim_timer",
+  "args": [
+   60
+  ],
+  "expected": "0200630f01000060ea00"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_dim_timer",
+  "args": [
+   300
+  ],
+  "expected": "0200630f010000e09304"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_dim_timer",
+  "args": [
+   1200
+  ],
+  "expected": "0200630f010000804f12"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_buttons_mapping",
+  "args": [
+   "default"
+  ],
+  "expected": "02006a01000000000200000000030000000004000000000500000000300000000000000000000000000000000000000031000000003200000000"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(button2=button6)"
+  ],
+  "expected": "02006a01000000000600000000030000000004000000000500000000300000000000000000000000000000000000000031000000003200000000"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_buttons_mapping",
+  "args": [
+   {
+    "buttons": {
+     "button2": "button6"
+    }
+   }
+  ],
+  "expected": "02006a01000000000600000000030000000004000000000500000000300000000000000000000000000000000000000031000000003200000000"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(ScrollUp=ScrollDown; ScrollDown=ScrollUp)"
+  ],
+  "expected": "02006a01000000000200000000030000000004000000000500000000300000000000000000000000000000000000000032000000003100000000"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_rainbow_effect",
+  "args": [],
+  "expected": "020062ff"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_default_lighting",
+  "args": [
+   "off"
+  ],
+  "expected": "0200670000"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_default_lighting",
+  "args": [
+   "reactive"
+  ],
+  "expected": "0200670001"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_default_lighting",
+  "args": [
+   "rainbow"
+  ],
+  "expected": "0200670100"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "set_default_lighting",
+  "args": [
+   "reactive-rainbow"
+  ],
+  "expected": "0200670101"
+ },
+ {
+  "device": "aerox5_wireless_wireless",
+  "method": "save",
+  "args": [],
+  "expected": "02005100"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_sensitivity",
+  "args": [
+   100
+  ],
+  "expected": "02002d010000"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_sensitivity",
+  "args": [
+   200
+  ],
+  "expected": "02002d010002"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_sensitivity",
+  "args": [
+   300
+  ],
+  "expected": "02002d010003"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_sensitivity",
+  "args": [
+   18000
+  ],
+  "expected": "02002d0100d6"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_sensitivity",
+  "args": [
+   "200,400"
+  ],
+  "expected": "02002d02000204"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_sensitivity",
+  "args": [
+   "200,400,800,1600"
+  ],
+  "expected": "02002d040002040912"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_polling_rate",
+  "args": [
+   125
+  ],
+  "expected": "02002b03"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_polling_rate",
+  "args": [
+   250
+  ],
+  "expected": "02002b02"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_polling_rate",
+  "args": [
+   500
+  ],
+  "expected": "02002b01"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_polling_rate",
+  "args": [
+   1000
+  ],
+  "expected": "02002b00"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_z1_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "0200210100abcdef"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_z1_color",
+  "args": [
+   "red"
+  ],
+  "expected": "0200210100ff0000"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_z2_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "0200210101abcdef"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_z2_color",
+  "args": [
+   "red"
+  ],
+  "expected": "0200210101ff0000"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_z3_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "0200210102abcdef"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_z3_color",
+  "args": [
+   "red"
+  ],
+  "expected": "0200210102ff0000"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_reactive_color",
+  "args": [
+   "red"
+  ],
+  "expected": "0200260100ff0000"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_reactive_color",
+  "args": [
+   "#ff1802"
+  ],
+  "expected": "0200260100ff1802"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_reactive_color",
+  "args": [
+   "disable"
+  ],
+  "expected": "0200260000000000"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_reactive_color",
+  "args": [
+   "off"
+  ],
+  "expected": "0200260000000000"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_sleep_timer",
+  "args": [
+   0
+  ],
+  "expected": "020029000000"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_sleep_timer",
+  "args": [
+   1
+  ],
+  "expected": "02002960ea00"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_sleep_timer",
+  "args": [
+   5
+  ],
+  "expected": "020029e09304"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_sleep_timer",
+  "args": [
+   20
+  ],
+  "expected": "020029804f12"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_dim_timer",
+  "args": [
+   0
+  ],
+  "expected": "0200230f010000000000"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_dim_timer",
+  "args": [
+   30
+  ],
+  "expected": "0200230f010000307500"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_dim_timer",
+  "args": [
+   60
+  ],
+  "expected": "0200230f01000060ea00"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_dim_timer",
+  "args": [
+   300
+  ],
+  "expected": "0200230f010000e09304"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_dim_timer",
+  "args": [
+   1200
+  ],
+  "expected": "0200230f010000804f12"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_rainbow_effect",
+  "args": [],
+  "expected": "020022ff"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_default_lighting",
+  "args": [
+   "off"
+  ],
+  "expected": "0200270000"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_default_lighting",
+  "args": [
+   "reactive"
+  ],
+  "expected": "0200270001"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_default_lighting",
+  "args": [
+   "rainbow"
+  ],
+  "expected": "0200270100"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "set_default_lighting",
+  "args": [
+   "reactive-rainbow"
+  ],
+  "expected": "0200270101"
+ },
+ {
+  "device": "aerox9_wireless_wired",
+  "method": "save",
+  "args": [],
+  "expected": "02001100"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_sensitivity",
+  "args": [
+   100
+  ],
+  "expected": "02006d010000"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_sensitivity",
+  "args": [
+   200
+  ],
+  "expected": "02006d010002"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_sensitivity",
+  "args": [
+   300
+  ],
+  "expected": "02006d010003"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_sensitivity",
+  "args": [
+   18000
+  ],
+  "expected": "02006d0100d6"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_sensitivity",
+  "args": [
+   "200,400"
+  ],
+  "expected": "02006d02000204"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_sensitivity",
+  "args": [
+   "200,400,800,1600"
+  ],
+  "expected": "02006d040002040912"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_polling_rate",
+  "args": [
+   125
+  ],
+  "expected": "02006b03"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_polling_rate",
+  "args": [
+   250
+  ],
+  "expected": "02006b02"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_polling_rate",
+  "args": [
+   500
+  ],
+  "expected": "02006b01"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_polling_rate",
+  "args": [
+   1000
+  ],
+  "expected": "02006b00"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_z1_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "0200610100abcdef"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_z1_color",
+  "args": [
+   "red"
+  ],
+  "expected": "0200610100ff0000"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_z2_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "0200610101abcdef"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_z2_color",
+  "args": [
+   "red"
+  ],
+  "expected": "0200610101ff0000"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_z3_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "0200610102abcdef"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_z3_color",
+  "args": [
+   "red"
+  ],
+  "expected": "0200610102ff0000"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_reactive_color",
+  "args": [
+   "red"
+  ],
+  "expected": "0200660100ff0000"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_reactive_color",
+  "args": [
+   "#ff1802"
+  ],
+  "expected": "0200660100ff1802"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_reactive_color",
+  "args": [
+   "disable"
+  ],
+  "expected": "0200660000000000"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_reactive_color",
+  "args": [
+   "off"
+  ],
+  "expected": "0200660000000000"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_sleep_timer",
+  "args": [
+   0
+  ],
+  "expected": "020069000000"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_sleep_timer",
+  "args": [
+   1
+  ],
+  "expected": "02006960ea00"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_sleep_timer",
+  "args": [
+   5
+  ],
+  "expected": "020069e09304"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_sleep_timer",
+  "args": [
+   20
+  ],
+  "expected": "020069804f12"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_dim_timer",
+  "args": [
+   0
+  ],
+  "expected": "0200630f010000000000"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_dim_timer",
+  "args": [
+   30
+  ],
+  "expected": "0200630f010000307500"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_dim_timer",
+  "args": [
+   60
+  ],
+  "expected": "0200630f01000060ea00"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_dim_timer",
+  "args": [
+   300
+  ],
+  "expected": "0200630f010000e09304"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_dim_timer",
+  "args": [
+   1200
+  ],
+  "expected": "0200630f010000804f12"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_rainbow_effect",
+  "args": [],
+  "expected": "020062ff"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_default_lighting",
+  "args": [
+   "off"
+  ],
+  "expected": "0200670000"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_default_lighting",
+  "args": [
+   "reactive"
+  ],
+  "expected": "0200670001"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_default_lighting",
+  "args": [
+   "rainbow"
+  ],
+  "expected": "0200670100"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "set_default_lighting",
+  "args": [
+   "reactive-rainbow"
+  ],
+  "expected": "0200670101"
+ },
+ {
+  "device": "aerox9_wireless_wireless",
+  "method": "save",
+  "args": [],
+  "expected": "02005100"
+ },
+ {
+  "device": "kanav2",
+  "method": "set_sensitivity1",
+  "args": [
+   400
+  ],
+  "expected": "0200030108"
+ },
+ {
+  "device": "kanav2",
+  "method": "set_sensitivity1",
+  "args": [
+   800
+  ],
+  "expected": "0200030107"
+ },
+ {
+  "device": "kanav2",
+  "method": "set_sensitivity1",
+  "args": [
+   1200
+  ],
+  "expected": "0200030106"
+ },
+ {
+  "device": "kanav2",
+  "method": "set_sensitivity1",
+  "args": [
+   1600
+  ],
+  "expected": "0200030105"
+ },
+ {
+  "device": "kanav2",
+  "method": "set_sensitivity1",
+  "args": [
+   2000
+  ],
+  "expected": "0200030104"
+ },
+ {
+  "device": "kanav2",
+  "method": "set_sensitivity1",
+  "args": [
+   2400
+  ],
+  "expected": "0200030103"
+ },
+ {
+  "device": "kanav2",
+  "method": "set_sensitivity1",
+  "args": [
+   3200
+  ],
+  "expected": "0200030102"
+ },
+ {
+  "device": "kanav2",
+  "method": "set_sensitivity1",
+  "args": [
+   4000
+  ],
+  "expected": "0200030101"
+ },
+ {
+  "device": "kanav2",
+  "method": "set_sensitivity2",
+  "args": [
+   400
+  ],
+  "expected": "0200030208"
+ },
+ {
+  "device": "kanav2",
+  "method": "set_sensitivity2",
+  "args": [
+   800
+  ],
+  "expected": "0200030207"
+ },
+ {
+  "device": "kanav2",
+  "method": "set_sensitivity2",
+  "args": [
+   1200
+  ],
+  "expected": "0200030206"
+ },
+ {
+  "device": "kanav2",
+  "method": "set_sensitivity2",
+  "args": [
+   1600
+  ],
+  "expected": "0200030205"
+ },
+ {
+  "device": "kanav2",
+  "method": "set_sensitivity2",
+  "args": [
+   2000
+  ],
+  "expected": "0200030204"
+ },
+ {
+  "device": "kanav2",
+  "method": "set_sensitivity2",
+  "args": [
+   2400
+  ],
+  "expected": "0200030203"
+ },
+ {
+  "device": "kanav2",
+  "method": "set_sensitivity2",
+  "args": [
+   3200
+  ],
+  "expected": "0200030202"
+ },
+ {
+  "device": "kanav2",
+  "method": "set_sensitivity2",
+  "args": [
+   4000
+  ],
+  "expected": "0200030201"
+ },
+ {
+  "device": "kanav2",
+  "method": "set_polling_rate",
+  "args": [
+   125
+  ],
+  "expected": "0200040004"
+ },
+ {
+  "device": "kanav2",
+  "method": "set_polling_rate",
+  "args": [
+   250
+  ],
+  "expected": "0200040003"
+ },
+ {
+  "device": "kanav2",
+  "method": "set_polling_rate",
+  "args": [
+   500
+  ],
+  "expected": "0200040002"
+ },
+ {
+  "device": "kanav2",
+  "method": "set_polling_rate",
+  "args": [
+   1000
+  ],
+  "expected": "0200040001"
+ },
+ {
+  "device": "kanav2",
+  "method": "set_led_brightness1",
+  "args": [
+   "high"
+  ],
+  "expected": "0200050104"
+ },
+ {
+  "device": "kanav2",
+  "method": "set_led_brightness1",
+  "args": [
+   "medium"
+  ],
+  "expected": "0200050103"
+ },
+ {
+  "device": "kanav2",
+  "method": "set_led_brightness1",
+  "args": [
+   "low"
+  ],
+  "expected": "0200050102"
+ },
+ {
+  "device": "kanav2",
+  "method": "set_led_brightness1",
+  "args": [
+   "off"
+  ],
+  "expected": "0200050101"
+ },
+ {
+  "device": "kanav2",
+  "method": "set_led_brightness2",
+  "args": [
+   "high"
+  ],
+  "expected": "0200050204"
+ },
+ {
+  "device": "kanav2",
+  "method": "set_led_brightness2",
+  "args": [
+   "medium"
+  ],
+  "expected": "0200050203"
+ },
+ {
+  "device": "kanav2",
+  "method": "set_led_brightness2",
+  "args": [
+   "low"
+  ],
+  "expected": "0200050202"
+ },
+ {
+  "device": "kanav2",
+  "method": "set_led_brightness2",
+  "args": [
+   "off"
+  ],
+  "expected": "0200050201"
+ },
+ {
+  "device": "kanav2",
+  "method": "save",
+  "args": [],
+  "expected": "02000900"
+ },
+ {
+  "device": "kinzuv2",
+  "method": "set_sensitivity1",
+  "args": [
+   400
+  ],
+  "expected": "0200030104"
+ },
+ {
+  "device": "kinzuv2",
+  "method": "set_sensitivity1",
+  "args": [
+   800
+  ],
+  "expected": "0200030103"
+ },
+ {
+  "device": "kinzuv2",
+  "method": "set_sensitivity1",
+  "args": [
+   1600
+  ],
+  "expected": "0200030102"
+ },
+ {
+  "device": "kinzuv2",
+  "method": "set_sensitivity1",
+  "args": [
+   3200
+  ],
+  "expected": "0200030101"
+ },
+ {
+  "device": "kinzuv2",
+  "method": "set_sensitivity2",
+  "args": [
+   400
+  ],
+  "expected": "0200030204"
+ },
+ {
+  "device": "kinzuv2",
+  "method": "set_sensitivity2",
+  "args": [
+   800
+  ],
+  "expected": "0200030203"
+ },
+ {
+  "device": "kinzuv2",
+  "method": "set_sensitivity2",
+  "args": [
+   1600
+  ],
+  "expected": "0200030202"
+ },
+ {
+  "device": "kinzuv2",
+  "method": "set_sensitivity2",
+  "args": [
+   3200
+  ],
+  "expected": "0200030201"
+ },
+ {
+  "device": "kinzuv2",
+  "method": "set_polling_rate",
+  "args": [
+   125
+  ],
+  "expected": "0200040004"
+ },
+ {
+  "device": "kinzuv2",
+  "method": "set_polling_rate",
+  "args": [
+   250
+  ],
+  "expected": "0200040003"
+ },
+ {
+  "device": "kinzuv2",
+  "method": "set_polling_rate",
+  "args": [
+   500
+  ],
+  "expected": "0200040002"
+ },
+ {
+  "device": "kinzuv2",
+  "method": "set_polling_rate",
+  "args": [
+   1000
+  ],
+  "expected": "0200040001"
+ },
+ {
+  "device": "kinzuv2",
+  "method": "save",
+  "args": [],
+  "expected": "02000900"
+ },
+ {
+  "device": "prime",
+  "method": "set_sensitivity",
+  "args": [
+   100
+  ],
+  "expected": "02006101000200"
+ },
+ {
+  "device": "prime",
+  "method": "set_sensitivity",
+  "args": [
+   "100"
+  ],
+  "expected": "02006101000200"
+ },
+ {
+  "device": "prime",
+  "method": "set_sensitivity",
+  "args": [
+   "500,2500"
+  ],
+  "expected": "02006102000a003200"
+ },
+ {
+  "device": "prime",
+  "method": "set_sensitivity",
+  "args": [
+   "500,2500,11050,18000"
+  ],
+  "expected": "02006104000a003200dd006801"
+ },
+ {
+  "device": "prime",
+  "method": "set_polling_rate",
+  "args": [
+   125
+  ],
+  "expected": "02005d04"
+ },
+ {
+  "device": "prime",
+  "method": "set_polling_rate",
+  "args": [
+   250
+  ],
+  "expected": "02005d03"
+ },
+ {
+  "device": "prime",
+  "method": "set_polling_rate",
+  "args": [
+   500
+  ],
+  "expected": "02005d02"
+ },
+ {
+  "device": "prime",
+  "method": "set_polling_rate",
+  "args": [
+   1000
+  ],
+  "expected": "02005d01"
+ },
+ {
+  "device": "prime",
+  "method": "set_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "02006201abcdef000000000000000000000000000000ff"
+ },
+ {
+  "device": "prime",
+  "method": "set_color",
+  "args": [
+   "red"
+  ],
+  "expected": "02006201ff0000000000000000000000000000000000ff"
+ },
+ {
+  "device": "prime",
+  "method": "set_led_brightness",
+  "args": [
+   0
+  ],
+  "expected": "02005f0000"
+ },
+ {
+  "device": "prime",
+  "method": "set_led_brightness",
+  "args": [
+   256
+  ],
+  "expected": "02005f0001"
+ },
+ {
+  "device": "prime",
+  "method": "set_led_brightness",
+  "args": [
+   111
+  ],
+  "expected": "02005f6f00"
+ },
+ {
+  "device": "prime",
+  "method": "set_buttons_mapping",
+  "args": [
+   "default"
+  ],
+  "expected": "02005b010000000002000000000300000000040000000005000000003000000000"
+ },
+ {
+  "device": "prime",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(button2=button6)"
+  ],
+  "expected": "02005b010000000006000000000300000000040000000005000000003000000000"
+ },
+ {
+  "device": "prime",
+  "method": "set_buttons_mapping",
+  "args": [
+   {
+    "buttons": {
+     "button2": "button6"
+    }
+   }
+  ],
+  "expected": "02005b010000000006000000000300000000040000000005000000003000000000"
+ },
+ {
+  "device": "prime",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(button1=ScrollUp; button2=ScrollDown)"
+  ],
+  "expected": "02005b310000000032000000000300000000040000000005000000003000000000"
+ },
+ {
+  "device": "prime_mini",
+  "method": "set_sensitivity",
+  "args": [
+   100
+  ],
+  "expected": "02002d01000200"
+ },
+ {
+  "device": "prime_mini",
+  "method": "set_sensitivity",
+  "args": [
+   "100"
+  ],
+  "expected": "02002d01000200"
+ },
+ {
+  "device": "prime_mini",
+  "method": "set_sensitivity",
+  "args": [
+   "500,2500"
+  ],
+  "expected": "02002d02000a003200"
+ },
+ {
+  "device": "prime_mini",
+  "method": "set_sensitivity",
+  "args": [
+   "500,2500,11050,18000"
+  ],
+  "expected": "02002d04000a003200dd006801"
+ },
+ {
+  "device": "prime_mini",
+  "method": "set_polling_rate",
+  "args": [
+   125
+  ],
+  "expected": "02002b04"
+ },
+ {
+  "device": "prime_mini",
+  "method": "set_polling_rate",
+  "args": [
+   250
+  ],
+  "expected": "02002b03"
+ },
+ {
+  "device": "prime_mini",
+  "method": "set_polling_rate",
+  "args": [
+   500
+  ],
+  "expected": "02002b02"
+ },
+ {
+  "device": "prime_mini",
+  "method": "set_polling_rate",
+  "args": [
+   1000
+  ],
+  "expected": "02002b01"
+ },
+ {
+  "device": "prime_mini",
+  "method": "set_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "02002100abcdef"
+ },
+ {
+  "device": "prime_mini",
+  "method": "set_color",
+  "args": [
+   "red"
+  ],
+  "expected": "02002100ff0000"
+ },
+ {
+  "device": "prime_mini",
+  "method": "set_buttons_mapping",
+  "args": [
+   "default"
+  ],
+  "expected": "02002a01000000000200000000030000000004000000000500000000300000000031000000003200000000"
+ },
+ {
+  "device": "prime_mini",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(button2=button6)"
+  ],
+  "expected": "02002a01000000000600000000030000000004000000000500000000300000000031000000003200000000"
+ },
+ {
+  "device": "prime_mini",
+  "method": "set_buttons_mapping",
+  "args": [
+   {
+    "buttons": {
+     "button2": "button6"
+    }
+   }
+  ],
+  "expected": "02002a01000000000600000000030000000004000000000500000000300000000031000000003200000000"
+ },
+ {
+  "device": "prime_mini",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(ScrollUp=ScrollDown; ScrollDown=ScrollUp)"
+  ],
+  "expected": "02002a01000000000200000000030000000004000000000500000000300000000032000000003100000000"
+ },
+ {
+  "device": "prime_mini",
+  "method": "set_default_lighting",
+  "args": [
+   "off"
+  ],
+  "expected": "02002700"
+ },
+ {
+  "device": "prime_mini",
+  "method": "set_default_lighting",
+  "args": [
+   "rainbow"
+  ],
+  "expected": "02002701"
+ },
+ {
+  "device": "prime_mini",
+  "method": "save",
+  "args": [],
+  "expected": "02001100"
+ },
+ {
+  "device": "prime_plus",
+  "method": "set_sensitivity",
+  "args": [
+   100
+  ],
+  "expected": "02006101000200"
+ },
+ {
+  "device": "prime_plus",
+  "method": "set_sensitivity",
+  "args": [
+   "100"
+  ],
+  "expected": "02006101000200"
+ },
+ {
+  "device": "prime_plus",
+  "method": "set_sensitivity",
+  "args": [
+   "500,2500"
+  ],
+  "expected": "02006102000a003200"
+ },
+ {
+  "device": "prime_plus",
+  "method": "set_sensitivity",
+  "args": [
+   "500,2500,11050,18000"
+  ],
+  "expected": "02006104000a003200dd006801"
+ },
+ {
+  "device": "prime_plus",
+  "method": "set_polling_rate",
+  "args": [
+   125
+  ],
+  "expected": "02005d04"
+ },
+ {
+  "device": "prime_plus",
+  "method": "set_polling_rate",
+  "args": [
+   250
+  ],
+  "expected": "02005d03"
+ },
+ {
+  "device": "prime_plus",
+  "method": "set_polling_rate",
+  "args": [
+   500
+  ],
+  "expected": "02005d02"
+ },
+ {
+  "device": "prime_plus",
+  "method": "set_polling_rate",
+  "args": [
+   1000
+  ],
+  "expected": "02005d01"
+ },
+ {
+  "device": "prime_plus",
+  "method": "set_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "02006201abcdef000000000000000000000000000000ff"
+ },
+ {
+  "device": "prime_plus",
+  "method": "set_color",
+  "args": [
+   "red"
+  ],
+  "expected": "02006201ff0000000000000000000000000000000000ff"
+ },
+ {
+  "device": "prime_plus",
+  "method": "set_led_brightness",
+  "args": [
+   0
+  ],
+  "expected": "02005f0000"
+ },
+ {
+  "device": "prime_plus",
+  "method": "set_led_brightness",
+  "args": [
+   256
+  ],
+  "expected": "02005f0001"
+ },
+ {
+  "device": "prime_plus",
+  "method": "set_led_brightness",
+  "args": [
+   111
+  ],
+  "expected": "02005f6f00"
+ },
+ {
+  "device": "prime_plus",
+  "method": "set_buttons_mapping",
+  "args": [
+   "default"
+  ],
+  "expected": "02005b010000000002000000000300000000040000000005000000003000000000"
+ },
+ {
+  "device": "prime_plus",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(button2=button6)"
+  ],
+  "expected": "02005b010000000006000000000300000000040000000005000000003000000000"
+ },
+ {
+  "device": "prime_plus",
+  "method": "set_buttons_mapping",
+  "args": [
+   {
+    "buttons": {
+     "button2": "button6"
+    }
+   }
+  ],
+  "expected": "02005b010000000006000000000300000000040000000005000000003000000000"
+ },
+ {
+  "device": "prime_plus",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(button1=ScrollUp; button2=ScrollDown)"
+  ],
+  "expected": "02005b310000000032000000000300000000040000000005000000003000000000"
+ },
+ {
+  "device": "prime_wireless_wired",
+  "method": "set_sensitivity",
+  "args": [
+   100
+  ],
+  "expected": "02002d010000"
+ },
+ {
+  "device": "prime_wireless_wired",
+  "method": "set_sensitivity",
+  "args": [
+   200
+  ],
+  "expected": "02002d010002"
+ },
+ {
+  "device": "prime_wireless_wired",
+  "method": "set_sensitivity",
+  "args": [
+   300
+  ],
+  "expected": "02002d010003"
+ },
+ {
+  "device": "prime_wireless_wired",
+  "method": "set_sensitivity",
+  "args": [
+   18000
+  ],
+  "expected": "02002d0100d6"
+ },
+ {
+  "device": "prime_wireless_wired",
+  "method": "set_sensitivity",
+  "args": [
+   "200,400"
+  ],
+  "expected": "02002d02000204"
+ },
+ {
+  "device": "prime_wireless_wired",
+  "method": "set_sensitivity",
+  "args": [
+   "200,400,800,1600"
+  ],
+  "expected": "02002d040002040912"
+ },
+ {
+  "device": "prime_wireless_wired",
+  "method": "set_polling_rate",
+  "args": [
+   125
+  ],
+  "expected": "02002b03"
+ },
+ {
+  "device": "prime_wireless_wired",
+  "method": "set_polling_rate",
+  "args": [
+   250
+  ],
+  "expected": "02002b02"
+ },
+ {
+  "device": "prime_wireless_wired",
+  "method": "set_polling_rate",
+  "args": [
+   500
+  ],
+  "expected": "02002b01"
+ },
+ {
+  "device": "prime_wireless_wired",
+  "method": "set_polling_rate",
+  "args": [
+   1000
+  ],
+  "expected": "02002b00"
+ },
+ {
+  "device": "prime_wireless_wired",
+  "method": "set_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "0200210100abcdef"
+ },
+ {
+  "device": "prime_wireless_wired",
+  "method": "set_color",
+  "args": [
+   "red"
+  ],
+  "expected": "0200210100ff0000"
+ },
+ {
+  "device": "prime_wireless_wired",
+  "method": "set_buttons_mapping",
+  "args": [
+   "default"
+  ],
+  "expected": "02002a01000000000200000000030000000004000000000500000000300000000031000000003200000000"
+ },
+ {
+  "device": "prime_wireless_wired",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(button2=button6)"
+  ],
+  "expected": "02002a01000000000600000000030000000004000000000500000000300000000031000000003200000000"
+ },
+ {
+  "device": "prime_wireless_wired",
+  "method": "set_buttons_mapping",
+  "args": [
+   {
+    "buttons": {
+     "button2": "button6"
+    }
+   }
+  ],
+  "expected": "02002a01000000000600000000030000000004000000000500000000300000000031000000003200000000"
+ },
+ {
+  "device": "prime_wireless_wired",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(ScrollUp=ScrollDown; ScrollDown=ScrollUp)"
+  ],
+  "expected": "02002a01000000000200000000030000000004000000000500000000300000000032000000003100000000"
+ },
+ {
+  "device": "prime_wireless_wired",
+  "method": "set_sleep_timer",
+  "args": [
+   0
+  ],
+  "expected": "020029000000"
+ },
+ {
+  "device": "prime_wireless_wired",
+  "method": "set_sleep_timer",
+  "args": [
+   1
+  ],
+  "expected": "02002960ea00"
+ },
+ {
+  "device": "prime_wireless_wired",
+  "method": "set_sleep_timer",
+  "args": [
+   5
+  ],
+  "expected": "020029e09304"
+ },
+ {
+  "device": "prime_wireless_wired",
+  "method": "set_sleep_timer",
+  "args": [
+   20
+  ],
+  "expected": "020029804f12"
+ },
+ {
+  "device": "prime_wireless_wired",
+  "method": "set_dim_timer",
+  "args": [
+   0
+  ],
+  "expected": "0200230f010000000000"
+ },
+ {
+  "device": "prime_wireless_wired",
+  "method": "set_dim_timer",
+  "args": [
+   30
+  ],
+  "expected": "0200230f010000307500"
+ },
+ {
+  "device": "prime_wireless_wired",
+  "method": "set_dim_timer",
+  "args": [
+   60
+  ],
+  "expected": "0200230f01000060ea00"
+ },
+ {
+  "device": "prime_wireless_wired",
+  "method": "set_dim_timer",
+  "args": [
+   300
+  ],
+  "expected": "0200230f010000e09304"
+ },
+ {
+  "device": "prime_wireless_wired",
+  "method": "set_dim_timer",
+  "args": [
+   1200
+  ],
+  "expected": "0200230f010000804f12"
+ },
+ {
+  "device": "prime_wireless_wired",
+  "method": "set_default_lighting",
+  "args": [
+   "off"
+  ],
+  "expected": "02002700"
+ },
+ {
+  "device": "prime_wireless_wired",
+  "method": "set_default_lighting",
+  "args": [
+   "rainbow"
+  ],
+  "expected": "02002701"
+ },
+ {
+  "device": "prime_wireless_wired",
+  "method": "save",
+  "args": [],
+  "expected": "02001100"
+ },
+ {
+  "device": "prime_wireless_wireless",
+  "method": "set_sensitivity",
+  "args": [
+   100
+  ],
+  "expected": "02006d010000"
+ },
+ {
+  "device": "prime_wireless_wireless",
+  "method": "set_sensitivity",
+  "args": [
+   200
+  ],
+  "expected": "02006d010002"
+ },
+ {
+  "device": "prime_wireless_wireless",
+  "method": "set_sensitivity",
+  "args": [
+   300
+  ],
+  "expected": "02006d010003"
+ },
+ {
+  "device": "prime_wireless_wireless",
+  "method": "set_sensitivity",
+  "args": [
+   18000
+  ],
+  "expected": "02006d0100d6"
+ },
+ {
+  "device": "prime_wireless_wireless",
+  "method": "set_sensitivity",
+  "args": [
+   "200,400"
+  ],
+  "expected": "02006d02000204"
+ },
+ {
+  "device": "prime_wireless_wireless",
+  "method": "set_sensitivity",
+  "args": [
+   "200,400,800,1600"
+  ],
+  "expected": "02006d040002040912"
+ },
+ {
+  "device": "prime_wireless_wireless",
+  "method": "set_polling_rate",
+  "args": [
+   125
+  ],
+  "expected": "02006b03"
+ },
+ {
+  "device": "prime_wireless_wireless",
+  "method": "set_polling_rate",
+  "args": [
+   250
+  ],
+  "expected": "02006b02"
+ },
+ {
+  "device": "prime_wireless_wireless",
+  "method": "set_polling_rate",
+  "args": [
+   500
+  ],
+  "expected": "02006b01"
+ },
+ {
+  "device": "prime_wireless_wireless",
+  "method": "set_polling_rate",
+  "args": [
+   1000
+  ],
+  "expected": "02006b00"
+ },
+ {
+  "device": "prime_wireless_wireless",
+  "method": "set_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "0200610100abcdef"
+ },
+ {
+  "device": "prime_wireless_wireless",
+  "method": "set_color",
+  "args": [
+   "red"
+  ],
+  "expected": "0200610100ff0000"
+ },
+ {
+  "device": "prime_wireless_wireless",
+  "method": "set_buttons_mapping",
+  "args": [
+   "default"
+  ],
+  "expected": "02006a01000000000200000000030000000004000000000500000000300000000031000000003200000000"
+ },
+ {
+  "device": "prime_wireless_wireless",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(button2=button6)"
+  ],
+  "expected": "02006a01000000000600000000030000000004000000000500000000300000000031000000003200000000"
+ },
+ {
+  "device": "prime_wireless_wireless",
+  "method": "set_buttons_mapping",
+  "args": [
+   {
+    "buttons": {
+     "button2": "button6"
+    }
+   }
+  ],
+  "expected": "02006a01000000000600000000030000000004000000000500000000300000000031000000003200000000"
+ },
+ {
+  "device": "prime_wireless_wireless",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(ScrollUp=ScrollDown; ScrollDown=ScrollUp)"
+  ],
+  "expected": "02006a01000000000200000000030000000004000000000500000000300000000032000000003100000000"
+ },
+ {
+  "device": "prime_wireless_wireless",
+  "method": "set_sleep_timer",
+  "args": [
+   0
+  ],
+  "expected": "020069000000"
+ },
+ {
+  "device": "prime_wireless_wireless",
+  "method": "set_sleep_timer",
+  "args": [
+   1
+  ],
+  "expected": "02006960ea00"
+ },
+ {
+  "device": "prime_wireless_wireless",
+  "method": "set_sleep_timer",
+  "args": [
+   5
+  ],
+  "expected": "020069e09304"
+ },
+ {
+  "device": "prime_wireless_wireless",
+  "method": "set_sleep_timer",
+  "args": [
+   20
+  ],
+  "expected": "020069804f12"
+ },
+ {
+  "device": "prime_wireless_wireless",
+  "method": "set_dim_timer",
+  "args": [
+   0
+  ],
+  "expected": "0200630f010000000000"
+ },
+ {
+  "device": "prime_wireless_wireless",
+  "method": "set_dim_timer",
+  "args": [
+   30
+  ],
+  "expected": "0200630f010000307500"
+ },
+ {
+  "device": "prime_wireless_wireless",
+  "method": "set_dim_timer",
+  "args": [
+   60
+  ],
+  "expected": "0200630f01000060ea00"
+ },
+ {
+  "device": "prime_wireless_wireless",
+  "method": "set_dim_timer",
+  "args": [
+   300
+  ],
+  "expected": "0200630f010000e09304"
+ },
+ {
+  "device": "prime_wireless_wireless",
+  "method": "set_dim_timer",
+  "args": [
+   1200
+  ],
+  "expected": "0200630f010000804f12"
+ },
+ {
+  "device": "prime_wireless_wireless",
+  "method": "set_default_lighting",
+  "args": [
+   "off"
+  ],
+  "expected": "02006700"
+ },
+ {
+  "device": "prime_wireless_wireless",
+  "method": "set_default_lighting",
+  "args": [
+   "rainbow"
+  ],
+  "expected": "02006701"
+ },
+ {
+  "device": "prime_wireless_wireless",
+  "method": "save",
+  "args": [],
+  "expected": "02005100"
+ },
+ {
+  "device": "rival110",
+  "method": "set_sensitivity1",
+  "args": [
+   200
+  ],
+  "expected": "0200030104",
+  "total_length": 34
+ },
+ {
+  "device": "rival110",
+  "method": "set_sensitivity1",
+  "args": [
+   210
+  ],
+  "expected": "0200030104",
+  "total_length": 34
+ },
+ {
+  "device": "rival110",
+  "method": "set_sensitivity1",
+  "args": [
+   290
+  ],
+  "expected": "0200030106",
+  "total_length": 34
+ },
+ {
+  "device": "rival110",
+  "method": "set_sensitivity1",
+  "args": [
+   4000
+  ],
+  "expected": "020003015c",
+  "total_length": 34
+ },
+ {
+  "device": "rival110",
+  "method": "set_sensitivity1",
+  "args": [
+   7200
+  ],
+  "expected": "02000301a7",
+  "total_length": 34
+ },
+ {
+  "device": "rival110",
+  "method": "set_sensitivity2",
+  "args": [
+   200
+  ],
+  "expected": "0200030204",
+  "total_length": 34
+ },
+ {
+  "device": "rival110",
+  "method": "set_sensitivity2",
+  "args": [
+   210
+  ],
+  "expected": "0200030204",
+  "total_length": 34
+ },
+ {
+  "device": "rival110",
+  "method": "set_sensitivity2",
+  "args": [
+   290
+  ],
+  "expected": "0200030206",
+  "total_length": 34
+ },
+ {
+  "device": "rival110",
+  "method": "set_sensitivity2",
+  "args": [
+   4000
+  ],
+  "expected": "020003025c",
+  "total_length": 34
+ },
+ {
+  "device": "rival110",
+  "method": "set_sensitivity2",
+  "args": [
+   7200
+  ],
+  "expected": "02000302a7",
+  "total_length": 34
+ },
+ {
+  "device": "rival110",
+  "method": "set_polling_rate",
+  "args": [
+   125
+  ],
+  "expected": "0200040004",
+  "total_length": 34
+ },
+ {
+  "device": "rival110",
+  "method": "set_polling_rate",
+  "args": [
+   250
+  ],
+  "expected": "0200040003",
+  "total_length": 34
+ },
+ {
+  "device": "rival110",
+  "method": "set_polling_rate",
+  "args": [
+   500
+  ],
+  "expected": "0200040002",
+  "total_length": 34
+ },
+ {
+  "device": "rival110",
+  "method": "set_polling_rate",
+  "args": [
+   1000
+  ],
+  "expected": "0200040001",
+  "total_length": 34
+ },
+ {
+  "device": "rival110",
+  "method": "set_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "02000500abcdef",
+  "total_length": 34
+ },
+ {
+  "device": "rival110",
+  "method": "set_color",
+  "args": [
+   "red"
+  ],
+  "expected": "02000500ff0000",
+  "total_length": 34
+ },
+ {
+  "device": "rival110",
+  "method": "set_light_effect",
+  "args": [
+   "steady"
+  ],
+  "expected": "0200070001",
+  "total_length": 34
+ },
+ {
+  "device": "rival110",
+  "method": "set_light_effect",
+  "args": [
+   "breath"
+  ],
+  "expected": "0200070003",
+  "total_length": 34
+ },
+ {
+  "device": "rival110",
+  "method": "set_light_effect",
+  "args": [
+   1
+  ],
+  "expected": "0200070001",
+  "total_length": 34
+ },
+ {
+  "device": "rival110",
+  "method": "set_light_effect",
+  "args": [
+   2
+  ],
+  "expected": "0200070002",
+  "total_length": 34
+ },
+ {
+  "device": "rival110",
+  "method": "set_light_effect",
+  "args": [
+   3
+  ],
+  "expected": "0200070003",
+  "total_length": 34
+ },
+ {
+  "device": "rival110",
+  "method": "set_light_effect",
+  "args": [
+   4
+  ],
+  "expected": "0200070004",
+  "total_length": 34
+ },
+ {
+  "device": "rival110",
+  "method": "set_btn6_mode",
+  "args": [
+   "dpi"
+  ],
+  "expected": "02000b00",
+  "total_length": 34
+ },
+ {
+  "device": "rival110",
+  "method": "set_btn6_mode",
+  "args": [
+   "os"
+  ],
+  "expected": "02000b01",
+  "total_length": 34
+ },
+ {
+  "device": "rival3",
+  "method": "set_sensitivity",
+  "args": [
+   200
+  ],
+  "expected": "02000b00010104"
+ },
+ {
+  "device": "rival3",
+  "method": "set_sensitivity",
+  "args": [
+   "200"
+  ],
+  "expected": "02000b00010104"
+ },
+ {
+  "device": "rival3",
+  "method": "set_sensitivity",
+  "args": [
+   "200,400"
+  ],
+  "expected": "02000b0002010408"
+ },
+ {
+  "device": "rival3",
+  "method": "set_sensitivity",
+  "args": [
+   "200,400,800,1600"
+  ],
+  "expected": "02000b00040104081224"
+ },
+ {
+  "device": "rival3",
+  "method": "set_polling_rate",
+  "args": [
+   125
+  ],
+  "expected": "0200040004"
+ },
+ {
+  "device": "rival3",
+  "method": "set_polling_rate",
+  "args": [
+   250
+  ],
+  "expected": "0200040003"
+ },
+ {
+  "device": "rival3",
+  "method": "set_polling_rate",
+  "args": [
+   500
+  ],
+  "expected": "0200040002"
+ },
+ {
+  "device": "rival3",
+  "method": "set_polling_rate",
+  "args": [
+   1000
+  ],
+  "expected": "0200040001"
+ },
+ {
+  "device": "rival3",
+  "method": "set_z1_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "0200050001abcdef64"
+ },
+ {
+  "device": "rival3",
+  "method": "set_z1_color",
+  "args": [
+   "red"
+  ],
+  "expected": "0200050001ff000064"
+ },
+ {
+  "device": "rival3",
+  "method": "set_z2_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "0200050002abcdef64"
+ },
+ {
+  "device": "rival3",
+  "method": "set_z2_color",
+  "args": [
+   "red"
+  ],
+  "expected": "0200050002ff000064"
+ },
+ {
+  "device": "rival3",
+  "method": "set_z3_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "0200050003abcdef64"
+ },
+ {
+  "device": "rival3",
+  "method": "set_z3_color",
+  "args": [
+   "red"
+  ],
+  "expected": "0200050003ff000064"
+ },
+ {
+  "device": "rival3",
+  "method": "set_logo_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "0200050004abcdef64"
+ },
+ {
+  "device": "rival3",
+  "method": "set_logo_color",
+  "args": [
+   "red"
+  ],
+  "expected": "0200050004ff000064"
+ },
+ {
+  "device": "rival3",
+  "method": "set_light_effect",
+  "args": [
+   "rainbow-shift"
+  ],
+  "expected": "0200060000"
+ },
+ {
+  "device": "rival3",
+  "method": "set_light_effect",
+  "args": [
+   "breath-fast"
+  ],
+  "expected": "0200060001"
+ },
+ {
+  "device": "rival3",
+  "method": "set_light_effect",
+  "args": [
+   "breath"
+  ],
+  "expected": "0200060002"
+ },
+ {
+  "device": "rival3",
+  "method": "set_light_effect",
+  "args": [
+   "breath-slow"
+  ],
+  "expected": "0200060003"
+ },
+ {
+  "device": "rival3",
+  "method": "set_light_effect",
+  "args": [
+   "steady"
+  ],
+  "expected": "0200060004"
+ },
+ {
+  "device": "rival3",
+  "method": "set_light_effect",
+  "args": [
+   "rainbow-breath"
+  ],
+  "expected": "0200060005"
+ },
+ {
+  "device": "rival3",
+  "method": "set_light_effect",
+  "args": [
+   "disco"
+  ],
+  "expected": "0200060006"
+ },
+ {
+  "device": "rival3",
+  "method": "set_buttons_mapping",
+  "args": [
+   "default"
+  ],
+  "expected": "0200070001000200030004000500300031003200"
+ },
+ {
+  "device": "rival3",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(button2=button6)"
+  ],
+  "expected": "0200070001000600030004000500300031003200"
+ },
+ {
+  "device": "rival3",
+  "method": "set_buttons_mapping",
+  "args": [
+   {
+    "buttons": {
+     "button2": "button6"
+    }
+   }
+  ],
+  "expected": "0200070001000600030004000500300031003200"
+ },
+ {
+  "device": "rival3",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(ScrollUp=ScrollDown; ScrollDown=ScrollUp)"
+  ],
+  "expected": "0200070001000200030004000500300032003100"
+ },
+ {
+  "device": "rival3",
+  "method": "save",
+  "args": [],
+  "expected": "02000900"
+ },
+ {
+  "device": "rival300",
+  "method": "set_sensitivity1",
+  "args": [
+   50
+  ],
+  "expected": "0200030101"
+ },
+ {
+  "device": "rival300",
+  "method": "set_sensitivity1",
+  "args": [
+   100
+  ],
+  "expected": "0200030102"
+ },
+ {
+  "device": "rival300",
+  "method": "set_sensitivity1",
+  "args": [
+   120
+  ],
+  "expected": "0200030102"
+ },
+ {
+  "device": "rival300",
+  "method": "set_sensitivity1",
+  "args": [
+   1000
+  ],
+  "expected": "0200030114"
+ },
+ {
+  "device": "rival300",
+  "method": "set_sensitivity1",
+  "args": [
+   2000
+  ],
+  "expected": "0200030128"
+ },
+ {
+  "device": "rival300",
+  "method": "set_sensitivity1",
+  "args": [
+   6500
+  ],
+  "expected": "0200030182"
+ },
+ {
+  "device": "rival300",
+  "method": "set_sensitivity2",
+  "args": [
+   50
+  ],
+  "expected": "0200030201"
+ },
+ {
+  "device": "rival300",
+  "method": "set_sensitivity2",
+  "args": [
+   100
+  ],
+  "expected": "0200030202"
+ },
+ {
+  "device": "rival300",
+  "method": "set_sensitivity2",
+  "args": [
+   120
+  ],
+  "expected": "0200030202"
+ },
+ {
+  "device": "rival300",
+  "method": "set_sensitivity2",
+  "args": [
+   1000
+  ],
+  "expected": "0200030214"
+ },
+ {
+  "device": "rival300",
+  "method": "set_sensitivity2",
+  "args": [
+   2000
+  ],
+  "expected": "0200030228"
+ },
+ {
+  "device": "rival300",
+  "method": "set_sensitivity2",
+  "args": [
+   6500
+  ],
+  "expected": "0200030282"
+ },
+ {
+  "device": "rival300",
+  "method": "set_polling_rate",
+  "args": [
+   125
+  ],
+  "expected": "0200040004"
+ },
+ {
+  "device": "rival300",
+  "method": "set_polling_rate",
+  "args": [
+   250
+  ],
+  "expected": "0200040003"
+ },
+ {
+  "device": "rival300",
+  "method": "set_polling_rate",
+  "args": [
+   500
+  ],
+  "expected": "0200040002"
+ },
+ {
+  "device": "rival300",
+  "method": "set_polling_rate",
+  "args": [
+   1000
+  ],
+  "expected": "0200040001"
+ },
+ {
+  "device": "rival300",
+  "method": "set_logo_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "02000801abcdef"
+ },
+ {
+  "device": "rival300",
+  "method": "set_logo_color",
+  "args": [
+   "red"
+  ],
+  "expected": "02000801ff0000"
+ },
+ {
+  "device": "rival300",
+  "method": "set_wheel_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "02000802abcdef"
+ },
+ {
+  "device": "rival300",
+  "method": "set_wheel_color",
+  "args": [
+   "red"
+  ],
+  "expected": "02000802ff0000"
+ },
+ {
+  "device": "rival300",
+  "method": "set_logo_light_effect",
+  "args": [
+   "steady"
+  ],
+  "expected": "0200070101"
+ },
+ {
+  "device": "rival300",
+  "method": "set_logo_light_effect",
+  "args": [
+   "breath"
+  ],
+  "expected": "0200070103"
+ },
+ {
+  "device": "rival300",
+  "method": "set_logo_light_effect",
+  "args": [
+   1
+  ],
+  "expected": "0200070101"
+ },
+ {
+  "device": "rival300",
+  "method": "set_logo_light_effect",
+  "args": [
+   2
+  ],
+  "expected": "0200070102"
+ },
+ {
+  "device": "rival300",
+  "method": "set_logo_light_effect",
+  "args": [
+   3
+  ],
+  "expected": "0200070103"
+ },
+ {
+  "device": "rival300",
+  "method": "set_logo_light_effect",
+  "args": [
+   4
+  ],
+  "expected": "0200070104"
+ },
+ {
+  "device": "rival300",
+  "method": "set_wheel_light_effect",
+  "args": [
+   "steady"
+  ],
+  "expected": "0200070201"
+ },
+ {
+  "device": "rival300",
+  "method": "set_wheel_light_effect",
+  "args": [
+   "breath"
+  ],
+  "expected": "0200070203"
+ },
+ {
+  "device": "rival300",
+  "method": "set_wheel_light_effect",
+  "args": [
+   1
+  ],
+  "expected": "0200070201"
+ },
+ {
+  "device": "rival300",
+  "method": "set_wheel_light_effect",
+  "args": [
+   2
+  ],
+  "expected": "0200070202"
+ },
+ {
+  "device": "rival300",
+  "method": "set_wheel_light_effect",
+  "args": [
+   3
+  ],
+  "expected": "0200070203"
+ },
+ {
+  "device": "rival300",
+  "method": "set_wheel_light_effect",
+  "args": [
+   4
+  ],
+  "expected": "0200070204"
+ },
+ {
+  "device": "rival300",
+  "method": "set_buttons_mapping",
+  "args": [
+   "default"
+  ],
+  "expected": "02003100010000000002000000000300000000040000000005000000003000000000"
+ },
+ {
+  "device": "rival300",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(button2=button6)"
+  ],
+  "expected": "02003100010000000006000000000300000000040000000005000000003000000000"
+ },
+ {
+  "device": "rival300",
+  "method": "set_buttons_mapping",
+  "args": [
+   {
+    "buttons": {
+     "button2": "button6"
+    }
+   }
+  ],
+  "expected": "02003100010000000006000000000300000000040000000005000000003000000000"
+ },
+ {
+  "device": "rival300",
+  "method": "save",
+  "args": [],
+  "expected": "02000900"
+ },
+ {
+  "device": "rival300s",
+  "method": "set_sensitivity1",
+  "args": [
+   200
+  ],
+  "expected": "0200030104",
+  "total_length": 34
+ },
+ {
+  "device": "rival300s",
+  "method": "set_sensitivity1",
+  "args": [
+   210
+  ],
+  "expected": "0200030104",
+  "total_length": 34
+ },
+ {
+  "device": "rival300s",
+  "method": "set_sensitivity1",
+  "args": [
+   290
+  ],
+  "expected": "0200030106",
+  "total_length": 34
+ },
+ {
+  "device": "rival300s",
+  "method": "set_sensitivity1",
+  "args": [
+   4000
+  ],
+  "expected": "020003015c",
+  "total_length": 34
+ },
+ {
+  "device": "rival300s",
+  "method": "set_sensitivity1",
+  "args": [
+   7200
+  ],
+  "expected": "02000301a7",
+  "total_length": 34
+ },
+ {
+  "device": "rival300s",
+  "method": "set_sensitivity2",
+  "args": [
+   200
+  ],
+  "expected": "0200030204",
+  "total_length": 34
+ },
+ {
+  "device": "rival300s",
+  "method": "set_sensitivity2",
+  "args": [
+   210
+  ],
+  "expected": "0200030204",
+  "total_length": 34
+ },
+ {
+  "device": "rival300s",
+  "method": "set_sensitivity2",
+  "args": [
+   290
+  ],
+  "expected": "0200030206",
+  "total_length": 34
+ },
+ {
+  "device": "rival300s",
+  "method": "set_sensitivity2",
+  "args": [
+   4000
+  ],
+  "expected": "020003025c",
+  "total_length": 34
+ },
+ {
+  "device": "rival300s",
+  "method": "set_sensitivity2",
+  "args": [
+   7200
+  ],
+  "expected": "02000302a7",
+  "total_length": 34
+ },
+ {
+  "device": "rival300s",
+  "method": "set_polling_rate",
+  "args": [
+   125
+  ],
+  "expected": "0200040004",
+  "total_length": 34
+ },
+ {
+  "device": "rival300s",
+  "method": "set_polling_rate",
+  "args": [
+   250
+  ],
+  "expected": "0200040003",
+  "total_length": 34
+ },
+ {
+  "device": "rival300s",
+  "method": "set_polling_rate",
+  "args": [
+   500
+  ],
+  "expected": "0200040002",
+  "total_length": 34
+ },
+ {
+  "device": "rival300s",
+  "method": "set_polling_rate",
+  "args": [
+   1000
+  ],
+  "expected": "0200040001",
+  "total_length": 34
+ },
+ {
+  "device": "rival300s",
+  "method": "set_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "02000500abcdef",
+  "total_length": 34
+ },
+ {
+  "device": "rival300s",
+  "method": "set_color",
+  "args": [
+   "red"
+  ],
+  "expected": "02000500ff0000",
+  "total_length": 34
+ },
+ {
+  "device": "rival300s",
+  "method": "set_light_effect",
+  "args": [
+   "steady"
+  ],
+  "expected": "0200070001",
+  "total_length": 34
+ },
+ {
+  "device": "rival300s",
+  "method": "set_light_effect",
+  "args": [
+   "breath"
+  ],
+  "expected": "0200070003",
+  "total_length": 34
+ },
+ {
+  "device": "rival300s",
+  "method": "set_light_effect",
+  "args": [
+   1
+  ],
+  "expected": "0200070001",
+  "total_length": 34
+ },
+ {
+  "device": "rival300s",
+  "method": "set_light_effect",
+  "args": [
+   2
+  ],
+  "expected": "0200070002",
+  "total_length": 34
+ },
+ {
+  "device": "rival300s",
+  "method": "set_light_effect",
+  "args": [
+   3
+  ],
+  "expected": "0200070003",
+  "total_length": 34
+ },
+ {
+  "device": "rival300s",
+  "method": "set_light_effect",
+  "args": [
+   4
+  ],
+  "expected": "0200070004",
+  "total_length": 34
+ },
+ {
+  "device": "rival300s",
+  "method": "set_btn6_mode",
+  "args": [
+   "dpi"
+  ],
+  "expected": "02000b00",
+  "total_length": 34
+ },
+ {
+  "device": "rival300s",
+  "method": "set_btn6_mode",
+  "args": [
+   "os"
+  ],
+  "expected": "02000b01",
+  "total_length": 34
+ },
+ {
+  "device": "rival310",
+  "method": "set_sensitivity1",
+  "args": [
+   100
+  ],
+  "expected": "0200530001000042"
+ },
+ {
+  "device": "rival310",
+  "method": "set_sensitivity1",
+  "args": [
+   200
+  ],
+  "expected": "0200530001010042"
+ },
+ {
+  "device": "rival310",
+  "method": "set_sensitivity1",
+  "args": [
+   1000
+  ],
+  "expected": "0200530001090042"
+ },
+ {
+  "device": "rival310",
+  "method": "set_sensitivity1",
+  "args": [
+   12000
+  ],
+  "expected": "0200530001770042"
+ },
+ {
+  "device": "rival310",
+  "method": "set_sensitivity2",
+  "args": [
+   100
+  ],
+  "expected": "0200530002000042"
+ },
+ {
+  "device": "rival310",
+  "method": "set_sensitivity2",
+  "args": [
+   200
+  ],
+  "expected": "0200530002010042"
+ },
+ {
+  "device": "rival310",
+  "method": "set_sensitivity2",
+  "args": [
+   1000
+  ],
+  "expected": "0200530002090042"
+ },
+ {
+  "device": "rival310",
+  "method": "set_sensitivity2",
+  "args": [
+   12000
+  ],
+  "expected": "0200530002770042"
+ },
+ {
+  "device": "rival310",
+  "method": "set_polling_rate",
+  "args": [
+   125
+  ],
+  "expected": "0200540004"
+ },
+ {
+  "device": "rival310",
+  "method": "set_polling_rate",
+  "args": [
+   250
+  ],
+  "expected": "0200540003"
+ },
+ {
+  "device": "rival310",
+  "method": "set_polling_rate",
+  "args": [
+   500
+  ],
+  "expected": "0200540002"
+ },
+ {
+  "device": "rival310",
+  "method": "set_polling_rate",
+  "args": [
+   1000
+  ],
+  "expected": "0200540001"
+ },
+ {
+  "device": "rival310",
+  "method": "set_logo_color",
+  "args": [
+   "rgbgradient(duration=1000; colors=0%: #ff0000, 33%: #00ff00, 66%: #0000ff)"
+  ],
+  "expected": "03005b0000e8030000000000000000000000000000000000000000000004ff0000ff00000000ff00540000ff54ff000057"
+ },
+ {
+  "device": "rival310",
+  "method": "set_wheel_color",
+  "args": [
+   "rgbgradient(duration=5000; colors=0%: #112233, 25%: #445566, 50%: #778899, 75%: #AABBCC)"
+  ],
+  "expected": "03005b000188130000000000000000000000000000000000000000000005112233112233004455663f77889940aabbcc4011223340"
+ },
+ {
+  "device": "rival310",
+  "method": "set_wheel_color",
+  "args": [
+   "#FF1800"
+  ],
+  "expected": "03005b0001e8030000000000000000000000000000010000000000000001ff1800ff180000"
+ },
+ {
+  "device": "rival310",
+  "method": "set_buttons_mapping",
+  "args": [
+   "default"
+  ],
+  "expected": "02003100010000000002000000000300000000040000000005000000003000000000"
+ },
+ {
+  "device": "rival310",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(button2=button6)"
+  ],
+  "expected": "02003100010000000006000000000300000000040000000005000000003000000000"
+ },
+ {
+  "device": "rival310",
+  "method": "set_buttons_mapping",
+  "args": [
+   {
+    "buttons": {
+     "button2": "button6"
+    }
+   }
+  ],
+  "expected": "02003100010000000006000000000300000000040000000005000000003000000000"
+ },
+ {
+  "device": "rival310",
+  "method": "save",
+  "args": [],
+  "expected": "02005900"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_sensitivity",
+  "args": [
+   200
+  ],
+  "expected": "02003401000404"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_sensitivity",
+  "args": [
+   "200"
+  ],
+  "expected": "02003401000404"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_sensitivity",
+  "args": [
+   "200:300,400:500"
+  ],
+  "expected": "02003402000406080b"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_sensitivity",
+  "args": [
+   "200,400,800,1600:1800"
+  ],
+  "expected": "02003404000404080812122429"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_polling_rate",
+  "args": [
+   125
+  ],
+  "expected": "02002b04"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_polling_rate",
+  "args": [
+   250
+  ],
+  "expected": "02002b03"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_polling_rate",
+  "args": [
+   500
+  ],
+  "expected": "02002b02"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_polling_rate",
+  "args": [
+   1000
+  ],
+  "expected": "02002b01"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_z1_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "02002101abcdef"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_z1_color",
+  "args": [
+   "red"
+  ],
+  "expected": "02002101ff0000"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_z2_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "02002102000000abcdef"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_z2_color",
+  "args": [
+   "red"
+  ],
+  "expected": "02002102000000ff0000"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_z3_color",
+  "args": [
+   "#ABCDEF"
+  ],
+  "expected": "02002104000000000000abcdef"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_z3_color",
+  "args": [
+   "red"
+  ],
+  "expected": "02002104000000000000ff0000"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_reactive_color",
+  "args": [
+   "red"
+  ],
+  "expected": "0200260100ff0000"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_reactive_color",
+  "args": [
+   "#ff1802"
+  ],
+  "expected": "0200260100ff1802"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_reactive_color",
+  "args": [
+   "disable"
+  ],
+  "expected": "0200260000000000"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_reactive_color",
+  "args": [
+   "off"
+  ],
+  "expected": "0200260000000000"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_led_brightness",
+  "args": [
+   0
+  ],
+  "expected": "02002300"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_led_brightness",
+  "args": [
+   100
+  ],
+  "expected": "02002364"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_rainbow_effect",
+  "args": [
+   "all"
+  ],
+  "expected": "02002207"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_rainbow_effect",
+  "args": [
+   "bottom"
+  ],
+  "expected": "02002204"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_rainbow_effect",
+  "args": [
+   "middle"
+  ],
+  "expected": "02002202"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_rainbow_effect",
+  "args": [
+   "top"
+  ],
+  "expected": "02002201"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_rainbow_effect",
+  "args": [
+   "bottom-middle"
+  ],
+  "expected": "02002206"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_rainbow_effect",
+  "args": [
+   "middle-top"
+  ],
+  "expected": "02002203"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_rainbow_effect",
+  "args": [
+   "bottom-top"
+  ],
+  "expected": "02002205"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_buttons_mapping",
+  "args": [
+   "default"
+  ],
+  "expected": "02002a01000000000200000000030000000004000000000500000000300000000031000000003200000000"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(button2=button6)"
+  ],
+  "expected": "02002a01000000000600000000030000000004000000000500000000300000000031000000003200000000"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_buttons_mapping",
+  "args": [
+   {
+    "buttons": {
+     "button2": "button6"
+    }
+   }
+  ],
+  "expected": "02002a01000000000600000000030000000004000000000500000000300000000031000000003200000000"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(ScrollUp=ScrollDown; ScrollDown=ScrollUp)"
+  ],
+  "expected": "02002a01000000000200000000030000000004000000000500000000300000000032000000003100000000"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_default_lighting",
+  "args": [
+   "off"
+  ],
+  "expected": "0200270000"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_default_lighting",
+  "args": [
+   "reactive"
+  ],
+  "expected": "0200270001"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_default_lighting",
+  "args": [
+   "rainbow"
+  ],
+  "expected": "0200270100"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "set_default_lighting",
+  "args": [
+   "reactive-rainbow"
+  ],
+  "expected": "0200270101"
+ },
+ {
+  "device": "rival3_gen2",
+  "method": "save",
+  "args": [],
+  "expected": "02001100"
+ },
+ {
+  "device": "rival3_wireless",
+  "method": "set_sensitivity",
+  "args": [
+   100
+  ],
+  "expected": "02002001010000"
+ },
+ {
+  "device": "rival3_wireless",
+  "method": "set_sensitivity",
+  "args": [
+   200
+  ],
+  "expected": "02002001010200"
+ },
+ {
+  "device": "rival3_wireless",
+  "method": "set_sensitivity",
+  "args": [
+   300
+  ],
+  "expected": "02002001010300"
+ },
+ {
+  "device": "rival3_wireless",
+  "method": "set_sensitivity",
+  "args": [
+   18000
+  ],
+  "expected": "0200200101d600"
+ },
+ {
+  "device": "rival3_wireless",
+  "method": "set_sensitivity",
+  "args": [
+   "200,400"
+  ],
+  "expected": "020020020102000400"
+ },
+ {
+  "device": "rival3_wireless",
+  "method": "set_sensitivity",
+  "args": [
+   "200,400,800,1600"
+  ],
+  "expected": "02002004010200040009001200"
+ },
+ {
+  "device": "rival3_wireless",
+  "method": "set_polling_rate",
+  "args": [
+   125
+  ],
+  "expected": "02001703"
+ },
+ {
+  "device": "rival3_wireless",
+  "method": "set_polling_rate",
+  "args": [
+   250
+  ],
+  "expected": "02001702"
+ },
+ {
+  "device": "rival3_wireless",
+  "method": "set_polling_rate",
+  "args": [
+   500
+  ],
+  "expected": "02001701"
+ },
+ {
+  "device": "rival3_wireless",
+  "method": "set_polling_rate",
+  "args": [
+   1000
+  ],
+  "expected": "02001700"
+ },
+ {
+  "device": "rival3_wireless",
+  "method": "set_buttons_mapping",
+  "args": [
+   "default"
+  ],
+  "expected": "020019010000000002000000000300000000040000000005000000003000000000"
+ },
+ {
+  "device": "rival3_wireless",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(button2=button6)"
+  ],
+  "expected": "020019010000000006000000000300000000040000000005000000003000000000"
+ },
+ {
+  "device": "rival3_wireless",
+  "method": "set_buttons_mapping",
+  "args": [
+   {
+    "buttons": {
+     "button2": "button6"
+    }
+   }
+  ],
+  "expected": "020019010000000006000000000300000000040000000005000000003000000000"
+ },
+ {
+  "device": "rival3_wireless",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(Button1=ScrollDown; Button2=ScrollUp)"
+  ],
+  "expected": "020019320000000031000000000300000000040000000005000000003000000000"
+ },
+ {
+  "device": "rival3_wireless",
+  "method": "save",
+  "args": [],
+  "expected": "020009"
+ },
+ {
+  "device": "rival3_wireless_gen2",
+  "method": "set_sensitivity",
+  "args": [
+   100
+  ],
+  "expected": "02002c010100000000000000000000"
+ },
+ {
+  "device": "rival3_wireless_gen2",
+  "method": "set_sensitivity",
+  "args": [
+   200
+  ],
+  "expected": "02002c010102000000000200000000"
+ },
+ {
+  "device": "rival3_wireless_gen2",
+  "method": "set_sensitivity",
+  "args": [
+   300
+  ],
+  "expected": "02002c010103000000000300000000"
+ },
+ {
+  "device": "rival3_wireless_gen2",
+  "method": "set_sensitivity",
+  "args": [
+   18000
+  ],
+  "expected": "02002c0101d600000000d600000000"
+ },
+ {
+  "device": "rival3_wireless_gen2",
+  "method": "set_sensitivity",
+  "args": [
+   "200,400"
+  ],
+  "expected": "02002c020102040000000204000000"
+ },
+ {
+  "device": "rival3_wireless_gen2",
+  "method": "set_sensitivity",
+  "args": [
+   "200:300,400:500,800,1600"
+  ],
+  "expected": "02002c040102040912000305091200"
+ },
+ {
+  "device": "rival3_wireless_gen2",
+  "method": "set_polling_rate",
+  "args": [
+   125
+  ],
+  "expected": "02001703"
+ },
+ {
+  "device": "rival3_wireless_gen2",
+  "method": "set_polling_rate",
+  "args": [
+   250
+  ],
+  "expected": "02001702"
+ },
+ {
+  "device": "rival3_wireless_gen2",
+  "method": "set_polling_rate",
+  "args": [
+   500
+  ],
+  "expected": "02001701"
+ },
+ {
+  "device": "rival3_wireless_gen2",
+  "method": "set_polling_rate",
+  "args": [
+   1000
+  ],
+  "expected": "02001700"
+ },
+ {
+  "device": "rival3_wireless_gen2",
+  "method": "set_buttons_mapping",
+  "args": [
+   "default"
+  ],
+  "expected": "020019010000000002000000000300000000040000000005000000003000000000"
+ },
+ {
+  "device": "rival3_wireless_gen2",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(button2=button6)"
+  ],
+  "expected": "020019010000000006000000000300000000040000000005000000003000000000"
+ },
+ {
+  "device": "rival3_wireless_gen2",
+  "method": "set_buttons_mapping",
+  "args": [
+   {
+    "buttons": {
+     "button2": "button6"
+    }
+   }
+  ],
+  "expected": "020019010000000006000000000300000000040000000005000000003000000000"
+ },
+ {
+  "device": "rival3_wireless_gen2",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(Button1=ScrollDown; Button2=ScrollUp)"
+  ],
+  "expected": "020019320000000031000000000300000000040000000005000000003000000000"
+ },
+ {
+  "device": "rival3_wireless_gen2",
+  "method": "save",
+  "args": [],
+  "expected": "020009"
+ },
+ {
+  "device": "rival5",
+  "method": "set_sensitivity",
+  "args": [
+   100
+  ],
+  "expected": "02002d010000"
+ },
+ {
+  "device": "rival5",
+  "method": "set_sensitivity",
+  "args": [
+   200
+  ],
+  "expected": "02002d010002"
+ },
+ {
+  "device": "rival5",
+  "method": "set_sensitivity",
+  "args": [
+   300
+  ],
+  "expected": "02002d010003"
+ },
+ {
+  "device": "rival5",
+  "method": "set_sensitivity",
+  "args": [
+   18000
+  ],
+  "expected": "02002d0100d6"
+ },
+ {
+  "device": "rival5",
+  "method": "set_sensitivity",
+  "args": [
+   "200,400"
+  ],
+  "expected": "02002d02000204"
+ },
+ {
+  "device": "rival5",
+  "method": "set_sensitivity",
+  "args": [
+   "200,400,800,1600"
+  ],
+  "expected": "02002d040002040912"
+ },
+ {
+  "device": "rival5",
+  "method": "set_polling_rate",
+  "args": [
+   125
+  ],
+  "expected": "02002b04"
+ },
+ {
+  "device": "rival5",
+  "method": "set_polling_rate",
+  "args": [
+   250
+  ],
+  "expected": "02002b03"
+ },
+ {
+  "device": "rival5",
+  "method": "set_polling_rate",
+  "args": [
+   500
+  ],
+  "expected": "02002b02"
+ },
+ {
+  "device": "rival5",
+  "method": "set_polling_rate",
+  "args": [
+   1000
+  ],
+  "expected": "02002b01"
+ },
+ {
+  "device": "rival500",
+  "method": "set_sensitivity1",
+  "args": [
+   100
+  ],
+  "expected": "0200030001000042"
+ },
+ {
+  "device": "rival500",
+  "method": "set_sensitivity1",
+  "args": [
+   200
+  ],
+  "expected": "0200030001010042"
+ },
+ {
+  "device": "rival500",
+  "method": "set_sensitivity1",
+  "args": [
+   1000
+  ],
+  "expected": "0200030001090042"
+ },
+ {
+  "device": "rival500",
+  "method": "set_sensitivity1",
+  "args": [
+   12000
+  ],
+  "expected": "0200030001770042"
+ },
+ {
+  "device": "rival500",
+  "method": "set_sensitivity2",
+  "args": [
+   100
+  ],
+  "expected": "0200030002000042"
+ },
+ {
+  "device": "rival500",
+  "method": "set_sensitivity2",
+  "args": [
+   200
+  ],
+  "expected": "0200030002010042"
+ },
+ {
+  "device": "rival500",
+  "method": "set_sensitivity2",
+  "args": [
+   1000
+  ],
+  "expected": "0200030002090042"
+ },
+ {
+  "device": "rival500",
+  "method": "set_sensitivity2",
+  "args": [
+   12000
+  ],
+  "expected": "0200030002770042"
+ },
+ {
+  "device": "rival500",
+  "method": "set_polling_rate",
+  "args": [
+   125
+  ],
+  "expected": "0200040004"
+ },
+ {
+  "device": "rival500",
+  "method": "set_polling_rate",
+  "args": [
+   250
+  ],
+  "expected": "0200040003"
+ },
+ {
+  "device": "rival500",
+  "method": "set_polling_rate",
+  "args": [
+   500
+  ],
+  "expected": "0200040002"
+ },
+ {
+  "device": "rival500",
+  "method": "set_polling_rate",
+  "args": [
+   1000
+  ],
+  "expected": "0200040001"
+ },
+ {
+  "device": "rival500",
+  "method": "set_wheel_color",
+  "args": [
+   "rgbgradient(duration=5000; colors=0%: #112233, 25%: #445566, 50%: #778899, 75%: #AABBCC)"
+  ],
+  "expected": "03000500011d01023151ffc800000000000000e204010000000000e204020000000000e2040300ffffff00e2040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100120023003ff00dc058a0200000000010004008813"
+ },
+ {
+  "device": "rival500",
+  "method": "set_wheel_color",
+  "args": [
+   "#FF1800"
+  ],
+  "expected": "03000500011d01023151ffc80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000f00f80010000ff00dc058a020000000001000000e803"
+ },
+ {
+  "device": "rival500",
+  "method": "set_buttons_mapping",
+  "args": [
+   "default"
+  ],
+  "expected": "03003100010000000002000000000300000000040000000005000000000600000000070000000000000000003000000000000000000000000000003300000000340000000000000000000800000000"
+ },
+ {
+  "device": "rival500",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(button2=button6)"
+  ],
+  "expected": "03003100010000000006000000000300000000040000000005000000000600000000070000000000000000003000000000000000000000000000003300000000340000000000000000000800000000"
+ },
+ {
+  "device": "rival500",
+  "method": "save",
+  "args": [],
+  "expected": "02000900"
+ },
+ {
+  "device": "rival600",
+  "method": "set_sensitivity1",
+  "args": [
+   100
+  ],
+  "expected": "0200030001000042"
+ },
+ {
+  "device": "rival600",
+  "method": "set_sensitivity1",
+  "args": [
+   200
+  ],
+  "expected": "0200030001010042"
+ },
+ {
+  "device": "rival600",
+  "method": "set_sensitivity1",
+  "args": [
+   1000
+  ],
+  "expected": "0200030001090042"
+ },
+ {
+  "device": "rival600",
+  "method": "set_sensitivity1",
+  "args": [
+   12000
+  ],
+  "expected": "0200030001770042"
+ },
+ {
+  "device": "rival600",
+  "method": "set_sensitivity2",
+  "args": [
+   100
+  ],
+  "expected": "0200030002000042"
+ },
+ {
+  "device": "rival600",
+  "method": "set_sensitivity2",
+  "args": [
+   200
+  ],
+  "expected": "0200030002010042"
+ },
+ {
+  "device": "rival600",
+  "method": "set_sensitivity2",
+  "args": [
+   1000
+  ],
+  "expected": "0200030002090042"
+ },
+ {
+  "device": "rival600",
+  "method": "set_sensitivity2",
+  "args": [
+   12000
+  ],
+  "expected": "0200030002770042"
+ },
+ {
+  "device": "rival600",
+  "method": "set_polling_rate",
+  "args": [
+   125
+  ],
+  "expected": "0200040004"
+ },
+ {
+  "device": "rival600",
+  "method": "set_polling_rate",
+  "args": [
+   250
+  ],
+  "expected": "0200040003"
+ },
+ {
+  "device": "rival600",
+  "method": "set_polling_rate",
+  "args": [
+   500
+  ],
+  "expected": "0200040002"
+ },
+ {
+  "device": "rival600",
+  "method": "set_polling_rate",
+  "args": [
+   1000
+  ],
+  "expected": "0200040001"
+ },
+ {
+  "device": "rival600",
+  "method": "set_wheel_color",
+  "args": [
+   "rgbgradient(duration=5000; colors=0%: #ff0000, 33%: #00ff00, 66%: #0000ff)"
+  ],
+  "expected": "0300050000000000000088130000000000000000000000000000000000000004ff0000ff00000000ff00540000ff54ff000057"
+ },
+ {
+  "device": "rival600",
+  "method": "set_logo_color",
+  "args": [
+   "rgbgradient(duration=5000; colors=0%: #ff0000, 33%: #00ff00, 66%: #0000ff)"
+  ],
+  "expected": "0300050001000000000188130000000000000000000000000000000000000004ff0000ff00000000ff00540000ff54ff000057"
+ },
+ {
+  "device": "rival600",
+  "method": "set_z2_color",
+  "args": [
+   "rgbgradient(duration=5000; colors=0%: #ff0000, 33%: #00ff00, 66%: #0000ff)"
+  ],
+  "expected": "0300050002000000000288130000000000000000000000000000000000000004ff0000ff00000000ff00540000ff54ff000057"
+ },
+ {
+  "device": "rival600",
+  "method": "set_z3_color",
+  "args": [
+   "rgbgradient(duration=5000; colors=0%: #ff0000, 33%: #00ff00, 66%: #0000ff)"
+  ],
+  "expected": "0300050003000000000388130000000000000000000000000000000000000004ff0000ff00000000ff00540000ff54ff000057"
+ },
+ {
+  "device": "rival600",
+  "method": "set_z4_color",
+  "args": [
+   "rgbgradient(duration=5000; colors=0%: #ff0000, 33%: #00ff00, 66%: #0000ff)"
+  ],
+  "expected": "0300050004000000000488130000000000000000000000000000000000000004ff0000ff00000000ff00540000ff54ff000057"
+ },
+ {
+  "device": "rival600",
+  "method": "set_z5_color",
+  "args": [
+   "rgbgradient(duration=5000; colors=0%: #ff0000, 33%: #00ff00, 66%: #0000ff)"
+  ],
+  "expected": "0300050005000000000588130000000000000000000000000000000000000004ff0000ff00000000ff00540000ff54ff000057"
+ },
+ {
+  "device": "rival600",
+  "method": "set_z6_color",
+  "args": [
+   "rgbgradient(duration=5000; colors=0%: #ff0000, 33%: #00ff00, 66%: #0000ff)"
+  ],
+  "expected": "0300050006000000000688130000000000000000000000000000000000000004ff0000ff00000000ff00540000ff54ff000057"
+ },
+ {
+  "device": "rival600",
+  "method": "set_z7_color",
+  "args": [
+   "rgbgradient(duration=5000; colors=0%: #ff0000, 33%: #00ff00, 66%: #0000ff)"
+  ],
+  "expected": "0300050007000000000788130000000000000000000000000000000000000004ff0000ff00000000ff00540000ff54ff000057"
+ },
+ {
+  "device": "rival600",
+  "method": "set_buttons_mapping",
+  "args": [
+   "default"
+  ],
+  "expected": "030031000100000000020000000003000000000400000000050000000000000000003000000000"
+ },
+ {
+  "device": "rival600",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(button2=button6)"
+  ],
+  "expected": "030031000100000000060000000003000000000400000000050000000000000000003000000000"
+ },
+ {
+  "device": "rival600",
+  "method": "set_buttons_mapping",
+  "args": [
+   {
+    "buttons": {
+     "button2": "button6"
+    }
+   }
+  ],
+  "expected": "030031000100000000060000000003000000000400000000050000000000000000003000000000"
+ },
+ {
+  "device": "rival600",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(Button1=ScrollDown; Button2=ScrollUp)"
+  ],
+  "expected": "030031003200000000310000000003000000000400000000050000000000000000003000000000"
+ },
+ {
+  "device": "rival600",
+  "method": "save",
+  "args": [],
+  "expected": "02000900"
+ },
+ {
+  "device": "rival700",
+  "method": "set_sensitivity1",
+  "args": [
+   100
+  ],
+  "expected": "0200030001000042"
+ },
+ {
+  "device": "rival700",
+  "method": "set_sensitivity1",
+  "args": [
+   200
+  ],
+  "expected": "0200030001010042"
+ },
+ {
+  "device": "rival700",
+  "method": "set_sensitivity1",
+  "args": [
+   1000
+  ],
+  "expected": "0200030001090042"
+ },
+ {
+  "device": "rival700",
+  "method": "set_sensitivity1",
+  "args": [
+   12000
+  ],
+  "expected": "0200030001770042"
+ },
+ {
+  "device": "rival700",
+  "method": "set_sensitivity2",
+  "args": [
+   100
+  ],
+  "expected": "0200030002000042"
+ },
+ {
+  "device": "rival700",
+  "method": "set_sensitivity2",
+  "args": [
+   200
+  ],
+  "expected": "0200030002010042"
+ },
+ {
+  "device": "rival700",
+  "method": "set_sensitivity2",
+  "args": [
+   1000
+  ],
+  "expected": "0200030002090042"
+ },
+ {
+  "device": "rival700",
+  "method": "set_sensitivity2",
+  "args": [
+   12000
+  ],
+  "expected": "0200030002770042"
+ },
+ {
+  "device": "rival700",
+  "method": "set_polling_rate",
+  "args": [
+   125
+  ],
+  "expected": "0200040004"
+ },
+ {
+  "device": "rival700",
+  "method": "set_polling_rate",
+  "args": [
+   250
+  ],
+  "expected": "0200040003"
+ },
+ {
+  "device": "rival700",
+  "method": "set_polling_rate",
+  "args": [
+   500
+  ],
+  "expected": "0200040002"
+ },
+ {
+  "device": "rival700",
+  "method": "set_polling_rate",
+  "args": [
+   1000
+  ],
+  "expected": "0200040001"
+ },
+ {
+  "device": "rival700",
+  "method": "set_logo_color",
+  "args": [
+   "rgbgradient(duration=1000; colors=0%: #ff0000, 33%: #00ff00, 66%: #0000ff)"
+  ],
+  "expected": "03000500001d01023151ffc8000000f40c00004a01010000f40c004a0102000c00f400540100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000f00f00000000ff00dc058a020000000001000300e803"
+ },
+ {
+  "device": "rival700",
+  "method": "set_wheel_color",
+  "args": [
+   "rgbgradient(duration=5000; colors=0%: #112233, 25%: #445566, 50%: #778899, 75%: #AABBCC)"
+  ],
+  "expected": "03000500011d01023151ffc800000000000000e204010000000000e204020000000000e2040300ffffff00e2040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100120023003ff00dc058a0200000000010004008813"
+ },
+ {
+  "device": "rival700",
+  "method": "set_wheel_color",
+  "args": [
+   "#FF1800"
+  ],
+  "expected": "03000500011d01023151ffc80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000f00f80010000ff00dc058a020000000001000000e803"
+ },
+ {
+  "device": "rival700",
+  "method": "save",
+  "args": [],
+  "expected": "02000900"
+ },
+ {
+  "device": "rival95",
+  "method": "set_sensitivity1",
+  "args": [
+   250
+  ],
+  "expected": "0200030108"
+ },
+ {
+  "device": "rival95",
+  "method": "set_sensitivity1",
+  "args": [
+   500
+  ],
+  "expected": "0200030107"
+ },
+ {
+  "device": "rival95",
+  "method": "set_sensitivity1",
+  "args": [
+   1000
+  ],
+  "expected": "0200030106"
+ },
+ {
+  "device": "rival95",
+  "method": "set_sensitivity1",
+  "args": [
+   1250
+  ],
+  "expected": "0200030105"
+ },
+ {
+  "device": "rival95",
+  "method": "set_sensitivity1",
+  "args": [
+   1500
+  ],
+  "expected": "0200030104"
+ },
+ {
+  "device": "rival95",
+  "method": "set_sensitivity1",
+  "args": [
+   1750
+  ],
+  "expected": "0200030103"
+ },
+ {
+  "device": "rival95",
+  "method": "set_sensitivity1",
+  "args": [
+   2000
+  ],
+  "expected": "0200030102"
+ },
+ {
+  "device": "rival95",
+  "method": "set_sensitivity1",
+  "args": [
+   4000
+  ],
+  "expected": "0200030101"
+ },
+ {
+  "device": "rival95",
+  "method": "set_sensitivity2",
+  "args": [
+   250
+  ],
+  "expected": "0200030208"
+ },
+ {
+  "device": "rival95",
+  "method": "set_sensitivity2",
+  "args": [
+   500
+  ],
+  "expected": "0200030207"
+ },
+ {
+  "device": "rival95",
+  "method": "set_sensitivity2",
+  "args": [
+   1000
+  ],
+  "expected": "0200030206"
+ },
+ {
+  "device": "rival95",
+  "method": "set_sensitivity2",
+  "args": [
+   1250
+  ],
+  "expected": "0200030205"
+ },
+ {
+  "device": "rival95",
+  "method": "set_sensitivity2",
+  "args": [
+   1500
+  ],
+  "expected": "0200030204"
+ },
+ {
+  "device": "rival95",
+  "method": "set_sensitivity2",
+  "args": [
+   1750
+  ],
+  "expected": "0200030203"
+ },
+ {
+  "device": "rival95",
+  "method": "set_sensitivity2",
+  "args": [
+   2000
+  ],
+  "expected": "0200030202"
+ },
+ {
+  "device": "rival95",
+  "method": "set_sensitivity2",
+  "args": [
+   4000
+  ],
+  "expected": "0200030201"
+ },
+ {
+  "device": "rival95",
+  "method": "set_polling_rate",
+  "args": [
+   125
+  ],
+  "expected": "0200040004"
+ },
+ {
+  "device": "rival95",
+  "method": "set_polling_rate",
+  "args": [
+   250
+  ],
+  "expected": "0200040003"
+ },
+ {
+  "device": "rival95",
+  "method": "set_polling_rate",
+  "args": [
+   500
+  ],
+  "expected": "0200040002"
+ },
+ {
+  "device": "rival95",
+  "method": "set_polling_rate",
+  "args": [
+   1000
+  ],
+  "expected": "0200040001"
+ },
+ {
+  "device": "rival95",
+  "method": "set_btn6_mode",
+  "args": [
+   "dpi"
+  ],
+  "expected": "02000b00"
+ },
+ {
+  "device": "rival95",
+  "method": "set_btn6_mode",
+  "args": [
+   "os"
+  ],
+  "expected": "02000b01"
+ },
+ {
+  "device": "rival95",
+  "method": "save",
+  "args": [],
+  "expected": "02000900"
+ },
+ {
+  "device": "sensei310",
+  "method": "set_sensitivity1",
+  "args": [
+   100
+  ],
+  "expected": "0200530001000042"
+ },
+ {
+  "device": "sensei310",
+  "method": "set_sensitivity1",
+  "args": [
+   200
+  ],
+  "expected": "0200530001010042"
+ },
+ {
+  "device": "sensei310",
+  "method": "set_sensitivity1",
+  "args": [
+   1000
+  ],
+  "expected": "0200530001090042"
+ },
+ {
+  "device": "sensei310",
+  "method": "set_sensitivity1",
+  "args": [
+   12000
+  ],
+  "expected": "0200530001770042"
+ },
+ {
+  "device": "sensei310",
+  "method": "set_sensitivity2",
+  "args": [
+   100
+  ],
+  "expected": "0200530002000042"
+ },
+ {
+  "device": "sensei310",
+  "method": "set_sensitivity2",
+  "args": [
+   200
+  ],
+  "expected": "0200530002010042"
+ },
+ {
+  "device": "sensei310",
+  "method": "set_sensitivity2",
+  "args": [
+   1000
+  ],
+  "expected": "0200530002090042"
+ },
+ {
+  "device": "sensei310",
+  "method": "set_sensitivity2",
+  "args": [
+   12000
+  ],
+  "expected": "0200530002770042"
+ },
+ {
+  "device": "sensei310",
+  "method": "set_polling_rate",
+  "args": [
+   125
+  ],
+  "expected": "0200540004"
+ },
+ {
+  "device": "sensei310",
+  "method": "set_polling_rate",
+  "args": [
+   250
+  ],
+  "expected": "0200540003"
+ },
+ {
+  "device": "sensei310",
+  "method": "set_polling_rate",
+  "args": [
+   500
+  ],
+  "expected": "0200540002"
+ },
+ {
+  "device": "sensei310",
+  "method": "set_polling_rate",
+  "args": [
+   1000
+  ],
+  "expected": "0200540001"
+ },
+ {
+  "device": "sensei310",
+  "method": "set_logo_color",
+  "args": [
+   "rgbgradient(duration=1000; colors=0%: #ff0000, 33%: #00ff00, 66%: #0000ff)"
+  ],
+  "expected": "03005b0000e8030000000000000000000000000000000000000000000004ff0000ff00000000ff00540000ff54ff000057"
+ },
+ {
+  "device": "sensei310",
+  "method": "set_wheel_color",
+  "args": [
+   "rgbgradient(duration=5000; colors=0%: #112233, 25%: #445566, 50%: #778899, 75%: #AABBCC)"
+  ],
+  "expected": "03005b000188130000000000000000000000000000000000000000000005112233112233004455663f77889940aabbcc4011223340"
+ },
+ {
+  "device": "sensei310",
+  "method": "set_wheel_color",
+  "args": [
+   "#FF1800"
+  ],
+  "expected": "03005b0001e8030000000000000000000000000000010000000000000001ff1800ff180000"
+ },
+ {
+  "device": "sensei310",
+  "method": "set_buttons_mapping",
+  "args": [
+   "default"
+  ],
+  "expected": "0200310001000000000200000000030000000004000000000500000000514e000000514b0000003000000000"
+ },
+ {
+  "device": "sensei310",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(button2=button6)"
+  ],
+  "expected": "0200310001000000000600000000030000000004000000000500000000514e000000514b0000003000000000"
+ },
+ {
+  "device": "sensei310",
+  "method": "set_buttons_mapping",
+  "args": [
+   {
+    "buttons": {
+     "button2": "button6"
+    }
+   }
+  ],
+  "expected": "0200310001000000000600000000030000000004000000000500000000514e000000514b0000003000000000"
+ },
+ {
+  "device": "sensei310",
+  "method": "save",
+  "args": [],
+  "expected": "02005900"
+ },
+ {
+  "device": "sensei_raw",
+  "method": "set_sensitivity1",
+  "args": [
+   90
+  ],
+  "expected": "0200030101"
+ },
+ {
+  "device": "sensei_raw",
+  "method": "set_sensitivity1",
+  "args": [
+   180
+  ],
+  "expected": "0200030102"
+ },
+ {
+  "device": "sensei_raw",
+  "method": "set_sensitivity1",
+  "args": [
+   1530
+  ],
+  "expected": "0200030111"
+ },
+ {
+  "device": "sensei_raw",
+  "method": "set_sensitivity1",
+  "args": [
+   2520
+  ],
+  "expected": "020003011c"
+ },
+ {
+  "device": "sensei_raw",
+  "method": "set_sensitivity1",
+  "args": [
+   5400
+  ],
+  "expected": "020003013c"
+ },
+ {
+  "device": "sensei_raw",
+  "method": "set_sensitivity1",
+  "args": [
+   5670
+  ],
+  "expected": "020003013f"
+ },
+ {
+  "device": "sensei_raw",
+  "method": "set_sensitivity2",
+  "args": [
+   90
+  ],
+  "expected": "0200030201"
+ },
+ {
+  "device": "sensei_raw",
+  "method": "set_sensitivity2",
+  "args": [
+   180
+  ],
+  "expected": "0200030202"
+ },
+ {
+  "device": "sensei_raw",
+  "method": "set_sensitivity2",
+  "args": [
+   1530
+  ],
+  "expected": "0200030211"
+ },
+ {
+  "device": "sensei_raw",
+  "method": "set_sensitivity2",
+  "args": [
+   2520
+  ],
+  "expected": "020003021c"
+ },
+ {
+  "device": "sensei_raw",
+  "method": "set_sensitivity2",
+  "args": [
+   5400
+  ],
+  "expected": "020003023c"
+ },
+ {
+  "device": "sensei_raw",
+  "method": "set_sensitivity2",
+  "args": [
+   5670
+  ],
+  "expected": "020003023f"
+ },
+ {
+  "device": "sensei_raw",
+  "method": "set_polling_rate",
+  "args": [
+   125
+  ],
+  "expected": "0200040004"
+ },
+ {
+  "device": "sensei_raw",
+  "method": "set_polling_rate",
+  "args": [
+   250
+  ],
+  "expected": "0200040003"
+ },
+ {
+  "device": "sensei_raw",
+  "method": "set_polling_rate",
+  "args": [
+   500
+  ],
+  "expected": "0200040002"
+ },
+ {
+  "device": "sensei_raw",
+  "method": "set_polling_rate",
+  "args": [
+   1000
+  ],
+  "expected": "0200040001"
+ },
+ {
+  "device": "sensei_raw",
+  "method": "set_led_brightness",
+  "args": [
+   "off"
+  ],
+  "expected": "0200050101"
+ },
+ {
+  "device": "sensei_raw",
+  "method": "set_led_brightness",
+  "args": [
+   "low"
+  ],
+  "expected": "0200050102"
+ },
+ {
+  "device": "sensei_raw",
+  "method": "set_led_brightness",
+  "args": [
+   "medium"
+  ],
+  "expected": "0200050103"
+ },
+ {
+  "device": "sensei_raw",
+  "method": "set_led_brightness",
+  "args": [
+   "high"
+  ],
+  "expected": "0200050104"
+ },
+ {
+  "device": "sensei_raw",
+  "method": "set_light_effect",
+  "args": [
+   "steady"
+  ],
+  "expected": "0200070101"
+ },
+ {
+  "device": "sensei_raw",
+  "method": "set_light_effect",
+  "args": [
+   "breath"
+  ],
+  "expected": "0200070103"
+ },
+ {
+  "device": "sensei_raw",
+  "method": "set_light_effect",
+  "args": [
+   1
+  ],
+  "expected": "0200070101"
+ },
+ {
+  "device": "sensei_raw",
+  "method": "set_light_effect",
+  "args": [
+   2
+  ],
+  "expected": "0200070102"
+ },
+ {
+  "device": "sensei_raw",
+  "method": "set_light_effect",
+  "args": [
+   3
+  ],
+  "expected": "0200070103"
+ },
+ {
+  "device": "sensei_raw",
+  "method": "set_light_effect",
+  "args": [
+   4
+  ],
+  "expected": "0200070104"
+ },
+ {
+  "device": "sensei_raw",
+  "method": "set_light_effect",
+  "args": [
+   "trigger"
+  ],
+  "expected": "0200070105"
+ },
+ {
+  "device": "sensei_raw",
+  "method": "set_buttons_mapping",
+  "args": [
+   "default"
+  ],
+  "expected": "02003100010000020000030000040000050000104b00104e00300000"
+ },
+ {
+  "device": "sensei_raw",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(button2=button6)"
+  ],
+  "expected": "02003100010000060000030000040000050000104b00104e00300000"
+ },
+ {
+  "device": "sensei_raw",
+  "method": "set_buttons_mapping",
+  "args": [
+   {
+    "buttons": {
+     "button2": "button6"
+    }
+   }
+  ],
+  "expected": "02003100010000060000030000040000050000104b00104e00300000"
+ },
+ {
+  "device": "sensei_raw",
+  "method": "save",
+  "args": [],
+  "expected": "02000900"
+ },
+ {
+  "device": "sensei_ten",
+  "method": "set_polling_rate",
+  "args": [
+   125
+  ],
+  "expected": "0200540004"
+ },
+ {
+  "device": "sensei_ten",
+  "method": "set_polling_rate",
+  "args": [
+   250
+  ],
+  "expected": "0200540003"
+ },
+ {
+  "device": "sensei_ten",
+  "method": "set_polling_rate",
+  "args": [
+   500
+  ],
+  "expected": "0200540002"
+ },
+ {
+  "device": "sensei_ten",
+  "method": "set_polling_rate",
+  "args": [
+   1000
+  ],
+  "expected": "0200540001"
+ },
+ {
+  "device": "sensei_ten",
+  "method": "set_sensitivity",
+  "args": [
+   200
+  ],
+  "expected": "0200550001010400"
+ },
+ {
+  "device": "sensei_ten",
+  "method": "set_sensitivity",
+  "args": [
+   "200"
+  ],
+  "expected": "0200550001010400"
+ },
+ {
+  "device": "sensei_ten",
+  "method": "set_sensitivity",
+  "args": [
+   "200,400"
+  ],
+  "expected": "02005500030104000800"
+ },
+ {
+  "device": "sensei_ten",
+  "method": "set_sensitivity",
+  "args": [
+   "200,400,800,18000"
+  ],
+  "expected": "020055000f010400080010006801"
+ },
+ {
+  "device": "sensei_ten",
+  "method": "set_logo_color",
+  "args": [
+   "rgbgradient(duration=1000; colors=0%: #ff0000, 33%: #00ff00, 66%: #0000ff)"
+  ],
+  "expected": "03005b0000e8030000000000000000000000000000000000000000000004ff0000ff00000000ff00540000ff54ff000057"
+ },
+ {
+  "device": "sensei_ten",
+  "method": "set_wheel_color",
+  "args": [
+   "rgbgradient(duration=5000; colors=0%: #112233, 25%: #445566, 50%: #778899, 75%: #AABBCC)"
+  ],
+  "expected": "03005b000188130000000000000000000000000000000000000000000005112233112233004455663f77889940aabbcc4011223340"
+ },
+ {
+  "device": "sensei_ten",
+  "method": "set_buttons_mapping",
+  "args": [
+   "default"
+  ],
+  "expected": "0200310001000000000200000000030000000004000000000500000000514e000000514b0000003000000000"
+ },
+ {
+  "device": "sensei_ten",
+  "method": "set_buttons_mapping",
+  "args": [
+   "buttons(button2=button6)"
+  ],
+  "expected": "0200310001000000000600000000030000000004000000000500000000514e000000514b0000003000000000"
+ },
+ {
+  "device": "sensei_ten",
+  "method": "set_buttons_mapping",
+  "args": [
+   {
+    "buttons": {
+     "button2": "button6"
+    }
+   }
+  ],
+  "expected": "0200310001000000000600000000030000000004000000000500000000514e000000514b0000003000000000"
+ },
+ {
+  "device": "sensei_ten",
+  "method": "save",
+  "args": [],
+  "expected": "02005900"
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--sensitivity",
+  "args": [
+   "100"
+  ],
+  "packets": [
+   "02002d010000",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--sensitivity",
+  "args": [
+   "200"
+  ],
+  "packets": [
+   "02002d010002",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--sensitivity",
+  "args": [
+   "300"
+  ],
+  "packets": [
+   "02002d010003",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--sensitivity",
+  "args": [
+   "18000"
+  ],
+  "packets": [
+   "02002d0100d6",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--sensitivity",
+  "args": [
+   "200,400"
+  ],
+  "packets": [
+   "02002d02000204",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--sensitivity",
+  "args": [
+   "200,400,800,1600"
+  ],
+  "packets": [
+   "02002d040002040912",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--sensitivity",
+  "args": [
+   "200,400,800,1600,18000"
+  ],
+  "packets": [
+   "02002d050002040912d6",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--polling-rate",
+  "args": [
+   "125"
+  ],
+  "packets": [
+   "02002b03",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--polling-rate",
+  "args": [
+   "250"
+  ],
+  "packets": [
+   "02002b02",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--polling-rate",
+  "args": [
+   "500"
+  ],
+  "packets": [
+   "02002b01",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--polling-rate",
+  "args": [
+   "1000"
+  ],
+  "packets": [
+   "02002b00",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--top-color",
+  "args": [
+   "ABCDEF"
+  ],
+  "packets": [
+   "0200210100abcdef",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--z1",
+  "args": [
+   "ABCDEF"
+  ],
+  "packets": [
+   "0200210100abcdef",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--middle-color",
+  "args": [
+   "ABCDEF"
+  ],
+  "packets": [
+   "0200210101abcdef",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--z2",
+  "args": [
+   "ABCDEF"
+  ],
+  "packets": [
+   "0200210101abcdef",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--bottom-color",
+  "args": [
+   "ABCDEF"
+  ],
+  "packets": [
+   "0200210102abcdef",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--z3",
+  "args": [
+   "ABCDEF"
+  ],
+  "packets": [
+   "0200210102abcdef",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--reactive-color",
+  "args": [
+   "ABCDEF"
+  ],
+  "packets": [
+   "0200260100abcdef",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--reactive-color",
+  "args": [
+   "disable"
+  ],
+  "packets": [
+   "0200260000000000",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--sleep-timer",
+  "args": [
+   "0"
+  ],
+  "packets": [
+   "020029000000",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--sleep-timer",
+  "args": [
+   "1"
+  ],
+  "packets": [
+   "02002960ea00",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--sleep-timer",
+  "args": [
+   "5"
+  ],
+  "packets": [
+   "020029e09304",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--sleep-timer",
+  "args": [
+   "20"
+  ],
+  "packets": [
+   "020029804f12",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--dim-timer",
+  "args": [
+   "0"
+  ],
+  "packets": [
+   "0200230f010000000000",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--dim-timer",
+  "args": [
+   "30"
+  ],
+  "packets": [
+   "0200230f010000307500",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--dim-timer",
+  "args": [
+   "60"
+  ],
+  "packets": [
+   "0200230f01000060ea00",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--dim-timer",
+  "args": [
+   "300"
+  ],
+  "packets": [
+   "0200230f010000e09304",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--dim-timer",
+  "args": [
+   "1200"
+  ],
+  "packets": [
+   "0200230f010000804f12",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--buttons",
+  "args": [
+   "default"
+  ],
+  "packets": [
+   "02002a01000000000200000000030000000004000000000500000000300000000031000000003200000000",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--buttons",
+  "args": [
+   "buttons(button2=button6)"
+  ],
+  "packets": [
+   "02002a01000000000600000000030000000004000000000500000000300000000031000000003200000000",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--buttons",
+  "args": [
+   "buttons(ScrollUp=ScrollDown;ScrollDown=ScrollUp)"
+  ],
+  "packets": [
+   "02002a01000000000200000000030000000004000000000500000000300000000032000000003100000000",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--rainbow-effect",
+  "args": [],
+  "packets": [
+   "020022ff",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--default-lighting",
+  "args": [
+   "off"
+  ],
+  "packets": [
+   "0200270000",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--default-lighting",
+  "args": [
+   "reactive"
+  ],
+  "packets": [
+   "0200270001",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--default-lighting",
+  "args": [
+   "rainbow"
+  ],
+  "packets": [
+   "0200270100",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--default-lighting",
+  "args": [
+   "reactive-rainbow"
+  ],
+  "packets": [
+   "0200270101",
+   "02001100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wired",
+  "option": "--battery-level",
+  "args": [],
+  "packets": [
+   "020092"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--sensitivity",
+  "args": [
+   "100"
+  ],
+  "packets": [
+   "02006d010000",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--sensitivity",
+  "args": [
+   "200"
+  ],
+  "packets": [
+   "02006d010002",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--sensitivity",
+  "args": [
+   "300"
+  ],
+  "packets": [
+   "02006d010003",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--sensitivity",
+  "args": [
+   "18000"
+  ],
+  "packets": [
+   "02006d0100d6",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--sensitivity",
+  "args": [
+   "200,400"
+  ],
+  "packets": [
+   "02006d02000204",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--sensitivity",
+  "args": [
+   "200,400,800,1600"
+  ],
+  "packets": [
+   "02006d040002040912",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--sensitivity",
+  "args": [
+   "200,400,800,1600,18000"
+  ],
+  "packets": [
+   "02006d050002040912d6",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--polling-rate",
+  "args": [
+   "125"
+  ],
+  "packets": [
+   "02006b03",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--polling-rate",
+  "args": [
+   "250"
+  ],
+  "packets": [
+   "02006b02",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--polling-rate",
+  "args": [
+   "500"
+  ],
+  "packets": [
+   "02006b01",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--polling-rate",
+  "args": [
+   "1000"
+  ],
+  "packets": [
+   "02006b00",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--top-color",
+  "args": [
+   "ABCDEF"
+  ],
+  "packets": [
+   "0200610100abcdef",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--z1",
+  "args": [
+   "ABCDEF"
+  ],
+  "packets": [
+   "0200610100abcdef",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--middle-color",
+  "args": [
+   "ABCDEF"
+  ],
+  "packets": [
+   "0200610101abcdef",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--z2",
+  "args": [
+   "ABCDEF"
+  ],
+  "packets": [
+   "0200610101abcdef",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--bottom-color",
+  "args": [
+   "ABCDEF"
+  ],
+  "packets": [
+   "0200610102abcdef",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--z3",
+  "args": [
+   "ABCDEF"
+  ],
+  "packets": [
+   "0200610102abcdef",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--reactive-color",
+  "args": [
+   "ABCDEF"
+  ],
+  "packets": [
+   "0200660100abcdef",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--reactive-color",
+  "args": [
+   "disable"
+  ],
+  "packets": [
+   "0200660000000000",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--sleep-timer",
+  "args": [
+   "0"
+  ],
+  "packets": [
+   "020069000000",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--sleep-timer",
+  "args": [
+   "1"
+  ],
+  "packets": [
+   "02006960ea00",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--sleep-timer",
+  "args": [
+   "5"
+  ],
+  "packets": [
+   "020069e09304",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--sleep-timer",
+  "args": [
+   "20"
+  ],
+  "packets": [
+   "020069804f12",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--dim-timer",
+  "args": [
+   "0"
+  ],
+  "packets": [
+   "0200630f010000000000",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--dim-timer",
+  "args": [
+   "30"
+  ],
+  "packets": [
+   "0200630f010000307500",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--dim-timer",
+  "args": [
+   "60"
+  ],
+  "packets": [
+   "0200630f01000060ea00",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--dim-timer",
+  "args": [
+   "300"
+  ],
+  "packets": [
+   "0200630f010000e09304",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--dim-timer",
+  "args": [
+   "1200"
+  ],
+  "packets": [
+   "0200630f010000804f12",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--buttons",
+  "args": [
+   "default"
+  ],
+  "packets": [
+   "02006a01000000000200000000030000000004000000000500000000300000000031000000003200000000",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--buttons",
+  "args": [
+   "buttons(button2=button6)"
+  ],
+  "packets": [
+   "02006a01000000000600000000030000000004000000000500000000300000000031000000003200000000",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--buttons",
+  "args": [
+   "buttons(ScrollUp=ScrollDown;ScrollDown=ScrollUp)"
+  ],
+  "packets": [
+   "02006a01000000000200000000030000000004000000000500000000300000000032000000003100000000",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--rainbow-effect",
+  "args": [],
+  "packets": [
+   "020062ff",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--default-lighting",
+  "args": [
+   "off"
+  ],
+  "packets": [
+   "0200670000",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--default-lighting",
+  "args": [
+   "reactive"
+  ],
+  "packets": [
+   "0200670001",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--default-lighting",
+  "args": [
+   "rainbow"
+  ],
+  "packets": [
+   "0200670100",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--default-lighting",
+  "args": [
+   "reactive-rainbow"
+  ],
+  "packets": [
+   "0200670101",
+   "02005100"
+  ]
+ },
+ {
+  "device": "aerox3_wireless_wireless",
+  "option": "--battery-level",
+  "args": [],
+  "packets": [
+   "0200d2"
+  ]
+ },
+ {
+  "device": "rival100",
+  "option": "--sensitivity1",
+  "args": [
+   "250"
+  ],
+  "packets": [
+   "0200030108",
+   "02000900"
+  ]
+ },
+ {
+  "device": "rival100",
+  "option": "--sensitivity1",
+  "args": [
+   "500"
+  ],
+  "packets": [
+   "0200030107",
+   "02000900"
+  ]
+ },
+ {
+  "device": "rival100",
+  "option": "--sensitivity1",
+  "args": [
+   "1000"
+  ],
+  "packets": [
+   "0200030106",
+   "02000900"
+  ]
+ },
+ {
+  "device": "rival100",
+  "option": "--sensitivity1",
+  "args": [
+   "1250"
+  ],
+  "packets": [
+   "0200030105",
+   "02000900"
+  ]
+ },
+ {
+  "device": "rival100",
+  "option": "--sensitivity1",
+  "args": [
+   "1500"
+  ],
+  "packets": [
+   "0200030104",
+   "02000900"
+  ]
+ },
+ {
+  "device": "rival100",
+  "option": "--sensitivity1",
+  "args": [
+   "1750"
+  ],
+  "packets": [
+   "0200030103",
+   "02000900"
+  ]
+ },
+ {
+  "device": "rival100",
+  "option": "--sensitivity1",
+  "args": [
+   "2000"
+  ],
+  "packets": [
+   "0200030102",
+   "02000900"
+  ]
+ },
+ {
+  "device": "rival100",
+  "option": "--sensitivity1",
+  "args": [
+   "4000"
+  ],
+  "packets": [
+   "0200030101",
+   "02000900"
+  ]
+ },
+ {
+  "device": "rival100",
+  "option": "--sensitivity2",
+  "args": [
+   "250"
+  ],
+  "packets": [
+   "0200030208",
+   "02000900"
+  ]
+ },
+ {
+  "device": "rival100",
+  "option": "--sensitivity2",
+  "args": [
+   "500"
+  ],
+  "packets": [
+   "0200030207",
+   "02000900"
+  ]
+ },
+ {
+  "device": "rival100",
+  "option": "--sensitivity2",
+  "args": [
+   "1000"
+  ],
+  "packets": [
+   "0200030206",
+   "02000900"
+  ]
+ },
+ {
+  "device": "rival100",
+  "option": "--sensitivity2",
+  "args": [
+   "1250"
+  ],
+  "packets": [
+   "0200030205",
+   "02000900"
+  ]
+ },
+ {
+  "device": "rival100",
+  "option": "--sensitivity2",
+  "args": [
+   "1500"
+  ],
+  "packets": [
+   "0200030204",
+   "02000900"
+  ]
+ },
+ {
+  "device": "rival100",
+  "option": "--sensitivity2",
+  "args": [
+   "1750"
+  ],
+  "packets": [
+   "0200030203",
+   "02000900"
+  ]
+ },
+ {
+  "device": "rival100",
+  "option": "--sensitivity2",
+  "args": [
+   "2000"
+  ],
+  "packets": [
+   "0200030202",
+   "02000900"
+  ]
+ },
+ {
+  "device": "rival100",
+  "option": "--sensitivity2",
+  "args": [
+   "4000"
+  ],
+  "packets": [
+   "0200030201",
+   "02000900"
+  ]
+ },
+ {
+  "device": "rival100",
+  "option": "--polling-rate",
+  "args": [
+   "125"
+  ],
+  "packets": [
+   "0200040004",
+   "02000900"
+  ]
+ },
+ {
+  "device": "rival100",
+  "option": "--polling-rate",
+  "args": [
+   "250"
+  ],
+  "packets": [
+   "0200040003",
+   "02000900"
+  ]
+ },
+ {
+  "device": "rival100",
+  "option": "--polling-rate",
+  "args": [
+   "500"
+  ],
+  "packets": [
+   "0200040002",
+   "02000900"
+  ]
+ },
+ {
+  "device": "rival100",
+  "option": "--polling-rate",
+  "args": [
+   "1000"
+  ],
+  "packets": [
+   "0200040001",
+   "02000900"
+  ]
+ },
+ {
+  "device": "rival100",
+  "option": "--color",
+  "args": [
+   "ABCDEF"
+  ],
+  "packets": [
+   "02000500abcdef",
+   "02000900"
+  ]
+ },
+ {
+  "device": "rival100",
+  "option": "--color",
+  "args": [
+   "red"
+  ],
+  "packets": [
+   "02000500ff0000",
+   "02000900"
+  ]
+ },
+ {
+  "device": "rival100",
+  "option": "--light-effect",
+  "args": [
+   "steady"
+  ],
+  "packets": [
+   "0200070001",
+   "02000900"
+  ]
+ },
+ {
+  "device": "rival100",
+  "option": "--light-effect",
+  "args": [
+   "breath"
+  ],
+  "packets": [
+   "0200070003",
+   "02000900"
+  ]
+ },
+ {
+  "device": "rival100",
+  "option": "--btn6-mode",
+  "args": [
+   "dpi"
+  ],
+  "packets": [
+   "02000b00",
+   "02000900"
+  ]
+ },
+ {
+  "device": "rival100",
+  "option": "--btn6-mode",
+  "args": [
+   "os"
+  ],
+  "packets": [
+   "02000b01",
+   "02000900"
+  ]
+ },
+ {
+  "device": "rival100",
+  "option": "--firmware-version",
+  "args": [],
+  "packets": [
+   "02001000"
+  ]
+ },
+ {
+  "device": "rival650",
+  "option": "--sensitivity1",
+  "args": [
+   "100"
+  ],
+  "packets": [
+   "0200150100",
+   "020009"
+  ]
+ },
+ {
+  "device": "rival650",
+  "option": "--sensitivity1",
+  "args": [
+   "200"
+  ],
+  "packets": [
+   "0200150101",
+   "020009"
+  ]
+ },
+ {
+  "device": "rival650",
+  "option": "--sensitivity1",
+  "args": [
+   "1000"
+  ],
+  "packets": [
+   "0200150109",
+   "020009"
+  ]
+ },
+ {
+  "device": "rival650",
+  "option": "--sensitivity1",
+  "args": [
+   "12000"
+  ],
+  "packets": [
+   "0200150177",
+   "020009"
+  ]
+ },
+ {
+  "device": "rival650",
+  "option": "--sensitivity2",
+  "args": [
+   "100"
+  ],
+  "packets": [
+   "0200150200",
+   "020009"
+  ]
+ },
+ {
+  "device": "rival650",
+  "option": "--sensitivity2",
+  "args": [
+   "200"
+  ],
+  "packets": [
+   "0200150201",
+   "020009"
+  ]
+ },
+ {
+  "device": "rival650",
+  "option": "--sensitivity2",
+  "args": [
+   "1000"
+  ],
+  "packets": [
+   "0200150209",
+   "020009"
+  ]
+ },
+ {
+  "device": "rival650",
+  "option": "--sensitivity2",
+  "args": [
+   "12000"
+  ],
+  "packets": [
+   "0200150277",
+   "020009"
+  ]
+ },
+ {
+  "device": "rival650",
+  "option": "--polling-rate",
+  "args": [
+   "125"
+  ],
+  "packets": [
+   "02001704",
+   "020009"
+  ]
+ },
+ {
+  "device": "rival650",
+  "option": "--polling-rate",
+  "args": [
+   "250"
+  ],
+  "packets": [
+   "02001703",
+   "020009"
+  ]
+ },
+ {
+  "device": "rival650",
+  "option": "--polling-rate",
+  "args": [
+   "500"
+  ],
+  "packets": [
+   "02001702",
+   "020009"
+  ]
+ },
+ {
+  "device": "rival650",
+  "option": "--polling-rate",
+  "args": [
+   "1000"
+  ],
+  "packets": [
+   "02001701",
+   "020009"
+  ]
+ },
+ {
+  "device": "rival650",
+  "option": "--lift-off-distance",
+  "args": [
+   "1"
+  ],
+  "packets": [
+   "020020017478",
+   "020009"
+  ]
+ },
+ {
+  "device": "rival650",
+  "option": "--lift-off-distance",
+  "args": [
+   "2"
+  ],
+  "packets": [
+   "020020016f73",
+   "020009"
+  ]
+ },
+ {
+  "device": "rival650",
+  "option": "--lift-off-distance",
+  "args": [
+   "3"
+  ],
+  "packets": [
+   "020020016a6e",
+   "020009"
+  ]
+ },
+ {
+  "device": "rival650",
+  "option": "--lift-off-distance",
+  "args": [
+   "4"
+  ],
+  "packets": [
+   "020020016569",
+   "020009"
+  ]
+ },
+ {
+  "device": "rival650",
+  "option": "--lift-off-distance",
+  "args": [
+   "5"
+  ],
+  "packets": [
+   "020020016064",
+   "020009"
+  ]
+ },
+ {
+  "device": "rival650",
+  "option": "--lift-off-distance",
+  "args": [
+   "6"
+  ],
+  "packets": [
+   "020020015b5f",
+   "020009"
+  ]
+ },
+ {
+  "device": "rival650",
+  "option": "--lift-off-distance",
+  "args": [
+   "7"
+  ],
+  "packets": [
+   "02002001565a",
+   "020009"
+  ]
+ },
+ {
+  "device": "rival650",
+  "option": "--lift-off-distance",
+  "args": [
+   "8"
+  ],
+  "packets": [
+   "020020015155",
+   "020009"
+  ]
+ },
+ {
+  "device": "rival650",
+  "option": "--buttons",
+  "args": [
+   "default"
+  ],
+  "packets": [
+   "0200190100000000020000000003000000000400000000050000000000000000003000000000",
+   "020009"
+  ]
+ },
+ {
+  "device": "rival650",
+  "option": "--buttons",
+  "args": [
+   "buttons(button2=button6)"
+  ],
+  "packets": [
+   "0200190100000000060000000003000000000400000000050000000000000000003000000000",
+   "020009"
+  ]
+ },
+ {
+  "device": "rival650",
+  "option": "--buttons",
+  "args": [
+   "buttons(Button1=ScrollDown;Button2=ScrollUp)"
+  ],
+  "packets": [
+   "0200193200000000310000000003000000000400000000050000000000000000003000000000",
+   "020009"
+  ]
+ },
+ {
+  "device": "rival650",
+  "option": "--sleep-timer",
+  "args": [
+   "1"
+  ],
+  "packets": [
+   "02002b01010000003c00",
+   "020009"
+  ]
+ },
+ {
+  "device": "rival650",
+  "option": "--sleep-timer",
+  "args": [
+   "2"
+  ],
+  "packets": [
+   "02002b01010000007800",
+   "020009"
+  ]
+ },
+ {
+  "device": "rival650",
+  "option": "--sleep-timer",
+  "args": [
+   "5"
+  ],
+  "packets": [
+   "02002b01010000002c01",
+   "020009"
+  ]
+ },
+ {
+  "device": "rival650",
+  "option": "--sleep-timer",
+  "args": [
+   "20"
+  ],
+  "packets": [
+   "02002b0101000000b004",
+   "020009"
+  ]
+ },
+ {
+  "device": "rival650",
+  "option": "--battery-level",
+  "args": [],
+  "packets": [
+   "0200aa01"
+  ]
+ }
+]

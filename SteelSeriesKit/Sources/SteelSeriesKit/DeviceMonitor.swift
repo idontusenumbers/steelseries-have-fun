@@ -4,12 +4,13 @@ import IOKit.hid
 
 /// A connected mouse, identified by its settings interface.
 public struct MouseDevice: Sendable, Identifiable, Hashable {
-    /// `"<model key>-<PID hex>-<LocationID hex>"`. The Rival 3 has no USB serial number, so the
+    /// `"<profile key>-<PID hex>-<LocationID hex>"`. The Rival 3 has no USB serial number, so the
     /// USB location is the only way to tell two identical mice apart. It stays the same as long
     /// as the mouse stays in the same port.
     public var id: String { persistenceKey }
 
-    public let model: MouseModel
+    public let profile: DeviceProfile
+    public let model: DeviceProfile.Model
     public let productID: Int
     public let locationID: Int
     public let productName: String
@@ -18,10 +19,17 @@ public struct MouseDevice: Sendable, Identifiable, Hashable {
     public let serialNumber: String?
     /// IORegistry entry ID of the settings interface's IOHIDDevice.
     public let registryEntryID: UInt64
+    /// From the HID report descriptor; reports are zero-padded to these sizes.
+    public let maxOutputReportSize: Int
+    public let maxFeatureReportSize: Int
 
-    public init(model: MouseModel, productID: Int, locationID: Int, productName: String,
-                versionNumber: Int, serialNumber: String?, registryEntryID: UInt64) {
+    public init(profile: DeviceProfile, model: DeviceProfile.Model, productID: Int, locationID: Int,
+                productName: String, versionNumber: Int, serialNumber: String?, registryEntryID: UInt64,
+                maxOutputReportSize: Int = 0, maxFeatureReportSize: Int = 0) {
+        self.profile = profile
         self.model = model
+        self.maxOutputReportSize = maxOutputReportSize
+        self.maxFeatureReportSize = maxFeatureReportSize
         self.productID = productID
         self.locationID = locationID
         self.productName = productName
@@ -31,10 +39,10 @@ public struct MouseDevice: Sendable, Identifiable, Hashable {
     }
 
     public var persistenceKey: String {
-        String(format: "%@-%04X-%08X", model.key, productID, locationID)
+        String(format: "%@-%04X-%08X", profile.key, productID, locationID)
     }
 
-    public var displayName: String { productName.isEmpty ? model.displayName : productName }
+    public var displayName: String { productName.isEmpty ? model.name : productName }
 
     public var firmwareDescription: String {
         "0.\(String(versionNumber, radix: 16))"
@@ -65,7 +73,7 @@ public final class DeviceMonitor {
         IONotificationPortSetDispatchQueue(port, DispatchQueue.main)
 
         let context = Unmanaged.passUnretained(self).toOpaque()
-        let vendorIDs = Set(MouseModel.catalog.map(\.vendorID))
+        let vendorIDs = DeviceProfile.vendorIDs
 
         for vendorID in vendorIDs {
             var addedIterator: io_iterator_t = 0
@@ -135,7 +143,7 @@ public final class DeviceMonitor {
     /// A one-off snapshot of the supported mice connected right now (read-only).
     public nonisolated static func connectedDevices() -> [MouseDevice] {
         var result: [MouseDevice] = []
-        for vendorID in Set(MouseModel.catalog.map(\.vendorID)) {
+        for vendorID in DeviceProfile.vendorIDs {
             let dict = IOServiceMatching(kIOHIDDeviceKey) as NSMutableDictionary
             dict[kIOHIDVendorIDKey] = vendorID
             var iterator: io_iterator_t = 0
@@ -149,27 +157,38 @@ public final class DeviceMonitor {
         return result
     }
 
-    /// Builds a `MouseDevice` if `service` is the settings interface of a supported model.
+    /// Builds a `MouseDevice` if `service` is the settings interface of a supported mouse
+    /// (the USB interface number rivalcfg names as the profile's endpoint).
     nonisolated static func makeDevice(_ service: io_service_t) -> MouseDevice? {
         guard let vendorID = intProperty(service, kIOHIDVendorIDKey),
               let productID = intProperty(service, kIOHIDProductIDKey),
-              let model = MouseModel.model(vendorID: vendorID, productID: productID),
-              intProperty(service, kIOHIDPrimaryUsagePageKey) == model.settingsUsagePage,
-              intProperty(service, kIOHIDPrimaryUsageKey) == model.settingsUsage
+              let (profile, model) = DeviceProfile.lookup(vendorID: vendorID, productID: productID),
+              interfaceNumber(service) == model.interfaceNumber
         else { return nil }
 
         var entryID: UInt64 = 0
         IORegistryEntryGetRegistryEntryID(service, &entryID)
         let serial = stringProperty(service, kIOHIDSerialNumberKey)
         return MouseDevice(
+            profile: profile,
             model: model,
             productID: productID,
             locationID: intProperty(service, kIOHIDLocationIDKey) ?? 0,
-            productName: stringProperty(service, kIOHIDProductKey) ?? model.displayName,
+            productName: stringProperty(service, kIOHIDProductKey) ?? model.name,
             versionNumber: intProperty(service, kIOHIDVersionNumberKey) ?? 0,
             serialNumber: serial?.isEmpty == true ? nil : serial,
-            registryEntryID: entryID
+            registryEntryID: entryID,
+            maxOutputReportSize: intProperty(service, kIOHIDMaxOutputReportSizeKey) ?? 0,
+            maxFeatureReportSize: intProperty(service, kIOHIDMaxFeatureReportSizeKey) ?? 0
         )
+    }
+
+    /// `bInterfaceNumber` of the USB interface above this HID device.
+    nonisolated static func interfaceNumber(_ service: io_service_t) -> Int? {
+        let value = IORegistryEntrySearchCFProperty(
+            service, kIOServicePlane, "bInterfaceNumber" as CFString, kCFAllocatorDefault,
+            IOOptionBits(kIORegistryIterateRecursively | kIORegistryIterateParents))
+        return (value as? NSNumber)?.intValue
     }
 
     private nonisolated static func property(_ service: io_service_t, _ key: String) -> AnyObject? {

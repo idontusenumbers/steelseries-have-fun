@@ -3,7 +3,23 @@ import Testing
 
 @Suite("Typed CPI parsing")
 struct CPIInputTests {
-    let table = SensorTables.trueMoveCore
+    @Test("Rival 3 table: 200–8500 in steps of 100, ties go down")
+    func rival3Table() {
+        #expect(table.supportedCPIs.count == 84)
+        #expect(table.nearestCPI(to: 850) == 800)
+        #expect(table.nearestCPI(to: 851) == 900)
+        #expect(table.nearestCPI(to: 50) == 200)
+        #expect(table.nearestCPI(to: 99_999) == 8500)
+    }
+
+    @Test("range tables round half a step up, like rivalcfg's range handler")
+    func rangeTable() {
+        let t = CPITable(minimum: 100, maximum: 12000, step: 100, tiesGoUp: true)
+        #expect(t.nearestCPI(to: 150) == 200)
+        #expect(t.nearestCPI(to: 149) == 100)
+    }
+
+    let table = CPITable(spec: DeviceProfile.rival3.setting(named: "sensitivity")!)!
 
     @Test("Valid values pass through", arguments: ["800", "1600", " 4000 ", "4,000", "8500", "200"])
     func valid(text: String) {
