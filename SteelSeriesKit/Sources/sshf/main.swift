@@ -109,6 +109,28 @@ case "save":
     let device = targetDevice(args)
     do { sendOrPrint(try CommandEncoder(model: device.model).save(), to: device, args: args) } catch { fail("\(error)") }
 
+case "remember":
+    // Records settings already on the mouse in the app's store (no write to the mouse).
+    // sshf remember --location <hex> --cpi 400,1200,3200 --active 1 --polling 500 --logo FF0000
+    let device = targetDevice(args)
+    var settings = MouseSettings.defaults(for: device.model)
+    if let cpi = value(after: "--cpi", in: args) {
+        settings.cpiStages = cpi.split(separator: ",").compactMap { Int($0) }
+    }
+    if let active = value(after: "--active", in: args).flatMap(Int.init) { settings.activeStage = active - 1 }
+    if let hz = value(after: "--polling", in: args).flatMap(Int.init) { settings.pollingRateHz = hz }
+    if let logo = value(after: "--logo", in: args).flatMap({ UInt32($0, radix: 16) }) {
+        settings.ledColors[0x04] = LEDColor(red: UInt8(logo >> 16 & 0xFF), green: UInt8(logo >> 8 & 0xFF), blue: UInt8(logo & 0xFF))
+    }
+    do {
+        _ = try CommandEncoder(model: device.model).commands(for: settings)
+    } catch {
+        fail("invalid settings: \(error)")
+    }
+    guard let defaults = UserDefaults(suiteName: "net.idontusenumbers.SteelSeriesHaveFun") else { fail("no defaults") }
+    SettingsStore(defaults: defaults).save(settings, for: device)
+    print("remembered for \(device.persistenceKey): \(settings)")
+
 case "led":
     // sshf led <address 1-4> <RRGGBB> [--brightness 0-100] --location <hex> [--live]
     guard args.count >= 3, let address = UInt8(args[1]),
