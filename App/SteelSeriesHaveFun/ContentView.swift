@@ -74,10 +74,15 @@ struct DeviceRow: View {
     let hasChanges: Bool
     /// The mouse is moving or clicking right now.
     let isActive: Bool
-    /// Selected rows already use the accent (or gray) background, so their highlight is white.
+    /// Selected rows already use the accent background (gray when the window isn't focused), so
+    /// their highlight is white when focused and dark gray when not.
     let isSelected: Bool
+    @Environment(\.appearsActive) private var windowFocused
 
-    private var highlight: Color { isSelected ? .white : .accentColor }
+    private var highlight: Color {
+        guard isSelected else { return .accentColor }
+        return windowFocused ? .white : Color(white: 0.2)
+    }
 
     var body: some View {
         HStack {
