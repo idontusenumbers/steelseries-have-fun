@@ -102,9 +102,28 @@ scripts/import-rivalcfg.py /path/to/rivalcfg
 
 ## Install
 
-Download the `.dmg` from [Releases](https://github.com/idontusenumbers/steelseries-have-fun/releases),
-open it and drag the app to Applications. The app is signed but not notarized, so the first time,
-right-click it and choose **Open** (or use **Open Anyway** in System Settings › Privacy & Security).
+### Download a release
+
+1. Download the `.dmg` (or `.zip`) from the [Releases page](https://github.com/idontusenumbers/steelseries-have-fun/releases),
+   open it, and drag **SteelSeries Have Fun** into Applications.
+2. Open it. macOS says it can't check the app for malicious software, because the app isn't
+   notarized by Apple. Click **Done**, then go to **System Settings › Privacy & Security**, scroll
+   down, and click **Open Anyway**. You only need to do this once.
+3. Allow **Input Monitoring** when asked. It's used to show which mouse is moving and for
+   Measure CPI.
+
+Releases are signed with a self-signed certificate made only for this app, so every release has the
+same signature and macOS keeps the Input Monitoring permission across updates.
+
+### Publishing a release
+
+Push a version tag (for example `git tag v1.0 && git push origin v1.0`), or run the **Release**
+workflow from the Actions tab. [`.github/workflows/release.yml`](.github/workflows/release.yml)
+runs the tests, builds the app, signs it with the certificate in the `SIGNING_CERT_P12_BASE64` and
+`SIGNING_CERT_PASSWORD` repository secrets (ad hoc if they're missing), and attaches a `.dmg` and
+`.zip` to the release with [`scripts/release-notes.md`](scripts/release-notes.md) as its notes.
+It never runs for pull requests, so code from forks can't reach the secrets.
+`scripts/make-release.sh` does the same locally, signed with your own certificate.
 
 ### Build it yourself
 

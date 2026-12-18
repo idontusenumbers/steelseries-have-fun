@@ -1,0 +1,111 @@
+# Builds "SteelSeries Have Fun.app", signs it, and publishes it as a GitHub Release.
+#
+# Runs only when a version tag (v1.0, v1.2.3, ...) is pushed, or by hand from the Actions tab.
+# It never runs for pull requests, so code from forks can't reach the signing secrets.
+#
+# Signing uses a self-signed certificate made only for this app (not an Apple certificate).
+# It keeps the app's signature identical across releases, so macOS keeps the Input Monitoring
+# permission after updates. Gatekeeper doesn't trust it, so first launch needs "Open Anyway".
+# Secrets (Settings > Secrets and variables > Actions):
+#   SIGNING_CERT_P12_BASE64  the certificate + private key as a base64-encoded .p12
+#   SIGNING_CERT_PASSWORD    the .p12 password
+# Without them the app is signed ad hoc instead.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to release (e.g. v1.0). Created from the selected branch if it doesn't exist."
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+      APP_NAME: SteelSeries Have Fun.app
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Run tests
+        run: swift test --package-path SteelSeriesKit
+
+      - name: Build
+        run: |
+          VERSION="${TAG#v}"
+          xcodebuild -project SteelSeriesHaveFun.xcodeproj -scheme SteelSeriesHaveFun \
+            -configuration Release -derivedDataPath build/DerivedData \
+            MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
+            CODE_SIGNING_ALLOWED=NO build -quiet
+          cp -R "build/DerivedData/Build/Products/Release/$APP_NAME" "$RUNNER_TEMP/"
+
+      - name: Sign
+        env:
+          P12_BASE64: ${{ secrets.SIGNING_CERT_P12_BASE64 }}
+          P12_PASSWORD: ${{ secrets.SIGNING_CERT_PASSWORD }}
+        run: |
+          APP="$RUNNER_TEMP/$APP_NAME"
+          if [[ -z "$P12_BASE64" ]]; then
+            echo "::warning::No signing certificate secret; signing ad hoc."
+            codesign --force --deep --sign - --options runtime "$APP"
+          else
+            KEYCHAIN="$RUNNER_TEMP/signing.keychain-db"
+            KEYCHAIN_PASSWORD="$(uuidgen)"
+            echo "$P12_BASE64" | base64 --decode > "$RUNNER_TEMP/signing.p12"
+            security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+            security set-keychain-settings -lut 1800 "$KEYCHAIN"
+            security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+            security import "$RUNNER_TEMP/signing.p12" -k "$KEYCHAIN" -P "$P12_PASSWORD" \
+              -f pkcs12 -T /usr/bin/codesign
+            rm -f "$RUNNER_TEMP/signing.p12"
+            security set-key-partition-list -S apple-tool:,apple: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN" >/dev/null
+            security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
+            # Self-signed, so it isn't "valid" to find-identity -v; pick it by SHA-1 instead.
+            IDENTITY=$(security find-identity -p codesigning "$KEYCHAIN" | awk '/\)/{print $2; exit}')
+            echo "Signing with identity $IDENTITY"
+            codesign --force --deep --sign "$IDENTITY" --keychain "$KEYCHAIN" --options runtime "$APP"
+            security delete-keychain "$KEYCHAIN"
+          fi
+          codesign --verify --deep --strict --verbose=2 "$APP" || true
+          codesign -dv "$APP" 2>&1 | grep -E '^(Identifier|Authority|Signature)' || true
+
+      - name: Package
+        run: |
+          VERSION="${TAG#v}"
+          ZIP="SteelSeries-Have-Fun-$VERSION.zip"
+          ditto -c -k --keepParent "$RUNNER_TEMP/$APP_NAME" "$ZIP"
+          DMG="SteelSeries-Have-Fun-$VERSION.dmg"
+          mkdir -p "$RUNNER_TEMP/dmg"
+          ditto "$RUNNER_TEMP/$APP_NAME" "$RUNNER_TEMP/dmg/$APP_NAME"
+          ln -s /Applications "$RUNNER_TEMP/dmg/Applications"
+          hdiutil create -quiet -volname "SteelSeries Have Fun" -srcfolder "$RUNNER_TEMP/dmg" -ov -format UDZO "$DMG"
+          shasum -a 256 "$ZIP" "$DMG" | tee SHA256SUMS.txt
+          echo "ZIP=$ZIP" >> "$GITHUB_ENV"
+          echo "DMG=$DMG" >> "$GITHUB_ENV"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$DMG" "$ZIP" SHA256SUMS.txt --clobber
+          else
+            gh release create "$TAG" "$DMG" "$ZIP" SHA256SUMS.txt --title "SteelSeries Have Fun ${TAG#v}" \
+              --notes-file scripts/release-notes.md --target "$GITHUB_SHA"
+          fi
