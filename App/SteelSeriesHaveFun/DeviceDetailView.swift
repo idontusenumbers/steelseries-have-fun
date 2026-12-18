@@ -554,8 +554,9 @@ private struct CPIField: View {
             .multilineTextAlignment(.trailing)
             .monospacedDigit()
             .focused($focused)
-            .onSubmit(commit)
-            .onChange(of: focused) { _, isFocused in if !isFocused { commit() } }
+            // Saved as you type: clicking another mouse in the sidebar replaces this view before
+            // a focus-loss commit would run, which dropped the name.
+            .onChange(of: text) { _, _ in commit() }
             .onChange(of: value) { _, newValue in if !focused { text = String(newValue) } }
             .onAppear { text = String(value) }
             .help(note ?? "\(table.minimum)–\(table.maximum) CPI. Press Return to set.")
@@ -634,7 +635,7 @@ private struct IdentityPrompt: View {
     }
 }
 
-/// The mouse's name, saved when you press Return or leave the field. Empty means the model name.
+/// The mouse's name, saved as you type. Empty means the model name.
 private struct MouseNameField: View {
     @Environment(AppModel.self) private var model
     let device: MouseDevice
@@ -644,8 +645,9 @@ private struct MouseNameField: View {
     var body: some View {
         TextField("Name", text: $text, prompt: Text(device.displayName))
             .focused($focused)
-            .onSubmit(commit)
-            .onChange(of: focused) { _, isFocused in if !isFocused { commit() } }
+            // Saved as you type: clicking another mouse in the sidebar replaces this view before
+            // a focus-loss commit would run, which dropped the name.
+            .onChange(of: text) { _, _ in commit() }
             .onAppear { text = model.record(for: device)?.nickname ?? "" }
             .onChange(of: model.record(for: device)?.nickname) { _, name in
                 if !focused { text = name ?? "" }
