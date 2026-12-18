@@ -108,7 +108,10 @@ struct DeviceRow: View {
             TimelineView(.animation(paused: !isActive)) { context in
                 let t = context.date.timeIntervalSinceReferenceDate
                 Image(systemName: "computermouse.fill")
-                    .rotationEffect(.degrees(isActive ? sin(t * 45) * 12 : 0))
+                    .rotationEffect(.degrees(isActive ? sin(t * 40) * 25 : 0))
+                    .offset(x: isActive ? sin(t * 27) * 2 : 0)
+                    .scaleEffect(isActive ? 1.2 : 1)
+                    .foregroundStyle(isActive && !isSelected ? Color.accentColor : .primary)
             }
             VStack(alignment: .leading) {
                 Text(label)
