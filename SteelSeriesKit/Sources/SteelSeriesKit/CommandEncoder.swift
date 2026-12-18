@@ -51,7 +51,7 @@ public struct CommandEncoder: Sendable {
     }
 
     /// Color of one LED: `command, led, r, g, b, brightness`.
-    public func ledColor(_ led: UInt8, color: RGBColor, brightness: UInt8) throws(EncodingError) -> [UInt8] {
+    public func ledColor(_ led: UInt8, color: LEDColor, brightness: UInt8) throws(EncodingError) -> [UInt8] {
         guard let lighting = model.lighting else { throw .unsupported("Lighting") }
         guard lighting.leds.contains(where: { $0.address == led }) else { throw .unknownLED(led) }
         let b = min(max(brightness, lighting.brightnessRange.lowerBound), lighting.brightnessRange.upperBound)

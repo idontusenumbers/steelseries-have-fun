@@ -1,6 +1,6 @@
 import Foundation
 
-public struct RGBColor: Codable, Sendable, Hashable {
+public struct LEDColor: Codable, Sendable, Hashable {
     public var red: UInt8
     public var green: UInt8
     public var blue: UInt8
@@ -11,7 +11,7 @@ public struct RGBColor: Codable, Sendable, Hashable {
         self.blue = blue
     }
 
-    public static let off = RGBColor(red: 0, green: 0, blue: 0)
+    public static let off = LEDColor(red: 0, green: 0, blue: 0)
 
     public var hex: String { String(format: "#%02X%02X%02X", red, green, blue) }
 }
@@ -24,14 +24,14 @@ public struct MouseSettings: Codable, Sendable, Equatable {
     public var activeStage: Int
     public var pollingRateHz: Int
     /// LED address → color. Missing LEDs are off.
-    public var ledColors: [UInt8: RGBColor]
+    public var ledColors: [UInt8: LEDColor]
     /// 0–100 %.
     public var brightness: UInt8
     /// `LightingEffect.key`.
     public var effect: String
 
     public init(cpiStages: [Int], activeStage: Int, pollingRateHz: Int,
-                ledColors: [UInt8: RGBColor], brightness: UInt8, effect: String) {
+                ledColors: [UInt8: LEDColor], brightness: UInt8, effect: String) {
         self.cpiStages = cpiStages
         self.activeStage = activeStage
         self.pollingRateHz = pollingRateHz
@@ -48,7 +48,7 @@ public struct MouseSettings: Codable, Sendable, Equatable {
             cpiStages: [800, 4000],
             activeStage: 1,
             pollingRateHz: 1000,
-            ledColors: Dictionary(uniqueKeysWithValues: leds.map { ($0.address, RGBColor.off) }),
+            ledColors: Dictionary(uniqueKeysWithValues: leds.map { ($0.address, LEDColor.off) }),
             brightness: 100,
             effect: "steady"
         )
