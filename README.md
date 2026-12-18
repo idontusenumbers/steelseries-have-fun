@@ -88,7 +88,7 @@ scripts/import-rivalcfg.py /path/to/rivalcfg
   of the same model and press Apply.
 - **Which mouse is which:** with Input Monitoring allowed, a mouse's row in the sidebar lights up
   while you move or click it. This only reads the mouse.
-- **Measure CPI** (ruler button): slide the mouse a known distance along a ruler to measure its real CPI.
+- **Measure CPI** (Mouse › Measure CPI…, ⇧⌘M): slide the mouse a known distance along a ruler to measure its real CPI.
   It only reads the mouse. It needs **Input Monitoring** permission
   (System Settings › Privacy & Security › Input Monitoring). Grant it to the copy in /Applications.
   If the app was signed ad hoc (no certificate), macOS ties the permission to that one build, so
