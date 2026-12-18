@@ -35,6 +35,7 @@ public struct DeviceSettings: Codable, Sendable, Hashable {
             settings["polling_rate"] = .choice("1000")
             settings["light_effect"] = .choice("steady")
             for name in ["z1_color", "z2_color", "z3_color", "logo_color"] { settings[name] = .color(.off) }
+            settings.brightness = 100
         }
         return settings
     }
@@ -45,8 +46,34 @@ public struct DeviceSettings: Codable, Sendable, Hashable {
         var result: [EncodedCommand] = []
         for spec in profile.editableSettings where spec.valueType != .none {
             guard let value = values[spec.name] else { continue }
-            result.append(try SettingEncoder.command(for: spec, value: value))
+            var command = try SettingEncoder.command(for: spec, value: value)
+            if spec.hasBrightnessByte, let brightness {
+                command = EncodedCommand(label: command.label, reportType: command.reportType,
+                                         payload: command.payload.dropLast() + [Self.brightnessByte(brightness)])
+            }
+            result.append(command)
         }
         return result
+    }
+
+    // MARK: LED brightness (Rival 3)
+
+    /// Key under which the LED brightness is stored. It isn't a rivalcfg setting: rivalcfg always
+    /// sends 100 as the last byte of the Rival 3's LED color command. Lower values were tested on
+    /// hardware (2026-12-18): 25 is a little dimmer, 5 clearly dim, 0 off.
+    public static let brightnessKey = "_led_brightness"
+
+    /// Perceived brightness, 0–100 %. Nil means rivalcfg's fixed 100.
+    public var brightness: Int? {
+        get { if case .number(let n) = values[Self.brightnessKey] { n } else { nil } }
+        set { values[Self.brightnessKey] = newValue.map { .number(min(max($0, 0), 100)) } }
+    }
+
+    /// The byte the mouse expects (0–100) for a perceived brightness: the LED's output looks
+    /// much brighter than its byte value at the low end, so the slider uses a 2.2 gamma curve.
+    public static func brightnessByte(_ perceived: Int) -> UInt8 {
+        let p = Double(min(max(perceived, 0), 100)) / 100
+        guard p > 0 else { return 0 }
+        return UInt8(max(1, (pow(p, 2.2) * 100).rounded()))
     }
 }

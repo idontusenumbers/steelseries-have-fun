@@ -93,8 +93,17 @@ case "set":
     guard args.count >= 3 else { fail("usage: sshf set <setting> <value> --location <hex> [--active n] [--live]") }
     let device = targetDevice(args)
     guard let spec = device.profile.setting(named: args[1]) else { fail("\(device.profile.key) has no setting '\(args[1])'") }
-    let value = parse(args[2], for: spec, active: value(after: "--active", in: args).flatMap(Int.init))
-    do { sendOrPrint(try SettingEncoder.command(for: spec, value: value), to: device, args: args) } catch { fail("\(error)") }
+    let settingValue = parse(args[2], for: spec, active: value(after: "--active", in: args).flatMap(Int.init))
+    do {
+        var command = try SettingEncoder.command(for: spec, value: settingValue)
+        // Experiment: replace a one-byte suffix (the Rival 3's LED brightness, normally 0x64 = 100).
+        if let text = value(after: "--brightness", in: args), let b = UInt8(text), b <= 100,
+           spec.commandSuffix.count == 1, command.payload.last == spec.commandSuffix[0] {
+            command = EncodedCommand(label: command.label + " at brightness \(b)", reportType: command.reportType,
+                                     payload: command.payload.dropLast() + [b])
+        }
+        sendOrPrint(command, to: device, args: args)
+    } catch { fail("\(error)") }
 
 case "save":
     let device = targetDevice(args)

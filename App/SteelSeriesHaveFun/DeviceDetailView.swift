@@ -59,6 +59,12 @@ struct DeviceDetailView: View {
                         SettingEditor(spec: spec, settings: settings) { send(.action(spec)) }
                     }
                     if group.title == SettingGroup.lighting.title {
+                        if device.profile.settings.contains(where: \.hasBrightnessByte) {
+                            BrightnessEditor(brightness: Binding(
+                                get: { settings.wrappedValue.brightness ?? 100 },
+                                set: { settings.wrappedValue.brightness = $0 }
+                            ))
+                        }
                         Button("Turn All Lights Off") { turnLightsOff() }
                     }
                 }
@@ -301,6 +307,21 @@ private struct SettingEditor: View {
             get: { if case .reactive(let c) = value { c != nil } else { false } },
             set: { settings[spec.name] = .reactive($0 ? RGB(red: 255, green: 0, blue: 0) : nil) }
         )
+    }
+}
+
+private struct BrightnessEditor: View {
+    @Binding var brightness: Int
+
+    var body: some View {
+        HStack {
+            Text("Brightness").frame(minWidth: 140, alignment: .leading)
+            Slider(value: Binding(get: { Double(brightness) }, set: { brightness = Int($0.rounded()) }),
+                   in: 0...100, step: 1)
+                .labelsHidden()
+            Text("\(brightness)%").monospacedDigit().frame(width: 44, alignment: .trailing)
+        }
+        .help("LED brightness. The scale is adjusted so each step looks about even; 0% turns the LEDs off.")
     }
 }
 

@@ -90,7 +90,8 @@ struct RivalcfgTests {
         for profile in DeviceProfile.catalog {
             let settings = DeviceSettings.rivalcfgDefaults(for: profile)
             #expect(throws: Never.self, "\(profile.key)") { try settings.commands(for: profile) }
-            #expect(DeviceSettings.initial(for: profile).values.count == settings.values.count, "\(profile.key)")
+            let extra = profile.key == "rival3" ? 1 : 0  // LED brightness
+            #expect(DeviceSettings.initial(for: profile).values.count == settings.values.count + extra, "\(profile.key)")
         }
     }
 }
@@ -121,6 +122,22 @@ struct Rival3HardwareTests {
                                  registryEntryID: .max, maxOutputReportSize: 32, maxFeatureReportSize: 514)
         let command = try SettingEncoder.command(for: #require(profile.setting(named: "polling_rate")), value: .choice("1000"))
         #expect(device.report(for: command) == [0x04, 0x00, 0x01] + Array(repeating: 0, count: 29))
+    }
+
+    @Test("LED brightness replaces the last byte, on a gamma curve")
+    func brightness() throws {
+        #expect(DeviceSettings.brightnessByte(100) == 100)
+        #expect(DeviceSettings.brightnessByte(0) == 0)
+        #expect(DeviceSettings.brightnessByte(1) == 1)
+        #expect(DeviceSettings.brightnessByte(50) == 22)
+        var settings = DeviceSettings.initial(for: profile)
+        settings["logo_color"] = .color(RGB(red: 255, green: 0, blue: 0))
+        settings.brightness = 0
+        let logo = try #require(try settings.commands(for: profile).first { $0.label == "Logo LED color" })
+        #expect(logo.payload == [0x05, 0x00, 0x04, 0xFF, 0x00, 0x00, 0x00])
+        settings.brightness = nil
+        let full = try #require(try settings.commands(for: profile).first { $0.label == "Logo LED color" })
+        #expect(full.payload.last == 0x64)
     }
 
     @Test("Starting values are GG's last configuration")

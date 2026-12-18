@@ -18,3 +18,18 @@ Findings:
 - The CPI command changes the number of stages and their values right away. Save (`09 00`) makes CPI, LED and
   polling settings survive a replug (confirmed 2026-12-18).
 - The CPI values have not been measured yet; the Measure CPI panel can do that.
+
+## LED brightness (2026-12-18)
+
+The Rival 3's LED color command ends in a brightness byte, `05 00 <led> R G B <brightness>`.
+rivalcfg always sends `0x64` (100). Lower values were sent to the spare Rival 3 (LocationID
+0x03124440), one at a time on Charlie's approval, logo red, not saved:
+
+| Bytes | Brightness | Result |
+|---|---|---|
+| `05 00 04 FF 00 00 19` | 25 | kIOReturnSuccess. "A little" dimmer |
+| `05 00 04 FF 00 00 05` | 5 | kIOReturnSuccess. Visibly dim ("it worked") |
+| `05 00 04 FF 00 00 00` | 0 | kIOReturnSuccess. Logo off |
+
+The byte works, but the LED looks much brighter than its value at the low end. The app's slider
+maps perceived brightness to the byte with a 2.2 gamma curve (50 % → 22, 25 % → 5).

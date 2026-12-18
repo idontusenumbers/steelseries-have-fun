@@ -100,6 +100,9 @@ public struct SettingSpec: Sendable, Hashable, Identifiable {
     /// For the multi-DPI handlers.
     public var maxPresetCount: Int { info["max_preset_count"]?.int ?? 1 }
 
+    /// LED colors whose command ends in a brightness byte (the Rival 3's `05 00 <led> R G B 64`).
+    public var hasBrightnessByte: Bool { valueType == .rgbColor && commandSuffix == [100] }
+
     /// True for settings that hold sensitivity values (single or presets).
     public var isSensitivity: Bool {
         [.multiDPIRange, .multiDPIRangeChoice, .multiDPIRangeChoiceXY].contains(valueType)
