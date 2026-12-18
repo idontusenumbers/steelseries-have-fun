@@ -69,8 +69,8 @@ Not supported: button mapping, reading the battery level or firmware version, ed
 gradients, and separate X/Y CPI values. Acceleration, deceleration and angle snapping aren't
 part of these mice's protocols.
 
-Several mice can be connected at once; each is identified by model, product ID and USB location
-(the Rival 3 has no serial number).
+Several mice can be connected at once. Moving or clicking a mouse highlights its row in the sidebar,
+which is how to tell identical mice apart.
 
 Device profiles are generated from rivalcfg's sources:
 
@@ -82,7 +82,9 @@ scripts/import-rivalcfg.py /path/to/rivalcfg
 
 - **Apply** sends every setting shown to the selected mouse.
   **Save to Mouse** stores them in the mouse's onboard memory so they survive unplugging.
-  The mouse can't report its settings back, so the app remembers what it last applied to each mouse.
+  The mouse can't report its settings back, so the app remembers what it last applied, keyed by the
+  mouse's serial number (✓ in the sidebar; unplugged ones are listed greyed out, with ✕ to forget
+  them). Mice without a serial number, like the Rival 3, are only remembered while plugged in.
   The orange dot in the sidebar means the settings shown haven't been applied yet.
 - **Presets** (toolbar): save the current settings under a name, then load them onto any mouse
   of the same model and press Apply.

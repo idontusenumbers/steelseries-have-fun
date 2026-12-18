@@ -50,11 +50,16 @@ struct DeviceDetailView: View {
                 LabeledContent("Product ID", value: String(format: "0x%04X", device.productID))
                 LabeledContent("Firmware", value: device.firmwareDescription)
                 LabeledContent("USB location", value: device.locationDescription)
-                if model.neverApplied.contains(device.id) {
+                if device.storageKey == nil {
                     Label {
-                        Text(device.profile.key == "rival3"
-                             ? "Not set by this app yet. Showing SteelSeries GG's last settings, which are probably what's on this mouse. Mice can't report their settings, so press Apply to be sure."
-                             : "Not set by this app yet. Showing rivalcfg's defaults; mice can't report their settings, so these may not match the mouse. Press Apply to be sure.")
+                        Text("This mouse has no serial number, so the app can't tell it apart from another \(device.profile.name) and doesn't remember its settings after it's unplugged or the app quits. Mice can't report their settings, so the values shown may not match the mouse until you press Apply.")
+                    } icon: {
+                        Image(systemName: "info.circle").foregroundStyle(.secondary)
+                    }
+                    .font(.callout)
+                } else if model.neverApplied.contains(device.id) {
+                    Label {
+                        Text("Not set by this app yet. Mice can't report their settings, so the values shown may not match the mouse. Press Apply to be sure.")
                     } icon: {
                         Image(systemName: "info.circle").foregroundStyle(.secondary)
                     }
@@ -88,7 +93,7 @@ struct DeviceDetailView: View {
             }
         }
         .formStyle(.grouped)
-        .navigationTitle(device.displayName)
+        .navigationTitle(model.label(for: device))
         .toolbar {
             ToolbarItemGroup {
                 if !device.profile.isTested {
@@ -135,8 +140,8 @@ struct DeviceDetailView: View {
                     Menu("Save To", systemImage: "square.and.arrow.down.on.square") {
                         ForEach(sameModelMice) { mouse in
                             Button(mouse.id == device.id
-                                   ? "\(mouse.displayName) (this mouse) · \(mouse.locationDescription)"
-                                   : "\(mouse.displayName) · \(mouse.locationDescription)") {
+                                   ? "\(model.label(for: mouse)) (this mouse)"
+                                   : model.label(for: mouse)) {
                                 send(.saveTo([mouse]))
                             }
                         }

@@ -7,7 +7,8 @@ public struct MouseDevice: Sendable, Identifiable, Hashable {
     /// `"<profile key>-<PID hex>-<LocationID hex>"`. The Rival 3 has no USB serial number, so the
     /// USB location is the only way to tell two identical mice apart. It stays the same as long
     /// as the mouse stays in the same port.
-    public var id: String { persistenceKey }
+    /// Identifies the mouse while it's plugged in (by USB path). Never stored.
+    public var id: String { String(format: "%@-%04X-%08X", profile.key, productID, locationID) }
 
     public let profile: DeviceProfile
     public let model: DeviceProfile.Model
@@ -38,8 +39,11 @@ public struct MouseDevice: Sendable, Identifiable, Hashable {
         self.registryEntryID = registryEntryID
     }
 
-    public var persistenceKey: String {
-        String(format: "%@-%04X-%08X", profile.key, productID, locationID)
+    /// Key for remembering this mouse's settings between launches: its serial number. Mice that
+    /// report none (like the Rival 3) can't be told apart from another of the same model, so
+    /// nothing is stored for them.
+    public var storageKey: String? {
+        serialNumber.map { "serial-\($0)" }
     }
 
     public var displayName: String { productName.isEmpty ? model.name : productName }

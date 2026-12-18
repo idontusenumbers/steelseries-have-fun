@@ -20,12 +20,16 @@ final class AppModel {
     private(set) var savedMice: [SavedMouse] = []
     /// Remembered mice that aren't plugged in (shown greyed out).
     var disconnectedSavedMice: [SavedMouse] {
-        let connected = Set(devices.map(\.id))
+        let connected = Set(devices.compactMap(\.storageKey))
         return savedMice.filter { !connected.contains($0.key) }
     }
     func hasSavedSettings(_ device: MouseDevice) -> Bool {
-        savedMice.contains { $0.key == device.id }
+        guard let key = device.storageKey else { return false }
+        return savedMice.contains { $0.key == key }
     }
+
+    /// Sidebar/menu name. Identical mice share it; the activity highlight tells them apart.
+    func label(for device: MouseDevice) -> String { device.displayName }
     var log: [TransportLogEntry] = []
     var lastError: String?
     var isBusy = false
@@ -85,18 +89,15 @@ final class AppModel {
         savedMice = store.savedMice()
     }
 
-    /// Forgets the app's remembered settings for a mouse. Nothing is sent to the mouse.
+    /// Forgets the app's remembered settings for a mouse (by storage key). Nothing is sent to it.
     func forget(key: String) {
         store.remove(key: key)
         savedMice = store.savedMice()
-        if let device = devices.first(where: { $0.id == key }) {
+        if let device = devices.first(where: { $0.storageKey == key }) {
             let initial = DeviceSettings.initial(for: device.profile)
-            settings[key] = initial
-            applied[key] = initial
-            neverApplied.insert(key)
-        } else {
-            settings[key] = nil
-            applied[key] = nil
+            settings[device.id] = initial
+            applied[device.id] = initial
+            neverApplied.insert(device.id)
         }
     }
 

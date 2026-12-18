@@ -12,7 +12,8 @@ struct ContentView: View {
                 List(selection: $model.selection) {
                     Section(model.disconnectedSavedMice.isEmpty ? "" : "Connected") {
                         ForEach(model.devices) { device in
-                            DeviceRow(device: device, hasChanges: model.hasUnappliedChanges(device),
+                            DeviceRow(device: device, label: model.label(for: device),
+                                      hasChanges: model.hasUnappliedChanges(device),
                                       isSaved: model.hasSavedSettings(device),
                                       isActive: model.activeDevices.contains(device.id),
                                       isSelected: model.selection == device.id)
@@ -20,8 +21,8 @@ struct ContentView: View {
                                 .listRowInsets(EdgeInsets())
                                 .tag(device.id)
                                 .contextMenu {
-                                    if model.hasSavedSettings(device) {
-                                        Button("Forget Saved Settings") { model.forget(key: device.id) }
+                                    if model.hasSavedSettings(device), let key = device.storageKey {
+                                        Button("Forget Saved Settings") { model.forget(key: key) }
                                     }
                                 }
                         }
@@ -94,6 +95,7 @@ struct ContentView: View {
 
 struct DeviceRow: View {
     let device: MouseDevice
+    let label: String
     let hasChanges: Bool
     /// The app remembers settings for this mouse.
     let isSaved: Bool
@@ -118,7 +120,7 @@ struct DeviceRow: View {
                 .symbolEffect(.bounce, value: isActive)
                 .foregroundStyle(isActive && !isSelected ? Color.accentColor : .primary)
             VStack(alignment: .leading) {
-                Text(device.displayName)
+                Text(label)
                 if let serial = device.serialNumber {
                     Text("Serial \(serial)")
                         .font(.caption)

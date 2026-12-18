@@ -125,7 +125,7 @@ case "show":
     guard let appDefaults else { fail("no defaults") }
     for device in DeviceMonitor.connectedDevices() {
         let saved = SettingsStore(defaults: appDefaults).load(for: device)
-        print("\(device.persistenceKey): \(saved.map { "\($0.values)" } ?? "nothing recorded")")
+        print("\(device.storageKey ?? "\(device.id) (no serial number, not stored)"): \(saved.map { "\($0.values)" } ?? "nothing recorded")")
     }
 
 case "remember":
@@ -139,7 +139,8 @@ case "remember":
     }
     do { _ = try settings.commands(for: device.profile) } catch { fail("invalid settings: \(error)") }
     SettingsStore(defaults: appDefaults).save(settings, for: device)
-    print("remembered for \(device.persistenceKey): \(settings.values)")
+    guard let key = device.storageKey else { fail("This mouse has no serial number, so its settings can't be remembered.") }
+    print("remembered for \(key): \(settings.values)")
 
 default:
     print("usage: sshf list | models | settings | set | save | show | remember  (see the comment at the top of main.swift)")
