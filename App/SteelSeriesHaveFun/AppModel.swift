@@ -59,6 +59,8 @@ final class AppModel {
         await run(device) {
             let commands = try CommandEncoder(model: device.model).commands(for: current)
             for command in commands { try await self.send(command, to: device) }
+            // Only a real send changes what is on the mouse.
+            guard !self.transport.isDryRun else { return }
             self.applied[device.id] = current
             self.store.save(current, for: device)
         }
