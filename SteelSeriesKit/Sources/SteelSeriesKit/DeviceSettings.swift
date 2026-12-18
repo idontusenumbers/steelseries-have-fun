@@ -17,6 +17,7 @@ public struct DeviceSettings: Codable, Sendable, Hashable {
     /// rivalcfg's default for every editable setting with a value.
     public static func rivalcfgDefaults(for profile: DeviceProfile) -> DeviceSettings {
         var settings = DeviceSettings()
+        if profile.editableSettings.contains(where: \.hasBrightnessByte) { settings.brightness = 100 }
         for spec in profile.editableSettings where spec.valueType != .none {
             if let value = try? SettingValue.parse(spec.defaultValue, for: spec) {
                 settings[spec.name] = value

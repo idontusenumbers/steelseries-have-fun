@@ -85,13 +85,21 @@ struct RivalcfgTests {
         }
     }
 
+    @Test("Rival 3 defaults are rivalcfg's")
+    func rival3Defaults() {
+        let d = DeviceSettings.rivalcfgDefaults(for: .rival3)
+        #expect(d["sensitivity"] == .presets([DPIPreset(800), DPIPreset(1600)], active: 0))
+        #expect(d["polling_rate"] == .choice("1000"))
+        #expect(d["logo_color"] == .color(RGB(red: 0x80, green: 0, blue: 0x80)))
+        #expect(d.brightness == 100)
+    }
+
     @Test("Every profile's defaults encode")
     func defaultsEncode() throws {
         for profile in DeviceProfile.catalog {
             let settings = DeviceSettings.rivalcfgDefaults(for: profile)
             #expect(throws: Never.self, "\(profile.key)") { try settings.commands(for: profile) }
-            let extra = profile.key == "rival3" ? 1 : 0  // LED brightness
-            #expect(DeviceSettings.initial(for: profile).values.count == settings.values.count + extra, "\(profile.key)")
+            #expect(DeviceSettings.initial(for: profile).values.count == settings.values.count, "\(profile.key)")
         }
     }
 }

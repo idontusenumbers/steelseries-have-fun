@@ -122,6 +122,7 @@ struct DeviceDetailView: View {
                 }
                 .help("Load a preset into the editor (then press Apply), or save the current settings as one. To send what's on screen to several mice, use Save To.")
                 Button("Reset to Defaults") { model.resetToDefaults(device) }
+                    .help("Fill in rivalcfg's default settings (nothing is sent until you press Apply)")
                 Button("Apply") { send(.apply) }
                     .help("Send these settings to the mouse")
                 if device.profile.saveCommand != nil {

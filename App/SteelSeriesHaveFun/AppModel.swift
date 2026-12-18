@@ -84,7 +84,7 @@ final class AppModel {
     }
 
     func resetToDefaults(_ device: MouseDevice) {
-        settings[device.id] = .initial(for: device.profile)
+        settings[device.id] = .rivalcfgDefaults(for: device.profile)
     }
 
     // MARK: Activity highlight
