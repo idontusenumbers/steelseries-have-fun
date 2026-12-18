@@ -143,6 +143,10 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$DMG" "$ZIP" SHA256SUMS.txt $APPCAST --clobber
           else
-            gh release create "$TAG" "$DMG" "$ZIP" SHA256SUMS.txt $APPCAST --title "SteelSeries Have Fun ${TAG#v}" \
+            # Only the newest version may become "Latest": the app's update feed is read from
+            # releases/latest, so rebuilding an old tag must not take that over.
+            NEWEST=$(git ls-remote --tags origin 'v*' | sed 's#.*refs/tags/##; s#\^{}##' | sort -uV | tail -1)
+            LATEST_FLAG="--latest"; [ "$TAG" = "$NEWEST" ] || LATEST_FLAG="--latest=false"
+            gh release create "$TAG" "$DMG" "$ZIP" SHA256SUMS.txt $APPCAST $LATEST_FLAG --title "SteelSeries Have Fun ${TAG#v}" \
               --notes-file scripts/release-notes.md --target "$GITHUB_SHA"
           fi
