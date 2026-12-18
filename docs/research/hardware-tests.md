@@ -9,7 +9,7 @@ the tool checked that exactly one supported mouse was connected, at that locatio
 |---|---|---|---|---|
 | 2026-12-18 19:12 | CPI 800, 1600, active 1 | `0B 00 02 01 12 24` | `kIOReturnSuccess` | Two speeds toggle with the CPI button |
 | 2026-12-18 19:16 | CPI 400, 1200, 3200, active 1 | `0B 00 03 01 08 1B 49` | `kIOReturnSuccess` | Three speeds toggle with the CPI button |
-| 2026-12-18 19:18 | Logo LED red, brightness 100 | `05 00 04 FF 00 00 64` | `kIOReturnSuccess` | (waiting for Charlie) |
+| 2026-12-18 19:18 | Logo LED red, brightness 100 | `05 00 04 FF 00 00 64` | `kIOReturnSuccess` | Logo turned red (no effect command needed) |
 
 Findings:
 - The 32-byte zero-padded output report works; the unpadded form was not needed.
