@@ -1,5 +1,7 @@
 # SteelSeries Have Fun
 
+Vibe coded with Claude
+
 *GG, HF.* A small native macOS app (Swift 6, SwiftUI, macOS 15+) that replaces the mouse-settings
 part of SteelSeries GG: CPI stages, polling rate and lighting, saved to the mouse's onboard memory.
 No background service and nothing that runs at login: the settings live on the mouse.
