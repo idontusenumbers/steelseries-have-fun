@@ -12,13 +12,21 @@ struct DeviceDetailView: View {
 
     enum PendingSend: Identifiable {
         case apply, save, action(SettingSpec)
+        case saveTo([MouseDevice])
         var id: String {
             switch self {
             case .apply: "apply"
             case .save: "save"
             case .action(let spec): spec.name
+            case .saveTo(let devices): "saveTo:" + devices.map(\.id).joined(separator: ",")
             }
         }
+    }
+
+    /// Connected mice of the same model, this one first.
+    private var sameModelMice: [MouseDevice] {
+        let same = model.devices.filter { $0.profile.key == device.profile.key }
+        return same.filter { $0.id == device.id } + same.filter { $0.id != device.id }
     }
 
     private var settings: Binding<DeviceSettings> {
@@ -107,6 +115,25 @@ struct DeviceDetailView: View {
                         Button(preset.name) { model.load(preset, into: device) }
                     }
                     Divider()
+                    Menu("Save To") {
+                        ForEach(sameModelMice) { mouse in
+                            Button(mouse.id == device.id
+                                   ? "\(mouse.displayName) (this mouse) · \(mouse.locationDescription)"
+                                   : "\(mouse.displayName) · \(mouse.locationDescription)") {
+                                send(.saveTo([mouse]))
+                            }
+                        }
+                        if sameModelMice.count > 1 {
+                            Divider()
+                            Button("All \(sameModelMice.count) \(device.profile.name) Mice") { send(.saveTo(sameModelMice)) }
+                        }
+                        let others = model.devices.count - sameModelMice.count
+                        if others > 0 {
+                            Divider()
+                            Text("\(others) other mouse model\(others == 1 ? "" : "s") can't take these settings")
+                        }
+                    }
+                    .help("Apply the settings shown here to these mice and save them to each mouse's memory")
                     Button("Save Current Settings as Preset…") {
                         presetName = ""
                         namingPreset = true
@@ -179,6 +206,7 @@ struct DeviceDetailView: View {
             case .apply: await model.apply(device)
             case .save: await model.saveToMouse(device)
             case .action(let spec): await model.runAction(spec, on: device)
+            case .saveTo(let targets): await model.applyAndSave(from: device, to: targets)
             }
         }
     }

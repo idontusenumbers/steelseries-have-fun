@@ -141,6 +141,19 @@ final class AppModel {
         }
     }
 
+    /// Sends `source`'s current settings to each target mouse (same model only), then saves them
+    /// to each one's memory. Targets take on those settings in the editor too.
+    func applyAndSave(from source: MouseDevice, to targets: [MouseDevice]) async {
+        guard let values = settings[source.id] else { return }
+        for target in targets where target.profile.key == source.profile.key {
+            settings[target.id] = values
+            await apply(target)
+            guard lastError == nil else { return }
+            await saveToMouse(target)
+            guard lastError == nil else { return }
+        }
+    }
+
     /// Writes the applied settings to the mouse's onboard memory.
     func saveToMouse(_ device: MouseDevice) async {
         guard let save = SettingEncoder.save(device.profile) else { return }
