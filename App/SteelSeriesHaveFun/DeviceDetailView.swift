@@ -4,6 +4,7 @@ import SteelSeriesKit
 struct DeviceDetailView: View {
     @Environment(AppModel.self) private var model
     let device: MouseDevice
+    @State private var measuring = false
 
     private var settings: Binding<MouseSettings> {
         Binding(
@@ -46,6 +47,8 @@ struct DeviceDetailView: View {
         .navigationTitle(device.displayName)
         .toolbar {
             ToolbarItemGroup {
+                Button("Measure CPI", systemImage: "ruler") { measuring = true }
+                    .help("Measure the mouse's real CPI with a ruler (read-only)")
                 Button("Reset to Defaults") { model.resetToDefaults(device) }
                 Button("Apply") { Task { await model.apply(device) } }
                     .help("Send these settings to the mouse (dry run)")
@@ -54,6 +57,7 @@ struct DeviceDetailView: View {
             }
         }
         .disabled(model.isBusy)
+        .sheet(isPresented: $measuring) { MeasureCPIView(device: device) }
     }
 }
 
