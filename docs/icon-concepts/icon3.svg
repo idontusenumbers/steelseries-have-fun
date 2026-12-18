@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="-256 -256 512 512"><defs>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6470"/><stop offset="1" stop-color="#22272e"/></linearGradient>
+    <linearGradient id="dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1f26"/><stop offset="1" stop-color="#0b0c10"/></linearGradient>
+    <linearGradient id="rgb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3b6b"/><stop offset=".5" stop-color="#8a5cff"/><stop offset="1" stop-color="#20d0ff"/></linearGradient>
+    <linearGradient id="warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a3c"/><stop offset="1" stop-color="#ff3d6e"/></linearGradient>
+    <linearGradient id="light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f7f9"/><stop offset="1" stop-color="#d9dde3"/></linearGradient>
+    <filter id="glow" filterUnits="userSpaceOnUse" x="-300" y="-300" width="600" height="600"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-opacity=".35"/></filter>
+    <!-- mouse body -->
+    <path id="mouse" d="M0,-150 C80,-150 110,-90 110,-10 L110,60 C110,130 60,160 0,160 C-60,160 -110,130 -110,60 L-110,-10 C-110,-90 -80,-150 0,-150 Z"/>
+  </defs><g filter="url(#shadow)">
+    <rect x="-225" y="-225" width="450" height="450" rx="100" fill="url(#rgb)"/>
+    <use href="#mouse" fill="#fff"/>
+    <line x1="0" y1="-150" x2="0" y2="-40" stroke="#d6d0ef" stroke-width="6"/>
+    <circle cx="-38" cy="10" r="13" fill="#2a2140"/><circle cx="38" cy="10" r="13" fill="#2a2140"/>
+    <path d="M-50,62 Q0,110 50,62" fill="none" stroke="#2a2140" stroke-width="12" stroke-linecap="round"/>
+  </g></svg>
