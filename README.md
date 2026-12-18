@@ -102,6 +102,12 @@ scripts/import-rivalcfg.py /path/to/rivalcfg
 
 ## Install
 
+Download the `.dmg` from [Releases](https://github.com/idontusenumbers/steelseries-have-fun/releases),
+open it and drag the app to Applications. The app is signed but not notarized, so the first time,
+right-click it and choose **Open** (or use **Open Anyway** in System Settings › Privacy & Security).
+
+### Build it yourself
+
 ```bash
 scripts/build-release.sh
 ```
@@ -111,6 +117,9 @@ It signs with your Apple Development (or Developer ID) certificate if you have o
 team from Xcode's signed-in account (or `$SSHF_TEAM`), so no team ID is stored in the repo.
 A free Apple ID is enough: Xcode › Settings › Accounts, sign in, then Manage Certificates › + ›
 Apple Development. Without a certificate it signs ad hoc.
+
+To publish a release: `scripts/make-release.sh v1.0` builds, makes `dist/*.zip` and `dist/*.dmg`,
+and creates the GitHub Release with `scripts/release-notes.md` (needs `gh`).
 
 ## SteelSeries GG
 
