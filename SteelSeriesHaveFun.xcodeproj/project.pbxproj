@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		A1000000000000000000B001 /* SteelSeriesKit in Frameworks */ = {isa = PBXBuildFile; productRef = A1000000000000000000D001 /* SteelSeriesKit */; };
+		A1000000000000000000B002 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = A1000000000000000000D002 /* Sparkle */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -28,6 +29,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A1000000000000000000B001 /* SteelSeriesKit in Frameworks */,
+				A1000000000000000000B002 /* Sparkle in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -71,6 +73,7 @@
 			name = SteelSeriesHaveFun;
 			packageProductDependencies = (
 				A1000000000000000000D001 /* SteelSeriesKit */,
+				A1000000000000000000D002 /* Sparkle */,
 			);
 			productName = SteelSeriesHaveFun;
 			productReference = A1000000000000000000F001 /* SteelSeries Have Fun.app */;
@@ -102,6 +105,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				A10000000000000000001001 /* XCLocalSwiftPackageReference "SteelSeriesKit" */,
+				A10000000000000000001002 /* XCRemoteSwiftPackageReference "Sparkle" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A10000000000000000006001 /* Products */;
@@ -185,6 +189,7 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Info.plist;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				INFOPLIST_KEY_CFBundleDisplayName = "SteelSeries Have Fun";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
@@ -211,6 +216,7 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Info.plist;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				INFOPLIST_KEY_CFBundleDisplayName = "SteelSeries Have Fun";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
@@ -257,10 +263,26 @@
 		};
 /* End XCLocalSwiftPackageReference section */
 
+/* Begin XCRemoteSwiftPackageReference section */
+		A10000000000000000001002 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.6.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
 		A1000000000000000000D001 /* SteelSeriesKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = SteelSeriesKit;
+		};
+		A1000000000000000000D002 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A10000000000000000001002 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

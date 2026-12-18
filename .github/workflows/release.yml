@@ -9,7 +9,8 @@
 # Secrets (Settings > Secrets and variables > Actions):
 #   SIGNING_CERT_P12_BASE64  the certificate + private key as a base64-encoded .p12
 #   SIGNING_CERT_PASSWORD    the .p12 password
-# Without them the app is signed ad hoc instead.
+#   SPARKLE_ED_PRIVATE_KEY   Sparkle's EdDSA private key, for signing the update feed
+# Without the signing ones the app is signed ad hoc; without the Sparkle key no update feed is made.
 name: Release
 
 on:
@@ -99,13 +100,49 @@ jobs:
           echo "ZIP=$ZIP" >> "$GITHUB_ENV"
           echo "DMG=$DMG" >> "$GITHUB_ENV"
 
+      - name: Sparkle update feed
+        env:
+          SPARKLE_KEY: ${{ secrets.SPARKLE_ED_PRIVATE_KEY }}
+        run: |
+          if [ -z "$SPARKLE_KEY" ]; then
+            echo "::warning::SPARKLE_ED_PRIVATE_KEY is not set; publishing without an update feed"
+            exit 0
+          fi
+          SIGN_UPDATE=$(find build/DerivedData/SourcePackages/artifacts -path '*Sparkle/bin/sign_update' -type f | head -1)
+          KEYFILE="$RUNNER_TEMP/sparkle.key"
+          (umask 077; printf '%s' "$SPARKLE_KEY" > "$KEYFILE")
+          # Prints: sparkle:edSignature="..." length="..."
+          SIG=$("$SIGN_UPDATE" --ed-key-file "$KEYFILE" "$ZIP")
+          rm -f "$KEYFILE"
+          VERSION="${TAG#v}"
+          URL="https://github.com/${{ github.repository }}/releases/download/$TAG/$ZIP"
+          cat > appcast.xml <<XML
+          <?xml version="1.0" encoding="utf-8"?>
+          <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+            <channel>
+              <title>SteelSeries Have Fun</title>
+              <item>
+                <title>Version $VERSION</title>
+                <pubDate>$(date -u '+%a, %d %b %Y %H:%M:%S +0000')</pubDate>
+                <sparkle:version>${{ github.run_number }}</sparkle:version>
+                <sparkle:shortVersionString>$VERSION</sparkle:shortVersionString>
+                <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+                <sparkle:releaseNotesLink>https://github.com/${{ github.repository }}/releases/tag/$TAG</sparkle:releaseNotesLink>
+                <enclosure url="$URL" type="application/octet-stream" $SIG />
+              </item>
+            </channel>
+          </rss>
+          XML
+          cat appcast.xml
+          echo "APPCAST=appcast.xml" >> "$GITHUB_ENV"
+
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "$DMG" "$ZIP" SHA256SUMS.txt --clobber
+            gh release upload "$TAG" "$DMG" "$ZIP" SHA256SUMS.txt $APPCAST --clobber
           else
-            gh release create "$TAG" "$DMG" "$ZIP" SHA256SUMS.txt --title "SteelSeries Have Fun ${TAG#v}" \
+            gh release create "$TAG" "$DMG" "$ZIP" SHA256SUMS.txt $APPCAST --title "SteelSeries Have Fun ${TAG#v}" \
               --notes-file scripts/release-notes.md --target "$GITHUB_SHA"
           fi

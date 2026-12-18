@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Sparkle updates: the feed is published with each GitHub Release. -->
+	<key>SUFeedURL</key>
+	<string>https://github.com/idontusenumbers/steelseries-have-fun/releases/latest/download/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>30XV8onU6hIOrc/LJKyR+vroubLsMHpZvJmXQPpToY0=</string>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>SUScheduledCheckInterval</key>
+	<integer>86400</integer>
+</dict>
+</plist>
