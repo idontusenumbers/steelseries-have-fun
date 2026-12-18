@@ -4,7 +4,7 @@ import SteelSeriesKit
 struct DeviceDetailView: View {
     @Environment(AppModel.self) private var model
     let device: MouseDevice
-    @State private var measuring = false
+    @Environment(\.openWindow) private var openWindow
     @State private var namingPreset = false
     @State private var presetName = ""
 
@@ -67,7 +67,7 @@ struct DeviceDetailView: View {
                     }
                 }
                 .help("Load a preset into the editor (then press Apply), or save the current settings as one")
-                Button("Measure CPI", systemImage: "ruler") { measuring = true }
+                Button("Measure CPI", systemImage: "ruler") { openWindow(id: "measure", value: device.id) }
                     .help("Measure the mouse's real CPI with a ruler (read-only)")
                 Button("Reset to Defaults") { model.resetToDefaults(device) }
                 Button("Apply") { Task { await model.apply(device) } }
@@ -77,7 +77,6 @@ struct DeviceDetailView: View {
             }
         }
         .disabled(model.isBusy)
-        .sheet(isPresented: $measuring) { MeasureCPIView(device: device) }
         .alert("Save Preset", isPresented: $namingPreset) {
             TextField("Name", text: $presetName)
             Button("Save") { model.savePreset(named: presetName, from: device) }

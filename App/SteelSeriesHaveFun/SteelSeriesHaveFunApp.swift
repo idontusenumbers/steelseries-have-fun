@@ -13,6 +13,14 @@ struct SteelSeriesHaveFunApp: App {
                 .frame(minWidth: 820, minHeight: 600)
         }
         .windowResizability(.contentMinSize)
+
+        // The CPI meter is its own window, not a sheet: a sheet made macOS refuse to quit
+        // (for example from System Settings' "Quit & Reopen" after granting Input Monitoring).
+        WindowGroup("Measure CPI", id: "measure", for: String.self) { $deviceID in
+            MeasureCPIWindow(deviceID: deviceID)
+                .environment(model)
+        }
+        .windowResizability(.contentSize)
         .commands {
             CommandGroup(after: .sidebar) {
                 Toggle("Show Output Log", isOn: $showOutputLog)

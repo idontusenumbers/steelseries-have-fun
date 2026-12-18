@@ -1,6 +1,21 @@
 import SwiftUI
 import SteelSeriesKit
 
+/// Finds the mouse for a Measure CPI window; shows a placeholder if it was unplugged.
+struct MeasureCPIWindow: View {
+    let deviceID: String?
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        if let device = model.devices.first(where: { $0.id == deviceID }) {
+            MeasureCPIView(device: device)
+        } else {
+            ContentUnavailableView("Mouse Not Connected", systemImage: "computermouse")
+                .frame(width: 460, height: 240)
+        }
+    }
+}
+
 /// Read-only CPI meter: slide the mouse a known distance along a ruler and read the counts.
 struct MeasureCPIView: View {
     let device: MouseDevice
@@ -22,7 +37,7 @@ struct MeasureCPIView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("Measure CPI").font(.title2.bold())
+            Text(device.displayName).font(.title2.bold())
 
             Text("Line the mouse up with the start of a ruler and press Reset. Slide it straight along the ruler for exactly the distance below, then read the CPI. Press the mouse's CPI button and repeat for each stage. This only reads the mouse; nothing is sent to it.")
                 .foregroundStyle(.secondary)
@@ -58,7 +73,7 @@ struct MeasureCPIView: View {
                     }
                     Button("Try Again", action: start)
                 }
-                Text("After allowing access, you may need to quit and reopen the app.")
+                Text("This window starts measuring by itself once access is allowed.")
                     .font(.caption).foregroundStyle(.secondary)
             }
 
@@ -73,15 +88,24 @@ struct MeasureCPIView: View {
         }
         .padding(24)
         .frame(width: 460)
-        .onAppear(perform: start)
+        .onAppear {
+            if !MotionCounter.hasPermission { MotionCounter.requestPermission() }
+            start()
+        }
         .onDisappear { counter?.stop() }
+        // Pick up a permission granted in System Settings without relaunching.
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in retryIfNeeded() }
+        .onReceive(Timer.publish(every: 1, on: .main, in: .common).autoconnect()) { _ in retryIfNeeded() }
+    }
+
+    private func retryIfNeeded() {
+        if counter == nil, error != nil, MotionCounter.hasPermission { start() }
     }
 
     private func start() {
         error = nil
         counter?.stop()
         counter = nil
-        if !MotionCounter.hasPermission { MotionCounter.requestPermission() }
         let counter = MotionCounter(device: device)
         counter.onUpdate = { x, y in dx = x; dy = y }
         do {
