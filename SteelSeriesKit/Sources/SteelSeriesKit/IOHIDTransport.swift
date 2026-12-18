@@ -62,6 +62,34 @@ public struct IOHIDTransport: HIDTransport {
     }
 }
 
+extension IOHIDTransport {
+    /// Reads a feature report (read-only; nothing is sent to the mouse). For experiments.
+    public static func readFeatureReport(from device: MouseDevice, reportID: Int = 0,
+                                         length: Int? = nil) throws(IOHIDTransportError) -> [UInt8] {
+        guard let matching = IORegistryEntryIDMatching(device.registryEntryID) else {
+            throw .deviceNotFound(device.registryEntryID)
+        }
+        let service = IOServiceGetMatchingService(kIOMainPortDefault, matching)
+        guard service != 0 else { throw .deviceNotFound(device.registryEntryID) }
+        defer { IOObjectRelease(service) }
+        guard let current = DeviceMonitor.makeDevice(service), current.locationID == device.locationID else {
+            throw .deviceMismatch
+        }
+        guard let hid = IOHIDDeviceCreate(kCFAllocatorDefault, service) else { throw .createFailed }
+        let openResult = IOHIDDeviceOpen(hid, IOOptionBits(kIOHIDOptionsTypeNone))
+        guard openResult == kIOReturnSuccess else { throw .openFailed(openResult) }
+        defer { IOHIDDeviceClose(hid, IOOptionBits(kIOHIDOptionsTypeNone)) }
+
+        var buffer = [UInt8](repeating: 0, count: length ?? max(device.maxFeatureReportSize, 1))
+        var size = buffer.count
+        let result = buffer.withUnsafeMutableBufferPointer { ptr in
+            IOHIDDeviceGetReport(hid, kIOHIDReportTypeFeature, CFIndex(reportID), ptr.baseAddress!, &size)
+        }
+        guard result == kIOReturnSuccess else { throw .setReportFailed(result) }
+        return Array(buffer.prefix(size))
+    }
+}
+
 public enum IOHIDTransportError: Error, Equatable, CustomStringConvertible {
     case emptyReport
     case deviceNotFound(UInt64)

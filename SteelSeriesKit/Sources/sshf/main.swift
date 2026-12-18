@@ -110,6 +110,17 @@ case "save":
     guard let save = SettingEncoder.save(device.profile) else { fail("\(device.profile.key) has no save command") }
     sendOrPrint(save, to: device, args: args)
 
+case "read-feature":
+    // Read-only: asks the mouse for its feature report and prints it. Sends no settings.
+    let device = targetDevice(args)
+    do {
+        let bytes = try IOHIDTransport.readFeatureReport(from: device)
+        print("feature report, \(bytes.count) bytes:")
+        for start in stride(from: 0, to: bytes.count, by: 32) {
+            print(String(format: "%04X  ", start) + Array(bytes[start..<min(start + 32, bytes.count)]).hexString)
+        }
+    } catch { fail("\(error)") }
+
 case "show":
     guard let appDefaults else { fail("no defaults") }
     for device in DeviceMonitor.connectedDevices() {
