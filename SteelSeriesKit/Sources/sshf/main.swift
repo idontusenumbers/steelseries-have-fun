@@ -98,6 +98,17 @@ case "cpi":
         fail("\(error)")
     }
 
+case "polling":
+    // sshf polling <hz> --location <hex> [--live]
+    guard args.count >= 2, let hz = Int(args[1]) else { fail("usage: sshf polling <125|250|500|1000> --location <hex> [--live]") }
+    let device = targetDevice(args)
+    do { sendOrPrint(try CommandEncoder(model: device.model).pollingRate(hz), to: device, args: args) } catch { fail("\(error)") }
+
+case "save":
+    // sshf save --location <hex> [--live]
+    let device = targetDevice(args)
+    do { sendOrPrint(try CommandEncoder(model: device.model).save(), to: device, args: args) } catch { fail("\(error)") }
+
 case "led":
     // sshf led <address 1-4> <RRGGBB> [--brightness 0-100] --location <hex> [--live]
     guard args.count >= 3, let address = UInt8(args[1]),
