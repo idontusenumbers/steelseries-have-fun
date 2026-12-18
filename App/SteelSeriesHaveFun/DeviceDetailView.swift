@@ -4,7 +4,6 @@ import SteelSeriesKit
 struct DeviceDetailView: View {
     @Environment(AppModel.self) private var model
     let device: MouseDevice
-    @Environment(\.openWindow) private var openWindow
     @State private var namingPreset = false
     @State private var presetName = ""
     /// The send waiting for the one-time "untested model" confirmation.
@@ -87,12 +86,6 @@ struct DeviceDetailView: View {
                     }
                 }
             }
-
-            if device.profile.settings.contains(where: { $0.valueType == .buttons }) {
-                Section {
-                    Text("Button mapping isn't supported.").foregroundStyle(.secondary)
-                }
-            }
         }
         .formStyle(.grouped)
         .navigationTitle(device.displayName)
@@ -128,8 +121,6 @@ struct DeviceDetailView: View {
                     }
                 }
                 .help("Load a preset into the editor (then press Apply), or save the current settings as one. To send what's on screen to several mice, use Save To.")
-                Button("Measure CPI", systemImage: "ruler") { openWindow(id: "measure", value: device.id) }
-                    .help("Measure the mouse's real CPI with a ruler (read-only)")
                 Button("Reset to Defaults") { model.resetToDefaults(device) }
                 Button("Apply") { send(.apply) }
                     .help("Send these settings to the mouse")

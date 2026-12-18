@@ -25,6 +25,7 @@ struct SteelSeriesHaveFunApp: App {
             CommandGroup(replacing: .appInfo) {
                 Button("About SteelSeries Have Fun") { showAbout() }
             }
+            MouseCommands(model: model)
             CommandGroup(after: .sidebar) {
                 Toggle("Show Output Log", isOn: $showOutputLog)
                     .keyboardShortcut("l", modifiers: [.command, .option])
@@ -49,5 +50,21 @@ struct SteelSeriesHaveFunApp: App {
         ])
         NSApp.orderFrontStandardAboutPanel(options: [.credits: credits])
         NSApp.activate()
+    }
+}
+
+/// The Mouse menu. Measure CPI opens the ruler window for the selected mouse (read-only).
+struct MouseCommands: Commands {
+    let model: AppModel
+    @Environment(\.openWindow) private var openWindow
+
+    var body: some Commands {
+        CommandMenu("Mouse") {
+            Button("Measure CPI…") {
+                if let id = model.selection { openWindow(id: "measure", value: id) }
+            }
+            .keyboardShortcut("m", modifiers: [.command, .shift])
+            .disabled(model.selection == nil)
+        }
     }
 }
