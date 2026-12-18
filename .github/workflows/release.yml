@@ -1,4 +1,4 @@
-# Builds "SteelSeries Have Fun.app", signs it, and publishes it as a GitHub Release.
+# Builds "Have Fun.app", signs it, and publishes it as a GitHub Release.
 #
 # Runs only when a version tag (v1.0, v1.2.3, ...) is pushed, or by hand from the Actions tab.
 # It never runs for pull requests, so code from forks can't reach the signing secrets.
@@ -35,7 +35,7 @@ jobs:
     timeout-minutes: 30
     env:
       TAG: ${{ github.event.inputs.tag || github.ref_name }}
-      APP_NAME: SteelSeries Have Fun.app
+      APP_NAME: Have Fun.app
     steps:
       - uses: actions/checkout@v4
 
@@ -76,7 +76,7 @@ jobs:
               codesign --force --sign "$id" "$@" --options runtime "$fw/Versions/B"
             fi
             codesign --force --sign "$id" "$@" --options runtime \
-              --entitlements App/SteelSeriesHaveFun-Release.entitlements "$APP"
+              --entitlements App/HaveFun.entitlements "$APP"
           }
           if [[ -z "$P12_BASE64" ]]; then
             echo "::warning::No signing certificate secret; signing ad hoc."
@@ -119,13 +119,13 @@ jobs:
       - name: Package
         run: |
           VERSION="${TAG#v}"
-          ZIP="SteelSeries-Have-Fun-$VERSION.zip"
+          ZIP="Have-Fun-$VERSION.zip"
           ditto -c -k --keepParent "$RUNNER_TEMP/$APP_NAME" "$ZIP"
-          DMG="SteelSeries-Have-Fun-$VERSION.dmg"
+          DMG="Have-Fun-$VERSION.dmg"
           mkdir -p "$RUNNER_TEMP/dmg"
           ditto "$RUNNER_TEMP/$APP_NAME" "$RUNNER_TEMP/dmg/$APP_NAME"
           ln -s /Applications "$RUNNER_TEMP/dmg/Applications"
-          hdiutil create -quiet -volname "SteelSeries Have Fun" -srcfolder "$RUNNER_TEMP/dmg" -ov -format UDZO "$DMG"
+          hdiutil create -quiet -volname "Have Fun" -srcfolder "$RUNNER_TEMP/dmg" -ov -format UDZO "$DMG"
           shasum -a 256 "$ZIP" "$DMG" | tee SHA256SUMS.txt
           echo "ZIP=$ZIP" >> "$GITHUB_ENV"
           echo "DMG=$DMG" >> "$GITHUB_ENV"
@@ -150,7 +150,7 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
             <channel>
-              <title>SteelSeries Have Fun</title>
+              <title>Have Fun</title>
               <item>
                 <title>Version $VERSION</title>
                 <pubDate>$(date -u '+%a, %d %b %Y %H:%M:%S +0000')</pubDate>
@@ -177,6 +177,6 @@ jobs:
             # releases/latest, so rebuilding an old tag must not take that over.
             NEWEST=$(git ls-remote --tags origin 'v*' | sed 's#.*refs/tags/##; s#\^{}##' | sort -uV | tail -1)
             LATEST_FLAG="--latest"; [ "$TAG" = "$NEWEST" ] || LATEST_FLAG="--latest=false"
-            gh release create "$TAG" "$DMG" "$ZIP" SHA256SUMS.txt $APPCAST $LATEST_FLAG --title "SteelSeries Have Fun ${TAG#v}" \
+            gh release create "$TAG" "$DMG" "$ZIP" SHA256SUMS.txt $APPCAST $LATEST_FLAG --title "Have Fun ${TAG#v}" \
               --notes-file scripts/release-notes.md --target "$GITHUB_SHA"
           fi

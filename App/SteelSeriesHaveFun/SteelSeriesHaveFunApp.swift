@@ -3,6 +3,10 @@ import Sparkle
 
 @main
 struct SteelSeriesHaveFunApp: App {
+    init() {
+        BundleRename.renameIfNeeded()
+    }
+
     @State private var model = AppModel()
     /// Sparkle: checks the GitHub Releases feed daily and offers updates.
     private let updater = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: nil,
@@ -11,7 +15,7 @@ struct SteelSeriesHaveFunApp: App {
 
     var body: some Scene {
         @Bindable var model = model
-        Window("SteelSeries Have Fun", id: "main") {
+        Window("Have Fun", id: "main") {
             ContentView()
                 .environment(model)
                 .frame(minWidth: 820, minHeight: 600)
@@ -27,7 +31,7 @@ struct SteelSeriesHaveFunApp: App {
         .windowResizability(.contentSize)
         .commands {
             CommandGroup(replacing: .appInfo) {
-                Button("About SteelSeries Have Fun") { showAbout() }
+                Button("About Have Fun") { showAbout() }
             }
             CommandGroup(after: .appInfo) {
                 Button("Check for Updates…") { updater.checkForUpdates(nil) }
@@ -36,7 +40,7 @@ struct SteelSeriesHaveFunApp: App {
             CommandGroup(replacing: .newItem) {}
             // There's no help book; point at the README instead.
             CommandGroup(replacing: .help) {
-                Link("SteelSeries Have Fun on GitHub",
+                Link("Have Fun on GitHub",
                      destination: URL(string: "https://github.com/idontusenumbers/steelseries-have-fun#readme")!)
             }
             SidebarCommands()

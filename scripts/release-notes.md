@@ -5,7 +5,7 @@ A native macOS replacement for the mouse settings in SteelSeries GG: CPI stages,
 ## Install
 
 1. Download the `.dmg` (or the `.zip`) below.
-2. Open the `.dmg` and drag **SteelSeries Have Fun** to **Applications**.
+2. Open the `.dmg` and drag **Have Fun** to **Applications**.
 3. The first time you open it, macOS says it can't check the app for malicious software, because the app isn't notarized by Apple. Click **Done**, then go to **System Settings › Privacy & Security**, scroll down, and click **Open Anyway**. You only need to do this once.
 4. Optional: to see which mouse is moving (the sidebar icon jiggles) and to use **Mouse › Measure CPI…**, allow **Input Monitoring** when asked.
 

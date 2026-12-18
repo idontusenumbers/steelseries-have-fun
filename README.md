@@ -1,6 +1,6 @@
-<p align="center"><img src="design/app-icon/icon_256.png" width="128" height="128" alt="SteelSeries Have Fun icon"></p>
+<p align="center"><img src="design/app-icon/icon_256.png" width="128" height="128" alt="Have Fun icon"></p>
 
-<h1 align="center">SteelSeries Have Fun</h1>
+<h1 align="center">Have Fun</h1>
 
 Vibe coded with Claude
 
@@ -124,7 +124,7 @@ about that model.
 ### Download a release
 
 1. Download the `.dmg` (or `.zip`) from the [Releases page](https://github.com/idontusenumbers/steelseries-have-fun/releases),
-   open it, and drag **SteelSeries Have Fun** into Applications.
+   open it, and drag **Have Fun** into Applications.
 2. Open it. macOS says it can't check the app for malicious software, because the app isn't
    notarized by Apple. Click **Done**, then go to **System Settings › Privacy & Security**, scroll
    down, and click **Open Anyway**. You only need to do this once.
@@ -150,7 +150,7 @@ It never runs for pull requests, so code from forks can't reach the secrets.
 scripts/build-release.sh
 ```
 
-This builds the Release app and installs it as `/Applications/SteelSeries Have Fun.app`.
+This builds the Release app and installs it as `/Applications/Have Fun.app`.
 It signs with your Apple Development (or Developer ID) certificate if you have one, and takes the
 team from Xcode's signed-in account (or `$SSHF_TEAM`), so no team ID is stored in the repo.
 A free Apple ID is enough: Xcode › Settings › Accounts, sign in, then Manage Certificates › + ›
@@ -202,7 +202,7 @@ xcodebuild -project SteelSeriesHaveFun.xcodeproj -scheme SteelSeriesHaveFun -der
 cd SteelSeriesKit && swift test
 ```
 
-The app lands in `build/DerivedData/Build/Products/Debug/SteelSeries Have Fun.app`.
+The app lands in `build/DerivedData/Build/Products/Debug/Have Fun.app`.
 
 ## Command-line tool
 
@@ -244,5 +244,5 @@ and Python library for configuring SteelSeries mice on Linux, macOS and Windows.
 rivalcfg is free software released under the [WTFPL](https://github.com/flozz/rivalcfg/blob/master/LICENSE).
 Many thanks to its authors.
 
-SteelSeries Have Fun is not affiliated with or endorsed by SteelSeries. SteelSeries, Rival,
+Have Fun is not affiliated with or endorsed by SteelSeries. SteelSeries, Rival,
 Aerox, Prime, Sensei, Kana and Kinzu are trademarks of their owners.
