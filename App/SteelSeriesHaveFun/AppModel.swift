@@ -21,9 +21,12 @@ final class AppModel {
     private let liveTransport = IOHIDTransport()
     var transport: any HIDTransport { liveWritesEnabled ? liveTransport : dryRunTransport }
     private let store = SettingsStore()
+    private let presetStore = PresetStore()
+    var presets: [Preset] = []
     private let monitor = DeviceMonitor()
 
     init() {
+        presets = presetStore.load()
         monitor.onChange = { [weak self] devices in self?.devicesChanged(devices) }
         monitor.start()
         devicesChanged(monitor.devices)
@@ -75,6 +78,34 @@ final class AppModel {
     }
 
     func clearLog() { log.removeAll() }
+
+    // MARK: Presets
+
+    func presets(for device: MouseDevice) -> [Preset] {
+        presets.filter { $0.modelKey == device.model.key }
+    }
+
+    func savePreset(named name: String, from device: MouseDevice) {
+        guard let current = settings[device.id] else { return }
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        if let index = presets.firstIndex(where: { $0.name == trimmed && $0.modelKey == device.model.key }) {
+            presets[index].settings = current
+        } else {
+            presets.append(Preset(name: trimmed, modelKey: device.model.key, settings: current))
+        }
+        presetStore.save(presets)
+    }
+
+    /// Loads a preset into the editor for `device`. Press Apply to send it.
+    func load(_ preset: Preset, into device: MouseDevice) {
+        settings[device.id] = preset.settings
+    }
+
+    func deletePreset(_ preset: Preset) {
+        presets.removeAll { $0.id == preset.id }
+        presetStore.save(presets)
+    }
 
     private func send(_ command: EncodedCommand, to device: MouseDevice) async throws {
         try await transport.send(command, to: device)

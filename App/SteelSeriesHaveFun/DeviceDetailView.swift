@@ -5,6 +5,8 @@ struct DeviceDetailView: View {
     @Environment(AppModel.self) private var model
     let device: MouseDevice
     @State private var measuring = false
+    @State private var namingPreset = false
+    @State private var presetName = ""
 
     private var settings: Binding<MouseSettings> {
         Binding(
@@ -43,6 +45,28 @@ struct DeviceDetailView: View {
         .navigationTitle(device.displayName)
         .toolbar {
             ToolbarItemGroup {
+                Menu("Presets", systemImage: "square.stack") {
+                    let presets = model.presets(for: device)
+                    if presets.isEmpty {
+                        Text("No presets yet")
+                    }
+                    ForEach(presets) { preset in
+                        Button(preset.name) { model.load(preset, into: device) }
+                    }
+                    Divider()
+                    Button("Save Current Settings as Preset…") {
+                        presetName = ""
+                        namingPreset = true
+                    }
+                    if !presets.isEmpty {
+                        Menu("Delete Preset") {
+                            ForEach(presets) { preset in
+                                Button(preset.name, role: .destructive) { model.deletePreset(preset) }
+                            }
+                        }
+                    }
+                }
+                .help("Load a preset into the editor (then press Apply), or save the current settings as one")
                 Button("Measure CPI", systemImage: "ruler") { measuring = true }
                     .help("Measure the mouse's real CPI with a ruler (read-only)")
                 Button("Reset to Defaults") { model.resetToDefaults(device) }
@@ -54,6 +78,13 @@ struct DeviceDetailView: View {
         }
         .disabled(model.isBusy)
         .sheet(isPresented: $measuring) { MeasureCPIView(device: device) }
+        .alert("Save Preset", isPresented: $namingPreset) {
+            TextField("Name", text: $presetName)
+            Button("Save") { model.savePreset(named: presetName, from: device) }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Saves the current CPI stages, polling rate and lighting. A preset with the same name is replaced.")
+        }
         .alert("Couldn't send to the mouse", isPresented: Binding(
             get: { model.lastError != nil },
             set: { if !$0 { model.lastError = nil } }
