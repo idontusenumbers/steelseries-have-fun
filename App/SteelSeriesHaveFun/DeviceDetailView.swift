@@ -43,6 +43,16 @@ struct DeviceDetailView: View {
                 LabeledContent("Product ID", value: String(format: "0x%04X", device.productID))
                 LabeledContent("Firmware", value: device.firmwareDescription)
                 LabeledContent("USB location", value: device.locationDescription)
+                if model.neverApplied.contains(device.id) {
+                    Label {
+                        Text(device.profile.key == "rival3"
+                             ? "Not set by this app yet. Showing SteelSeries GG's last settings, which are probably what's on this mouse. Mice can't report their settings, so press Apply to be sure."
+                             : "Not set by this app yet. Showing rivalcfg's defaults; mice can't report their settings, so these may not match the mouse. Press Apply to be sure.")
+                    } icon: {
+                        Image(systemName: "info.circle").foregroundStyle(.secondary)
+                    }
+                    .font(.callout)
+                }
                 if !device.profile.isTested {
                     Label {
                         Text("Untested model. Support comes from rivalcfg and hasn't been tried with this app on real hardware. Use at your own risk.")

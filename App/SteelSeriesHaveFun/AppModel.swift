@@ -12,6 +12,8 @@ final class AppModel {
     var settings: [String: DeviceSettings] = [:]
     /// Last-applied settings per device, so the UI can show unapplied changes.
     private(set) var applied: [String: DeviceSettings] = [:]
+    /// Mice this app has never sent settings to (their values are a guess).
+    private(set) var neverApplied: Set<String> = []
     var log: [TransportLogEntry] = []
     var lastError: String?
     var isBusy = false
@@ -55,9 +57,14 @@ final class AppModel {
     private func devicesChanged(_ newDevices: [MouseDevice]) {
         devices = newDevices
         for device in newDevices where settings[device.id] == nil {
+            // Mice can't report their settings. For one the app hasn't set yet, the starting
+            // values are the best guess of what's on it, so they count as applied: the orange
+            // dot only appears once something is changed.
             let saved = store.load(for: device)
-            settings[device.id] = saved ?? .initial(for: device.profile)
-            if let saved { applied[device.id] = saved }
+            let current = saved ?? .initial(for: device.profile)
+            settings[device.id] = current
+            applied[device.id] = current
+            if saved == nil { neverApplied.insert(device.id) }
         }
         if selection == nil || !devices.contains(where: { $0.id == selection }) {
             selection = devices.first?.id
@@ -120,6 +127,7 @@ final class AppModel {
             // Only a real send changes what is on the mouse.
             guard !self.transport.isDryRun else { return }
             self.applied[device.id] = current
+            self.neverApplied.remove(device.id)
             self.store.save(current, for: device)
         }
     }
