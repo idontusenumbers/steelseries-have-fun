@@ -4,6 +4,10 @@
 part of SteelSeries GG: CPI stages, polling rate and lighting, saved to the mouse's onboard memory.
 No background service and nothing that runs at login: the settings live on the mouse.
 
+Why: SteelSeries is focusing GG development on Windows, leaving the Mac app behind.
+
+![SteelSeries FAQ: "Why is SteelSeries focusing GG updates on Windows?"](docs/screenshots/steelseries-faq.jpg)
+
 > [!WARNING]
 > **Only the SteelSeries Rival 3 has been tested on real hardware.** Every other model below is
 > supported on paper only: its commands come from [rivalcfg](https://github.com/flozz/rivalcfg)
