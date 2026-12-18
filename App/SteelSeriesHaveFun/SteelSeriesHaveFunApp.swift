@@ -22,11 +22,32 @@ struct SteelSeriesHaveFunApp: App {
         }
         .windowResizability(.contentSize)
         .commands {
+            CommandGroup(replacing: .appInfo) {
+                Button("About SteelSeries Have Fun") { showAbout() }
+            }
             CommandGroup(after: .sidebar) {
                 Toggle("Show Output Log", isOn: $showOutputLog)
                     .keyboardShortcut("l", modifiers: [.command, .option])
                 Toggle("Dry Run (Don't Send to Mouse)", isOn: $model.dryRun)
             }
         }
+    }
+
+    private func showAbout() {
+        let text = """
+        A native replacement for the mouse settings in SteelSeries GG.
+
+        Device support, protocol knowledge and byte-for-byte tests come from rivalcfg by Fabien Loison (flozz), https://github.com/flozz/rivalcfg, used under the WTFPL.
+
+        Only the Rival 3 has been tested with this app on real hardware. Other models are untested: use at your own risk, with no warranty.
+
+        Not affiliated with or endorsed by SteelSeries.
+        """
+        let credits = NSAttributedString(string: text, attributes: [
+            .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize),
+            .foregroundColor: NSColor.labelColor,
+        ])
+        NSApp.orderFrontStandardAboutPanel(options: [.credits: credits])
+        NSApp.activate()
     }
 }
