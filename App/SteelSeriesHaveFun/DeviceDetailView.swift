@@ -72,7 +72,11 @@ struct DeviceDetailView: View {
                 }
                 if !device.profile.isTested {
                     Label {
-                        Text("Untested model. Support comes from rivalcfg and hasn't been tried with this app on real hardware. Use at your own risk.")
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text("Untested model. Support comes from rivalcfg and hasn't been tried with this app on real hardware. Use at your own risk.")
+                            Button("This Mouse Works…") { reportWorking() }
+                                .help("Opens a pre-filled GitHub issue saying this model works, so it can be marked as tested")
+                        }
                     } icon: {
                         Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
                     }
@@ -202,6 +206,26 @@ struct DeviceDetailView: View {
         } message: {
             Text(model.lastError ?? "")
         }
+    }
+
+    /// Opens a pre-filled "this model works" issue on GitHub. It only carries the model, product
+    /// ID, firmware and app/macOS versions; the user reviews and submits it with their account.
+    private func reportWorking() {
+        let info = Bundle.main.infoDictionary
+        let appVersion = info?["CFBundleShortVersionString"] as? String ?? "?"
+        let os = ProcessInfo.processInfo.operatingSystemVersion
+        var components = URLComponents(string: "https://github.com/idontusenumbers/steelseries-have-fun/issues/new")!
+        components.queryItems = [
+            URLQueryItem(name: "template", value: "tested-mouse.yml"),
+            URLQueryItem(name: "title", value: "Works: \(device.model.name)"),
+            URLQueryItem(name: "profile", value: device.profile.key),
+            URLQueryItem(name: "model", value: device.model.name),
+            URLQueryItem(name: "product-id", value: String(format: "0x%04X", device.productID)),
+            URLQueryItem(name: "firmware", value: device.firmwareDescription),
+            URLQueryItem(name: "app-version", value: appVersion),
+            URLQueryItem(name: "macos", value: "\(os.majorVersion).\(os.minorVersion).\(os.patchVersion)"),
+        ]
+        if let url = components.url { NSWorkspace.shared.open(url) }
     }
 
     private func send(_ pending: PendingSend) {

@@ -10,7 +10,7 @@ let package = Package(
     targets: [
         .target(
             name: "SteelSeriesKit",
-            resources: [.copy("Resources/rivalcfg-devices.json")],
+            resources: [.copy("Resources/rivalcfg-devices.json"), .copy("Resources/tested-models.json")],
             linkerSettings: [.linkedFramework("IOKit")]
         ),
         .executableTarget(

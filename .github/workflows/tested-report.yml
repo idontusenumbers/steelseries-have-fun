@@ -1,0 +1,52 @@
+# When someone files "This mouse works" (opened from the app's button), opens a pull request that
+# adds the model to SteelSeriesKit/Sources/SteelSeriesKit/Resources/tested-models.json.
+# The issue text is untrusted: it's read from the event file by Python and the profile key is
+# checked against the known device list; nothing from it is put into a shell command line.
+name: Tested-mouse report
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  propose:
+    if: contains(github.event.issue.labels.*.name, 'tested-report')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the report
+        id: report
+        run: python3 -I scripts/tested-report.py "$GITHUB_EVENT_PATH" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update the pull request
+        if: steps.report.outputs.key != ''
+        env:
+          KEY: ${{ steps.report.outputs.key }}
+          NAME: ${{ steps.report.outputs.name }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          BRANCH="tested/$KEY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git commit -am "Mark $NAME as tested (#$ISSUE)"
+          git push -f origin "$BRANCH"
+          if ! gh pr view "$BRANCH" >/dev/null 2>&1; then
+            gh pr create --base main --head "$BRANCH" --title "Mark $NAME as tested" \
+              --body "Closes #$ISSUE. Adds \`$KEY\` to tested-models.json, so the app no longer shows it as untested."
+          fi
+
+      - name: Explain a rejected report
+        if: steps.report.outputs.key == '' && steps.report.outputs.reason != ''
+        env:
+          REASON: ${{ steps.report.outputs.reason }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: gh issue comment "$ISSUE" --body "$REASON"
