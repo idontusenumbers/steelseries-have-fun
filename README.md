@@ -69,7 +69,7 @@ Not supported: button mapping, reading the battery level or firmware version, ed
 gradients, and separate X/Y CPI values. Acceleration, deceleration and angle snapping aren't
 part of these mice's protocols.
 
-Several mice can be connected at once. Moving or clicking a mouse highlights its row in the sidebar,
+Several mice can be connected at once. Moving or clicking a mouse makes its icon jiggle in the sidebar,
 which is how to tell identical mice apart.
 
 Device profiles are generated from rivalcfg's sources:

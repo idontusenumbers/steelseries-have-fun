@@ -17,8 +17,6 @@ struct ContentView: View {
                                       isSaved: model.hasSavedSettings(device),
                                       isActive: model.activeDevices.contains(device.id),
                                       isSelected: model.selection == device.id)
-                                // The row fills the whole cell so its flash has the selection's exact shape.
-                                .listRowInsets(EdgeInsets())
                                 .tag(device.id)
                                 .contextMenu {
                                     if model.hasSavedSettings(device), let key = device.storageKey {
@@ -99,26 +97,14 @@ struct DeviceRow: View {
     let hasChanges: Bool
     /// The app remembers settings for this mouse.
     let isSaved: Bool
-    /// The mouse is moving or clicking right now.
+    /// The mouse is moving or clicking right now: its icon jiggles.
     let isActive: Bool
-    /// Selected rows already use the accent background (gray when the window isn't focused), so
-    /// their highlight is white when focused and dark gray when not.
     let isSelected: Bool
-    @Environment(\.appearsActive) private var windowFocused
-
-    /// `-debugFlashAllRows YES` keeps every row highlighted, for checking the look.
-    private var showsActivity: Bool { isActive || UserDefaults.standard.bool(forKey: "debugFlashAllRows") }
-
-    private var highlight: Color {
-        guard isSelected else { return .accentColor }
-        return windowFocused ? .white : Color(white: 0.2)
-    }
 
     var body: some View {
         HStack {
             Image(systemName: "computermouse.fill")
                 .symbolEffect(.bounce, value: isActive)
-                .foregroundStyle(isActive && !isSelected ? Color.accentColor : .primary)
             VStack(alignment: .leading) {
                 Text(label)
                 if let serial = device.serialNumber {
@@ -141,17 +127,7 @@ struct DeviceRow: View {
                 SavedBadge()
             }
         }
-        .padding(.horizontal, 8)
-        .padding(.vertical, 4)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-        .background {
-            // Same shape as the sidebar's selection highlight.
-            RoundedRectangle(cornerRadius: 5, style: .continuous)
-                .fill(highlight.opacity(showsActivity ? (isSelected ? 0.45 : 0.35) : 0))
-                // The selection is drawn 5 pt wider than the cell on each side.
-                .padding(.horizontal, -5)
-                .animation(showsActivity ? .easeOut(duration: 0.08) : .easeIn(duration: 0.4), value: showsActivity)
-        }
+        .padding(.vertical, 2)
         .help(isActive ? "This mouse is moving" : "")
     }
 }
