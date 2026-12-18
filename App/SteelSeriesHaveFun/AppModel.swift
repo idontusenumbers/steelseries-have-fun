@@ -16,6 +16,16 @@ final class AppModel {
     private(set) var neverApplied: Set<String> = []
     /// Mice applied to since they were plugged in. Save to Mouse needs an Apply first.
     private(set) var appliedThisSession: Set<String> = []
+    /// Every mouse with remembered settings, connected or not.
+    private(set) var savedMice: [SavedMouse] = []
+    /// Remembered mice that aren't plugged in (shown greyed out).
+    var disconnectedSavedMice: [SavedMouse] {
+        let connected = Set(devices.map(\.id))
+        return savedMice.filter { !connected.contains($0.key) }
+    }
+    func hasSavedSettings(_ device: MouseDevice) -> Bool {
+        savedMice.contains { $0.key == device.id }
+    }
     var log: [TransportLogEntry] = []
     var lastError: String?
     var isBusy = false
@@ -71,6 +81,22 @@ final class AppModel {
         }
         if selection == nil || !devices.contains(where: { $0.id == selection }) {
             selection = devices.first?.id
+        }
+        savedMice = store.savedMice()
+    }
+
+    /// Forgets the app's remembered settings for a mouse. Nothing is sent to the mouse.
+    func forget(key: String) {
+        store.remove(key: key)
+        savedMice = store.savedMice()
+        if let device = devices.first(where: { $0.id == key }) {
+            let initial = DeviceSettings.initial(for: device.profile)
+            settings[key] = initial
+            applied[key] = initial
+            neverApplied.insert(key)
+        } else {
+            settings[key] = nil
+            applied[key] = nil
         }
     }
 
@@ -138,6 +164,7 @@ final class AppModel {
             self.neverApplied.remove(device.id)
             self.appliedThisSession.insert(device.id)
             self.store.save(current, for: device)
+            self.savedMice = self.store.savedMice()
         }
     }
 

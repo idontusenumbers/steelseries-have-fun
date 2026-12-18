@@ -9,13 +9,34 @@ struct ContentView: View {
         @Bindable var model = model
         VStack(spacing: 0) {
             NavigationSplitView {
-                List(model.devices, selection: $model.selection) { device in
-                    DeviceRow(device: device, hasChanges: model.hasUnappliedChanges(device),
-                              isActive: model.activeDevices.contains(device.id),
-                              isSelected: model.selection == device.id)
-                        // The row fills the whole cell so its flash has the selection's exact shape.
-                        .listRowInsets(EdgeInsets())
-                        .tag(device.id)
+                List(selection: $model.selection) {
+                    Section(model.disconnectedSavedMice.isEmpty ? "" : "Connected") {
+                        ForEach(model.devices) { device in
+                            DeviceRow(device: device, hasChanges: model.hasUnappliedChanges(device),
+                                      isSaved: model.hasSavedSettings(device),
+                                      isActive: model.activeDevices.contains(device.id),
+                                      isSelected: model.selection == device.id)
+                                // The row fills the whole cell so its flash has the selection's exact shape.
+                                .listRowInsets(EdgeInsets())
+                                .tag(device.id)
+                                .contextMenu {
+                                    if model.hasSavedSettings(device) {
+                                        Button("Forget Saved Settings") { model.forget(key: device.id) }
+                                    }
+                                }
+                        }
+                    }
+                    if !model.disconnectedSavedMice.isEmpty {
+                        Section("Not Connected") {
+                            ForEach(model.disconnectedSavedMice) { saved in
+                                SavedMouseRow(saved: saved) { model.forget(key: saved.key) }
+                                    .selectionDisabled()
+                                    .contextMenu {
+                                        Button("Forget This Mouse") { model.forget(key: saved.key) }
+                                    }
+                            }
+                        }
+                    }
                 }
                 .navigationSplitViewColumnWidth(min: 200, ideal: 240)
                 .safeAreaInset(edge: .bottom) {
@@ -32,7 +53,7 @@ struct ContentView: View {
                     }
                 }
                 .overlay {
-                    if model.devices.isEmpty {
+                    if model.devices.isEmpty && model.disconnectedSavedMice.isEmpty {
                         ContentUnavailableView("No Mice Connected",
                                                systemImage: "computermouse",
                                                description: Text("Plug in a supported SteelSeries mouse."))
@@ -74,6 +95,8 @@ struct ContentView: View {
 struct DeviceRow: View {
     let device: MouseDevice
     let hasChanges: Bool
+    /// The app remembers settings for this mouse.
+    let isSaved: Bool
     /// The mouse is moving or clicking right now.
     let isActive: Bool
     /// Selected rows already use the accent background (gray when the window isn't focused), so
@@ -96,19 +119,24 @@ struct DeviceRow: View {
                 .foregroundStyle(isActive && !isSelected ? Color.accentColor : .primary)
             VStack(alignment: .leading) {
                 Text(device.displayName)
-                Text("PID \(String(format: "0x%04X", device.productID)) · \(device.locationDescription)")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                if let serial = device.serialNumber {
+                    Text("Serial \(serial)")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
                 if !device.profile.isTested {
                     Text("Untested model")
                         .font(.caption2.weight(.semibold))
                         .foregroundStyle(.orange)
                 }
             }
+            Spacer(minLength: 0)
             if hasChanges {
-                Spacer()
                 Circle().fill(.orange).frame(width: 7, height: 7)
                     .help("Changes not applied yet")
+            }
+            if isSaved {
+                SavedBadge()
             }
         }
         .padding(.horizontal, 8)
@@ -123,5 +151,45 @@ struct DeviceRow: View {
                 .animation(showsActivity ? .easeOut(duration: 0.08) : .easeIn(duration: 0.4), value: showsActivity)
         }
         .help(isActive ? "This mouse is moving" : "")
+    }
+}
+
+/// Marks a mouse whose settings the app remembers.
+struct SavedBadge: View {
+    var body: some View {
+        Image(systemName: "checkmark.circle.fill")
+            .font(.caption)
+            .foregroundStyle(.secondary)
+            .help("This app remembers settings for this mouse")
+    }
+}
+
+/// A greyed-out row for a remembered mouse that isn't plugged in.
+struct SavedMouseRow: View {
+    let saved: SavedMouse
+    let forget: () -> Void
+
+    var body: some View {
+        HStack {
+            Image(systemName: "computermouse")
+            VStack(alignment: .leading) {
+                Text(saved.name)
+                if let serial = saved.serialNumber {
+                    Text("Serial \(serial)").font(.caption)
+                }
+            }
+            Spacer(minLength: 0)
+            SavedBadge()
+            Button {
+                forget()
+            } label: {
+                Image(systemName: "xmark.circle.fill")
+            }
+            .buttonStyle(.borderless)
+            .help("Forget this mouse's saved settings")
+        }
+        .foregroundStyle(.tertiary)
+        .padding(.vertical, 4)
+        .help("Not connected. Saved settings are kept until you forget the mouse.")
     }
 }
