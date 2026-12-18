@@ -58,3 +58,28 @@ public struct CPITable: Sendable, Equatable {
         values.firstIndex(of: value).map { minimum + $0 * step }
     }
 }
+
+extension CPITable {
+    /// Result of interpreting text the user typed for a CPI value.
+    public struct ParsedInput: Equatable, Sendable {
+        /// The supported CPI to use, or nil if the text is not a number.
+        public let cpi: Int?
+        /// A short explanation when the typed value was changed or rejected.
+        public let note: String?
+    }
+
+    /// Parses typed text ("1,234", " 900 ") into a supported CPI: clamps to the range and snaps
+    /// to the nearest step. Called on commit (Return or focus loss), never per keystroke.
+    public func parse(_ text: String) -> ParsedInput {
+        let digits = text.filter(\.isNumber)
+        guard !digits.isEmpty, digits.count <= 6, let typed = Int(digits),
+              !text.contains(where: { $0.isLetter || $0 == "-" || $0 == "." })
+        else { return ParsedInput(cpi: nil, note: "Enter a whole number from \(minimum) to \(maximum)") }
+
+        let snapped = nearestCPI(to: typed)
+        if typed < minimum { return ParsedInput(cpi: snapped, note: "Raised to the minimum, \(minimum)") }
+        if typed > maximum { return ParsedInput(cpi: snapped, note: "Lowered to the maximum, \(maximum)") }
+        if snapped != typed { return ParsedInput(cpi: snapped, note: "Rounded to \(snapped) (steps of \(step))") }
+        return ParsedInput(cpi: snapped, note: nil)
+    }
+}

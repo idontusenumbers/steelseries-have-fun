@@ -4,6 +4,7 @@ import SteelSeriesKit
 struct ContentView: View {
     @Environment(AppModel.self) private var model
     @State private var confirmingLiveWrites = false
+    @AppStorage("showOutputLog") private var showOutputLog = false
 
     var body: some View {
         @Bindable var model = model
@@ -33,8 +34,10 @@ struct ContentView: View {
                         }
                     }
                     .frame(minHeight: 300)
-                    LogView()
-                        .frame(minHeight: 120, idealHeight: 180)
+                    if showOutputLog {
+                        LogView()
+                            .frame(minHeight: 120, idealHeight: 180)
+                    }
                 }
             }
         }
@@ -82,7 +85,7 @@ struct DryRunBanner: View {
             Image(systemName: "exclamationmark.shield.fill")
             Text("Dry run: nothing is sent to the mouse.")
                 .fontWeight(.semibold)
-            Text("Apply and Save only log the bytes below.")
+            Text("Apply and Save don't change the mouse.")
                 .foregroundStyle(.secondary)
             Spacer()
         }

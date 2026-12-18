@@ -38,10 +38,6 @@ struct DeviceDetailView: View {
             if let lighting = device.model.lighting {
                 LightingSection(settings: settings, capability: lighting)
             }
-
-            if let error = model.lastError {
-                Section { Label(error, systemImage: "xmark.octagon").foregroundStyle(.red) }
-            }
         }
         .formStyle(.grouped)
         .navigationTitle(device.displayName)
@@ -58,6 +54,14 @@ struct DeviceDetailView: View {
         }
         .disabled(model.isBusy)
         .sheet(isPresented: $measuring) { MeasureCPIView(device: device) }
+        .alert("Couldn't send to the mouse", isPresented: Binding(
+            get: { model.lastError != nil },
+            set: { if !$0 { model.lastError = nil } }
+        )) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(model.lastError ?? "")
+        }
     }
 }
 
@@ -84,10 +88,7 @@ private struct CPISection: View {
                            step: Double(capability.table.step))
                         .labelsHidden()
 
-                    TextField("CPI", value: intBinding(index), format: .number)
-                        .labelsHidden()
-                        .frame(width: 64)
-                        .multilineTextAlignment(.trailing)
+                    CPIField(value: $settings.cpiStages[index], table: capability.table)
                     Text("CPI").foregroundStyle(.secondary)
 
                     Button {
@@ -119,19 +120,59 @@ private struct CPISection: View {
         )
     }
 
-    private func intBinding(_ index: Int) -> Binding<Int> {
-        Binding(
-            get: { settings.cpiStages[index] },
-            set: { settings.cpiStages[index] = capability.table.nearestCPI(to: $0) }
-        )
-    }
-
     private func removeStage(_ index: Int) {
         settings.cpiStages.remove(at: index)
         if settings.activeStage >= settings.cpiStages.count {
             settings.activeStage = settings.cpiStages.count - 1
         } else if settings.activeStage > index {
             settings.activeStage -= 1
+        }
+    }
+}
+
+/// A CPI text box that lets you type freely and only validates on Return or when it loses focus.
+private struct CPIField: View {
+    @Binding var value: Int
+    let table: CPITable
+
+    @State private var text = ""
+    @State private var note: String?
+    @FocusState private var focused: Bool
+
+    var body: some View {
+        TextField("CPI", text: $text)
+            .labelsHidden()
+            .frame(width: 64)
+            .multilineTextAlignment(.trailing)
+            .monospacedDigit()
+            .focused($focused)
+            .onSubmit(commit)
+            .onChange(of: focused) { _, isFocused in if !isFocused { commit() } }
+            .onChange(of: value) { _, newValue in if !focused { text = String(newValue) } }
+            .onAppear { text = String(value) }
+            .help(note ?? "\(table.minimum)–\(table.maximum), steps of \(table.step). Press Return to set.")
+            .overlay(alignment: .bottomTrailing) {
+                if let note {
+                    Text(note)
+                        .font(.caption2)
+                        .foregroundStyle(.orange)
+                        .fixedSize()
+                        .offset(y: 14)
+                        .transition(.opacity)
+                }
+            }
+    }
+
+    private func commit() {
+        let parsed = table.parse(text)
+        if let cpi = parsed.cpi { value = cpi }
+        text = String(value)
+        withAnimation { note = parsed.note }
+        if parsed.note != nil {
+            Task {
+                try? await Task.sleep(for: .seconds(3))
+                withAnimation { note = nil }
+            }
         }
     }
 }
