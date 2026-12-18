@@ -14,6 +14,8 @@ final class AppModel {
     private(set) var applied: [String: DeviceSettings] = [:]
     /// Mice this app has never sent settings to (their values are a guess).
     private(set) var neverApplied: Set<String> = []
+    /// Mice applied to since they were plugged in. Save to Mouse needs an Apply first.
+    private(set) var appliedThisSession: Set<String> = []
     var log: [TransportLogEntry] = []
     var lastError: String?
     var isBusy = false
@@ -56,6 +58,7 @@ final class AppModel {
 
     private func devicesChanged(_ newDevices: [MouseDevice]) {
         devices = newDevices
+        appliedThisSession.formIntersection(newDevices.map(\.id))
         for device in newDevices where settings[device.id] == nil {
             // Mice can't report their settings. For one the app hasn't set yet, the starting
             // values are the best guess of what's on it, so they count as applied: the orange
@@ -73,6 +76,11 @@ final class AppModel {
 
     func hasUnappliedChanges(_ device: MouseDevice) -> Bool {
         settings[device.id] != applied[device.id]
+    }
+
+    /// Save stores what the mouse is running, so it's only offered after an Apply with no edits since.
+    func canSave(_ device: MouseDevice) -> Bool {
+        appliedThisSession.contains(device.id) && !hasUnappliedChanges(device)
     }
 
     func resetToDefaults(_ device: MouseDevice) {
@@ -128,6 +136,7 @@ final class AppModel {
             guard !self.transport.isDryRun else { return }
             self.applied[device.id] = current
             self.neverApplied.remove(device.id)
+            self.appliedThisSession.insert(device.id)
             self.store.save(current, for: device)
         }
     }

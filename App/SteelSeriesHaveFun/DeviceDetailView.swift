@@ -128,10 +128,10 @@ struct DeviceDetailView: View {
                 if device.profile.saveCommand != nil {
                     Button("Save to Mouse") { send(.save) }
                         // Saving stores what the mouse is running, so unapplied edits would be lost.
-                        .disabled(model.hasUnappliedChanges(device))
-                        .help(model.hasUnappliedChanges(device)
-                              ? "Press Apply first: Save stores what the mouse is running, not unapplied changes"
-                              : "Store the applied settings in the mouse's onboard memory")
+                        .disabled(!model.canSave(device))
+                        .help(model.canSave(device)
+                              ? "Store the applied settings in the mouse's onboard memory"
+                              : "Apply your changes first")
                 }
             }
         }
