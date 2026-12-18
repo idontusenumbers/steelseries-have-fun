@@ -4,11 +4,12 @@
 part of SteelSeries GG: CPI stages, polling rate and lighting, saved to the mouse's onboard memory.
 No background service and nothing that runs at login: the settings live on the mouse.
 
-> **Status: dry run.** The app finds connected mice and builds the exact HID reports, but it
-> **sends nothing to the hardware** yet. Apply and Save only log the bytes in the window.
-> A real transport will be added once it has been tested on a spare mouse.
+> **Status: working on the Rival 3.** CPI stages, LED color, polling rate and save-to-memory
+> have all been tested on real hardware (see [docs/research/hardware-tests.md](docs/research/hardware-tests.md)).
+> Apply and Save to Mouse send to the mouse. Before each send, the app checks again that it is
+> writing to the same mouse.
 
-![Dry-run window](docs/screenshots/dry-run-cpi.jpg)
+![Main window](docs/screenshots/main-window.jpg)
 
 ## Supported devices
 
@@ -23,11 +24,52 @@ are not supported.
 To add a device, add a `MouseModel` to `MouseModel.catalog` in
 [`SteelSeriesKit/Sources/SteelSeriesKit/MouseModel.swift`](SteelSeriesKit/Sources/SteelSeriesKit/MouseModel.swift).
 
+## Using it
+
+- **Apply** sends the CPI stages, polling rate, lighting effect and LED colors to the selected mouse.
+  **Save to Mouse** stores them in the mouse's onboard memory so they survive unplugging.
+  The mouse can't report its settings back, so the app remembers what it last applied to each mouse.
+  The orange dot in the sidebar means the settings shown haven't been applied yet.
+- **Presets** (toolbar): save the current settings under a name, then load them onto any mouse
+  of the same model and press Apply.
+- **Measure CPI** (ruler button): slide the mouse a known distance along a ruler to measure its real CPI.
+  It only reads the mouse. It needs **Input Monitoring** permission
+  (System Settings › Privacy & Security › Input Monitoring). The app is signed ad hoc, so macOS
+  ties that permission to one build: grant it to the copy in /Applications, and remove and
+  re-grant the entry after reinstalling.
+- **View › Dry Run** (off by default) logs the bytes instead of sending them. **View › Show Output Log** (⌥⌘L)
+  shows those bytes.
+
+## Install
+
+```bash
+scripts/build-release.sh
+```
+
+This builds the Release app and installs it as `/Applications/Steel Series Have Fun.app`. It uses
+your Developer ID or Apple Development certificate if you have one, otherwise it signs ad hoc.
+
+## SteelSeries GG
+
+GG can overwrite the mouse's settings if its engine runs. GG starts at login through
+`/Library/LaunchAgents/com.steelseries.SSENext.plist`. Keep GG quit, or turn that login item off.
+Turning it off can be undone, and it doesn't uninstall anything:
+
+```bash
+launchctl disable gui/$(id -u)/com.steelseries.SSENext
+```
+
+To undo:
+
+```bash
+launchctl enable gui/$(id -u)/com.steelseries.SSENext
+```
+
 ## Layout
 
-- `SteelSeriesKit/` – Swift package: device models, command encoders, read-only device discovery
-  (I/O Registry notifications, never opens a device), settings persistence, `HIDTransport` with
-  `DryRunTransport`.
+- `SteelSeriesKit/` – Swift package: device models, command encoders, device discovery
+  (I/O Registry notifications), settings and preset storage, `IOHIDTransport` (real sends) and
+  `DryRunTransport`, `MotionCounter` (CPI meter), and the `sshf` command-line tool.
 - `App/SteelSeriesHaveFun/` – the SwiftUI app.
 - `SteelSeriesHaveFun.xcodeproj` – app project; uses the package locally.
 - `docs/research/` – notes on the GG install and the mouse's HID interfaces.
@@ -43,6 +85,21 @@ cd SteelSeriesKit && swift test
 ```
 
 The app lands in `build/DerivedData/Build/Products/Debug/Steel Series Have Fun.app`.
+
+## Command-line tool
+
+`sshf` (in the package) lists mice and sends single commands for testing (`cpi`, `led`, `polling`, `save`).
+`show` prints what the app has recorded for each mouse, and `remember` records settings that are already on a mouse. It prints the report and
+sends nothing unless `--live` is given, and only if exactly one supported mouse is connected at
+the given USB location:
+
+```bash
+cd SteelSeriesKit && swift run sshf list
+```
+
+```bash
+cd SteelSeriesKit && swift run sshf cpi 800,1600 --active 1 --location 0x03124440
+```
 
 ## Credits
 

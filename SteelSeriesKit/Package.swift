@@ -12,6 +12,10 @@ let package = Package(
             name: "SteelSeriesKit",
             linkerSettings: [.linkedFramework("IOKit")]
         ),
+        .executableTarget(
+            name: "sshf",
+            dependencies: ["SteelSeriesKit"]
+        ),
         .testTarget(
             name: "SteelSeriesKitTests",
             dependencies: ["SteelSeriesKit"]

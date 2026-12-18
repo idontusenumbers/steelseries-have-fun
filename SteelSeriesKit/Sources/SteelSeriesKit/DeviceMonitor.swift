@@ -132,8 +132,25 @@ public final class DeviceMonitor {
         onChange?(devices)
     }
 
+    /// A one-off snapshot of the supported mice connected right now (read-only).
+    public nonisolated static func connectedDevices() -> [MouseDevice] {
+        var result: [MouseDevice] = []
+        for vendorID in Set(MouseModel.catalog.map(\.vendorID)) {
+            let dict = IOServiceMatching(kIOHIDDeviceKey) as NSMutableDictionary
+            dict[kIOHIDVendorIDKey] = vendorID
+            var iterator: io_iterator_t = 0
+            guard IOServiceGetMatchingServices(kIOMainPortDefault, dict, &iterator) == KERN_SUCCESS else { continue }
+            defer { IOObjectRelease(iterator) }
+            while case let service = IOIteratorNext(iterator), service != 0 {
+                defer { IOObjectRelease(service) }
+                if let device = makeDevice(service) { result.append(device) }
+            }
+        }
+        return result
+    }
+
     /// Builds a `MouseDevice` if `service` is the settings interface of a supported model.
-    static func makeDevice(_ service: io_service_t) -> MouseDevice? {
+    nonisolated static func makeDevice(_ service: io_service_t) -> MouseDevice? {
         guard let vendorID = intProperty(service, kIOHIDVendorIDKey),
               let productID = intProperty(service, kIOHIDProductIDKey),
               let model = MouseModel.model(vendorID: vendorID, productID: productID),
@@ -155,15 +172,15 @@ public final class DeviceMonitor {
         )
     }
 
-    private static func property(_ service: io_service_t, _ key: String) -> AnyObject? {
+    private nonisolated static func property(_ service: io_service_t, _ key: String) -> AnyObject? {
         IORegistryEntryCreateCFProperty(service, key as CFString, kCFAllocatorDefault, 0)?.takeRetainedValue()
     }
 
-    private static func intProperty(_ service: io_service_t, _ key: String) -> Int? {
+    private nonisolated static func intProperty(_ service: io_service_t, _ key: String) -> Int? {
         (property(service, key) as? NSNumber)?.intValue
     }
 
-    private static func stringProperty(_ service: io_service_t, _ key: String) -> String? {
+    private nonisolated static func stringProperty(_ service: io_service_t, _ key: String) -> String? {
         property(service, key) as? String
     }
 }

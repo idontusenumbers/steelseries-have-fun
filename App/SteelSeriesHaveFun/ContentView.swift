@@ -3,11 +3,11 @@ import SteelSeriesKit
 
 struct ContentView: View {
     @Environment(AppModel.self) private var model
+    @AppStorage("showOutputLog") private var showOutputLog = false
 
     var body: some View {
         @Bindable var model = model
         VStack(spacing: 0) {
-            if model.transport.isDryRun { DryRunBanner() }
             NavigationSplitView {
                 List(model.devices, selection: $model.selection) { device in
                     DeviceRow(device: device, hasChanges: model.hasUnappliedChanges(device))
@@ -32,29 +32,25 @@ struct ContentView: View {
                         }
                     }
                     .frame(minHeight: 300)
-                    LogView()
-                        .frame(minHeight: 120, idealHeight: 180)
+                    if showOutputLog {
+                        LogView()
+                            .frame(minHeight: 120, idealHeight: 180)
+                    }
                 }
             }
         }
-    }
-}
-
-struct DryRunBanner: View {
-    var body: some View {
-        HStack(spacing: 8) {
-            Image(systemName: "exclamationmark.shield.fill")
-            Text("Dry run: nothing is sent to the mouse.")
-                .fontWeight(.semibold)
-            Text("Apply and Save only log the bytes below.")
-                .foregroundStyle(.secondary)
-            Spacer()
+        .toolbar {
+            if model.dryRun {
+                ToolbarItem(placement: .navigation) {
+                    Text("Dry run")
+                        .font(.caption.weight(.semibold))
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(.yellow.opacity(0.35), in: Capsule())
+                        .help("View › Dry Run is on: Apply and Save only log the bytes")
+                }
+            }
         }
-        .font(.callout)
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
-        .background(.yellow.opacity(0.25))
-        .accessibilityElement(children: .combine)
     }
 }
 

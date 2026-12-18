@@ -56,10 +56,3 @@ public actor DryRunTransport: HIDTransport {
 
     public var log: [TransportLogEntry] { entries }
 }
-
-// TODO: IOHIDTransport — the real hardware transport.
-// Not implemented on purpose: hardware writes are not approved yet.
-// When approved: IOHIDDeviceCreate(kCFAllocatorDefault, service) for `device.registryEntryID`,
-// IOHIDDeviceOpen(device, kIOHIDOptionsTypeNone), then
-// IOHIDDeviceSetReport(device, kIOHIDReportTypeOutput, 0, padded, padded.count) per command,
-// with a short delay between commands as rivalcfg does.

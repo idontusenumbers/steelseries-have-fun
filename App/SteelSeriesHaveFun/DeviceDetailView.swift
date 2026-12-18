@@ -4,6 +4,9 @@ import SteelSeriesKit
 struct DeviceDetailView: View {
     @Environment(AppModel.self) private var model
     let device: MouseDevice
+    @State private var measuring = false
+    @State private var namingPreset = false
+    @State private var presetName = ""
 
     private var settings: Binding<MouseSettings> {
         Binding(
@@ -37,15 +40,35 @@ struct DeviceDetailView: View {
             if let lighting = device.model.lighting {
                 LightingSection(settings: settings, capability: lighting)
             }
-
-            if let error = model.lastError {
-                Section { Label(error, systemImage: "xmark.octagon").foregroundStyle(.red) }
-            }
         }
         .formStyle(.grouped)
         .navigationTitle(device.displayName)
         .toolbar {
             ToolbarItemGroup {
+                Menu("Presets", systemImage: "square.stack") {
+                    let presets = model.presets(for: device)
+                    if presets.isEmpty {
+                        Text("No presets yet")
+                    }
+                    ForEach(presets) { preset in
+                        Button(preset.name) { model.load(preset, into: device) }
+                    }
+                    Divider()
+                    Button("Save Current Settings as Preset…") {
+                        presetName = ""
+                        namingPreset = true
+                    }
+                    if !presets.isEmpty {
+                        Menu("Delete Preset") {
+                            ForEach(presets) { preset in
+                                Button(preset.name, role: .destructive) { model.deletePreset(preset) }
+                            }
+                        }
+                    }
+                }
+                .help("Load a preset into the editor (then press Apply), or save the current settings as one")
+                Button("Measure CPI", systemImage: "ruler") { measuring = true }
+                    .help("Measure the mouse's real CPI with a ruler (read-only)")
                 Button("Reset to Defaults") { model.resetToDefaults(device) }
                 Button("Apply") { Task { await model.apply(device) } }
                     .help("Send these settings to the mouse (dry run)")
@@ -54,6 +77,22 @@ struct DeviceDetailView: View {
             }
         }
         .disabled(model.isBusy)
+        .sheet(isPresented: $measuring) { MeasureCPIView(device: device) }
+        .alert("Save Preset", isPresented: $namingPreset) {
+            TextField("Name", text: $presetName)
+            Button("Save") { model.savePreset(named: presetName, from: device) }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Saves the current CPI stages, polling rate and lighting. A preset with the same name is replaced.")
+        }
+        .alert("Couldn't send to the mouse", isPresented: Binding(
+            get: { model.lastError != nil },
+            set: { if !$0 { model.lastError = nil } }
+        )) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(model.lastError ?? "")
+        }
     }
 }
 
@@ -80,10 +119,7 @@ private struct CPISection: View {
                            step: Double(capability.table.step))
                         .labelsHidden()
 
-                    TextField("CPI", value: intBinding(index), format: .number)
-                        .labelsHidden()
-                        .frame(width: 64)
-                        .multilineTextAlignment(.trailing)
+                    CPIField(value: $settings.cpiStages[index], table: capability.table)
                     Text("CPI").foregroundStyle(.secondary)
 
                     Button {
@@ -115,19 +151,59 @@ private struct CPISection: View {
         )
     }
 
-    private func intBinding(_ index: Int) -> Binding<Int> {
-        Binding(
-            get: { settings.cpiStages[index] },
-            set: { settings.cpiStages[index] = capability.table.nearestCPI(to: $0) }
-        )
-    }
-
     private func removeStage(_ index: Int) {
         settings.cpiStages.remove(at: index)
         if settings.activeStage >= settings.cpiStages.count {
             settings.activeStage = settings.cpiStages.count - 1
         } else if settings.activeStage > index {
             settings.activeStage -= 1
+        }
+    }
+}
+
+/// A CPI text box that lets you type freely and only validates on Return or when it loses focus.
+private struct CPIField: View {
+    @Binding var value: Int
+    let table: CPITable
+
+    @State private var text = ""
+    @State private var note: String?
+    @FocusState private var focused: Bool
+
+    var body: some View {
+        TextField("CPI", text: $text)
+            .labelsHidden()
+            .frame(width: 64)
+            .multilineTextAlignment(.trailing)
+            .monospacedDigit()
+            .focused($focused)
+            .onSubmit(commit)
+            .onChange(of: focused) { _, isFocused in if !isFocused { commit() } }
+            .onChange(of: value) { _, newValue in if !focused { text = String(newValue) } }
+            .onAppear { text = String(value) }
+            .help(note ?? "\(table.minimum)–\(table.maximum), steps of \(table.step). Press Return to set.")
+            .overlay(alignment: .bottomTrailing) {
+                if let note {
+                    Text(note)
+                        .font(.caption2)
+                        .foregroundStyle(.orange)
+                        .fixedSize()
+                        .offset(y: 14)
+                        .transition(.opacity)
+                }
+            }
+    }
+
+    private func commit() {
+        let parsed = table.parse(text)
+        if let cpi = parsed.cpi { value = cpi }
+        text = String(value)
+        withAnimation { note = parsed.note }
+        if parsed.note != nil {
+            Task {
+                try? await Task.sleep(for: .seconds(3))
+                withAnimation { note = nil }
+            }
         }
     }
 }
