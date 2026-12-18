@@ -25,6 +25,8 @@ Why it exists: SteelSeries is focusing GG development on Windows, leaving the Ma
 
 ![SteelSeries FAQ: "Why is SteelSeries focusing GG updates on Windows?"](docs/screenshots/steelseries-faq.jpg)
 
+This seems like a load of malarkey. Claude was able to create what you see here, whith guidance (and admittedly little real-hardware testing) in 3 hours.
+
 ## Supported devices
 
 Every mouse rivalcfg supports: 33 device profiles covering 76 USB product IDs, including
