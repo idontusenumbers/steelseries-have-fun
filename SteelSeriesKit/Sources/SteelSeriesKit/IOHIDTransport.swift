@@ -2,31 +2,35 @@ import Foundation
 import IOKit
 import IOKit.hid
 
-/// Sends output reports to real hardware.
+/// Sends reports to real hardware.
 ///
 /// Each send looks up the device's settings interface by I/O Registry entry ID, checks that it is
-/// still the expected interface (vendor, product, usage page, usage, location), opens it without
-/// seizing it, sends one output report with report ID 0, and closes it again.
+/// still the expected interface (vendor, product, interface number, location), opens it without
+/// seizing it, sends one output or feature report with report ID 0, and closes it again. Like
+/// rivalcfg, it then waits briefly so the mouse can process the command.
 public struct IOHIDTransport: HIDTransport {
     public let isDryRun = false
 
-    /// When false, payloads are sent at their natural length instead of being zero-padded to
-    /// `outputReportLength` (rivalcfg sends them unpadded).
+    /// When false, payloads are sent at their natural length instead of being zero-padded to the
+    /// report size from the device's descriptor (rivalcfg sends them unpadded).
     public var padReports: Bool
+    /// rivalcfg waits 50 ms after each command.
+    public var commandDelay: Duration
 
-    public init(padReports: Bool = true) {
+    public init(padReports: Bool = true, commandDelay: Duration = .milliseconds(50)) {
         self.padReports = padReports
+        self.commandDelay = commandDelay
     }
 
     public func send(_ command: EncodedCommand, to device: MouseDevice) async throws {
-        let report = padReports
-            ? paddedReport(command.payload, length: device.model.outputReportLength)
-            : command.payload
-        try Self.sendOutputReport(report, to: device)
+        let report = padReports ? device.report(for: command) : command.payload
+        try Self.sendReport(report, type: command.reportType, to: device)
+        try await Task.sleep(for: commandDelay)
     }
 
     /// Synchronous send, for tools and tests.
-    public static func sendOutputReport(_ report: [UInt8], to device: MouseDevice) throws(IOHIDTransportError) {
+    public static func sendReport(_ report: [UInt8], type: ReportType = .output,
+                                  to device: MouseDevice) throws(IOHIDTransportError) {
         guard !report.isEmpty else { throw .emptyReport }
 
         guard let matching = IORegistryEntryIDMatching(device.registryEntryID) else {
@@ -40,7 +44,7 @@ public struct IOHIDTransport: HIDTransport {
         guard let current = DeviceMonitor.makeDevice(service),
               current.productID == device.productID,
               current.locationID == device.locationID,
-              current.model == device.model
+              current.profile.key == device.profile.key
         else { throw .deviceMismatch }
 
         guard let hid = IOHIDDeviceCreate(kCFAllocatorDefault, service) else {
@@ -51,7 +55,8 @@ public struct IOHIDTransport: HIDTransport {
         defer { IOHIDDeviceClose(hid, IOOptionBits(kIOHIDOptionsTypeNone)) }
 
         let result = report.withUnsafeBufferPointer { buffer in
-            IOHIDDeviceSetReport(hid, kIOHIDReportTypeOutput, 0, buffer.baseAddress!, buffer.count)
+            IOHIDDeviceSetReport(hid, type == .feature ? kIOHIDReportTypeFeature : kIOHIDReportTypeOutput,
+                                 0, buffer.baseAddress!, buffer.count)
         }
         guard result == kIOReturnSuccess else { throw .setReportFailed(result) }
     }

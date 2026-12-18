@@ -1,12 +1,11 @@
 import Foundation
 
-/// Something that can deliver an output report to a mouse's settings interface.
+/// Something that can deliver a report to a mouse's settings interface.
 public protocol HIDTransport: Sendable {
     /// Whether reports actually reach hardware. The UI shows a banner when this is false.
     var isDryRun: Bool { get }
 
-    /// Send one command. `payload` is unpadded and has no report ID; the transport pads it
-    /// to `device.model.outputReportLength` and sends it as output report ID 0.
+    /// Send one command as report ID 0, zero-padded to the device's report size.
     func send(_ command: EncodedCommand, to device: MouseDevice) async throws
 }
 
@@ -16,10 +15,13 @@ public struct TransportLogEntry: Sendable, Identifiable, Equatable {
     public let date: Date
     public let device: String
     public let label: String
+    public let reportType: ReportType
     /// The full report as it would go on the wire (padded, without the report ID byte).
     public let report: [UInt8]
 
-    public init(id: UUID = UUID(), date: Date = Date(), device: String, label: String, report: [UInt8]) {
+    public init(id: UUID = UUID(), date: Date = Date(), device: String, label: String,
+                reportType: ReportType = .output, report: [UInt8]) {
+        self.reportType = reportType
         self.id = id
         self.date = date
         self.device = device
@@ -33,7 +35,17 @@ public func paddedReport(_ payload: [UInt8], length: Int) -> [UInt8] {
     payload.count >= length ? payload : payload + Array(repeating: 0, count: length - payload.count)
 }
 
-/// Logs the bytes it would send and sends nothing. The only transport for now.
+extension MouseDevice {
+    /// The report as sent: padded to the size the device's report descriptor declares.
+    public func report(for command: EncodedCommand) -> [UInt8] {
+        let size = command.reportType == .feature ? maxFeatureReportSize : maxOutputReportSize
+        // The declared size includes the report ID byte only when the device uses report IDs;
+        // these mice use report ID 0 (none), so the size is the payload size.
+        return paddedReport(command.payload, length: size)
+    }
+}
+
+/// Logs the bytes it would send and sends nothing.
 public actor DryRunTransport: HIDTransport {
     public nonisolated let isDryRun = true
 
@@ -48,7 +60,8 @@ public actor DryRunTransport: HIDTransport {
         let entry = TransportLogEntry(
             device: device.displayName,
             label: command.label,
-            report: paddedReport(command.payload, length: device.model.outputReportLength)
+            reportType: command.reportType,
+            report: device.report(for: command)
         )
         entries.append(entry)
         onLog(entry)

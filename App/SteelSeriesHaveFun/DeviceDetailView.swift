@@ -7,44 +7,81 @@ struct DeviceDetailView: View {
     @Environment(\.openWindow) private var openWindow
     @State private var namingPreset = false
     @State private var presetName = ""
+    /// The send waiting for the one-time "untested model" confirmation.
+    @State private var pendingSend: PendingSend?
 
-    private var settings: Binding<MouseSettings> {
+    enum PendingSend: Identifiable {
+        case apply, save, action(SettingSpec)
+        var id: String {
+            switch self {
+            case .apply: "apply"
+            case .save: "save"
+            case .action(let spec): spec.name
+            }
+        }
+    }
+
+    private var settings: Binding<DeviceSettings> {
         Binding(
-            get: { model.settings[device.id] ?? .defaults(for: device.model) },
+            get: { model.settings[device.id] ?? .initial(for: device.profile) },
             set: { model.settings[device.id] = $0 }
         )
+    }
+
+    private var groups: [(title: String, specs: [SettingSpec])] {
+        let editable = device.profile.editableSettings
+        return SettingGroup.allCases.compactMap { group in
+            let specs = editable.filter { SettingGroup(spec: $0) == group }
+            return specs.isEmpty ? nil : (group.title, specs)
+        }
     }
 
     var body: some View {
         Form {
             Section {
-                LabeledContent("Model", value: device.model.displayName)
+                LabeledContent("Model", value: device.profile.name)
                 LabeledContent("Product ID", value: String(format: "0x%04X", device.productID))
                 LabeledContent("Firmware", value: device.firmwareDescription)
                 LabeledContent("USB location", value: device.locationDescription)
-            }
-
-            if let cpi = device.model.cpi {
-                CPISection(settings: settings, capability: cpi)
-            }
-
-            if let polling = device.model.pollingRate {
-                Section("Polling Rate") {
-                    Picker("Polling rate", selection: settings.pollingRateHz) {
-                        ForEach(polling.supportedRates, id: \.self) { Text("\($0) Hz").tag($0) }
+                if !device.profile.isTested {
+                    Label {
+                        Text("Untested model. Support comes from rivalcfg and hasn't been tried with this app on real hardware. Use at your own risk.")
+                    } icon: {
+                        Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
                     }
-                    .pickerStyle(.segmented)
+                    .font(.callout)
                 }
             }
 
-            if let lighting = device.model.lighting {
-                LightingSection(settings: settings, capability: lighting)
+            ForEach(groups, id: \.title) { group in
+                Section(group.title) {
+                    ForEach(group.specs) { spec in
+                        SettingEditor(spec: spec, settings: settings) { send(.action(spec)) }
+                    }
+                    if group.title == SettingGroup.lighting.title {
+                        Button("Turn All Lights Off") { turnLightsOff() }
+                    }
+                }
+            }
+
+            if device.profile.settings.contains(where: { $0.valueType == .buttons }) {
+                Section {
+                    Text("Button mapping isn't supported.").foregroundStyle(.secondary)
+                }
             }
         }
         .formStyle(.grouped)
         .navigationTitle(device.displayName)
         .toolbar {
             ToolbarItemGroup {
+                if !device.profile.isTested {
+                    Text("Untested model")
+                        .font(.caption.weight(.semibold))
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(.orange.opacity(0.3), in: Capsule())
+                        .help("This model's support comes from rivalcfg and hasn't been tested with this app. Use at your own risk.")
+                }
                 Menu("Presets", systemImage: "square.stack") {
                     let presets = model.presets(for: device)
                     if presets.isEmpty {
@@ -70,19 +107,33 @@ struct DeviceDetailView: View {
                 Button("Measure CPI", systemImage: "ruler") { openWindow(id: "measure", value: device.id) }
                     .help("Measure the mouse's real CPI with a ruler (read-only)")
                 Button("Reset to Defaults") { model.resetToDefaults(device) }
-                Button("Apply") { Task { await model.apply(device) } }
-                    .help("Send these settings to the mouse (dry run)")
-                Button("Save to Mouse") { Task { await model.saveToMouse(device) } }
-                    .help("Store the applied settings in the mouse's onboard memory (dry run)")
+                Button("Apply") { send(.apply) }
+                    .help("Send these settings to the mouse")
+                if device.profile.saveCommand != nil {
+                    Button("Save to Mouse") { send(.save) }
+                        .help("Store the applied settings in the mouse's onboard memory")
+                }
             }
         }
         .disabled(model.isBusy)
+        .confirmationDialog("Send to an untested mouse?", isPresented: Binding(
+            get: { pendingSend != nil },
+            set: { if !$0 { pendingSend = nil } }
+        ), presenting: pendingSend) { pending in
+            Button("Send") {
+                model.confirmUntested(device)
+                perform(pending)
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: { _ in
+            Text("Support for the \(device.profile.name) comes from rivalcfg's protocol notes and tests, but it hasn't been tried with this app on a real mouse. Wrong bytes could misconfigure it. You're sending at your own risk. You'll only be asked once for this model.")
+        }
         .alert("Save Preset", isPresented: $namingPreset) {
             TextField("Name", text: $presetName)
             Button("Save") { model.savePreset(named: presetName, from: device) }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("Saves the current CPI stages, polling rate and lighting. A preset with the same name is replaced.")
+            Text("Saves all the current settings. A preset with the same name is replaced.")
         }
         .alert("Couldn't send to the mouse", isPresented: Binding(
             get: { model.lastError != nil },
@@ -93,70 +144,341 @@ struct DeviceDetailView: View {
             Text(model.lastError ?? "")
         }
     }
-}
 
-private struct CPISection: View {
-    @Binding var settings: MouseSettings
-    let capability: CPICapability
-
-    var body: some View {
-        Section {
-            ForEach(settings.cpiStages.indices, id: \.self) { index in
-                HStack {
-                    Button {
-                        settings.activeStage = index
-                    } label: {
-                        Image(systemName: settings.activeStage == index ? "largecircle.fill.circle" : "circle")
-                    }
-                    .buttonStyle(.borderless)
-                    .help("Make this the active stage")
-
-                    Text("Stage \(index + 1)").frame(width: 60, alignment: .leading)
-
-                    Slider(value: cpiBinding(index),
-                           in: Double(capability.table.minimum)...Double(capability.table.maximum),
-                           step: Double(capability.table.step))
-                        .labelsHidden()
-
-                    CPIField(value: $settings.cpiStages[index], table: capability.table)
-                    Text("CPI").foregroundStyle(.secondary)
-
-                    Button {
-                        removeStage(index)
-                    } label: {
-                        Image(systemName: "minus.circle")
-                    }
-                    .buttonStyle(.borderless)
-                    .disabled(settings.cpiStages.count <= 1)
-                    .help("Remove stage")
-                }
-            }
-            Button("Add Stage", systemImage: "plus") {
-                settings.cpiStages.append(settings.cpiStages.last ?? 800)
-            }
-            .disabled(settings.cpiStages.count >= capability.maxStages)
-        } header: {
-            Text("Sensitivity (CPI)")
-        } footer: {
-            Text("\(capability.table.minimum)–\(capability.table.maximum) CPI in steps of \(capability.table.step), up to \(capability.maxStages) stages. The filled circle marks the active stage; the mouse's CPI button cycles through them.")
-                .foregroundStyle(.secondary)
+    private func send(_ pending: PendingSend) {
+        if model.needsUntestedConfirmation(device) {
+            pendingSend = pending
+        } else {
+            perform(pending)
         }
     }
 
-    private func cpiBinding(_ index: Int) -> Binding<Double> {
+    private func perform(_ pending: PendingSend) {
+        Task {
+            switch pending {
+            case .apply: await model.apply(device)
+            case .save: await model.saveToMouse(device)
+            case .action(let spec): await model.runAction(spec, on: device)
+            }
+        }
+    }
+
+    private func turnLightsOff() {
+        for spec in device.profile.editableSettings {
+            switch spec.valueType {
+            case .rgbColor, .rgbGradient, .rgbGradientV2: settings.wrappedValue[spec.name] = .color(.off)
+            case .reactiveRGBColor: settings.wrappedValue[spec.name] = .reactive(nil)
+            default: break
+            }
+        }
+    }
+}
+
+/// Where a setting goes in the editor.
+enum SettingGroup: CaseIterable {
+    case sensitivity, performance, lighting, other
+
+    init(spec: SettingSpec) {
+        let name = spec.name
+        if spec.isSensitivity {
+            self = .sensitivity
+        } else if name.contains("polling") || name.contains("lift_off") {
+            self = .performance
+        } else if [.rgbColor, .reactiveRGBColor, .rgbGradient, .rgbGradientV2].contains(spec.valueType)
+                    || ["light", "color", "effect", "brightness", "rainbow"].contains(where: name.contains) {
+            self = .lighting
+        } else {
+            self = .other
+        }
+    }
+
+    var title: String {
+        switch self {
+        case .sensitivity: "Sensitivity (CPI)"
+        case .performance: "Performance"
+        case .lighting: "Lighting"
+        case .other: "Other"
+        }
+    }
+}
+
+/// The control for one setting, chosen by its rivalcfg value type.
+private struct SettingEditor: View {
+    let spec: SettingSpec
+    @Binding var settings: DeviceSettings
+    let runAction: () -> Void
+
+    private var value: SettingValue? { settings[spec.name] }
+
+    var body: some View {
+        Group {
+            switch spec.valueType {
+            case .multiDPIRange, .multiDPIRangeChoice, .multiDPIRangeChoiceXY:
+                if let table = CPITable(spec: spec) {
+                    PresetsEditor(spec: spec, table: table, value: presetsBinding)
+                }
+            case .range, .rangeChoice:
+                if spec.isSensitivity, let table = CPITable(spec: spec) {
+                    HStack {
+                        Text(spec.label).frame(minWidth: 140, alignment: .leading)
+                        CPISlider(table: table, value: numberBinding)
+                        CPIField(value: numberBinding, table: table)
+                        Text("CPI").foregroundStyle(.secondary)
+                    }
+                } else {
+                    NumberEditor(spec: spec, value: numberBinding)
+                }
+            case .choice:
+                ChoiceEditor(spec: spec, selection: choiceBinding)
+            case .rgbColor:
+                ColorPicker(spec.label, selection: colorBinding, supportsOpacity: false)
+            case .reactiveRGBColor:
+                HStack {
+                    Toggle(spec.label, isOn: reactiveOnBinding)
+                    Spacer()
+                    ColorPicker("", selection: colorBinding, supportsOpacity: false)
+                        .labelsHidden()
+                        .disabled(!reactiveOnBinding.wrappedValue)
+                }
+            case .rgbGradient, .rgbGradientV2:
+                GradientEditor(spec: spec, value: valueBinding)
+            case .none:
+                LabeledContent(spec.label) {
+                    Button("Send Now", action: runAction)
+                }
+            case .buttons:
+                EmptyView()
+            }
+        }
+        .help(spec.description)
+    }
+
+    private var valueBinding: Binding<SettingValue?> {
+        Binding(get: { settings[spec.name] }, set: { settings[spec.name] = $0 })
+    }
+
+    private var presetsBinding: Binding<(presets: [DPIPreset], active: Int)> {
         Binding(
-            get: { Double(settings.cpiStages[index]) },
-            set: { settings.cpiStages[index] = capability.table.nearestCPI(to: Int($0)) }
+            get: {
+                if case .presets(let p, let a) = value { return (p, a) }
+                return ([DPIPreset(800)], 0)
+            },
+            set: { settings[spec.name] = .presets($0.presets, active: $0.active) }
         )
     }
 
-    private func removeStage(_ index: Int) {
-        settings.cpiStages.remove(at: index)
-        if settings.activeStage >= settings.cpiStages.count {
-            settings.activeStage = settings.cpiStages.count - 1
-        } else if settings.activeStage > index {
-            settings.activeStage -= 1
+    private var numberBinding: Binding<Int> {
+        Binding(
+            get: { if case .number(let n) = value { n } else { spec.defaultValue.int ?? 0 } },
+            set: { settings[spec.name] = .number($0) }
+        )
+    }
+
+    private var choiceBinding: Binding<String> {
+        Binding(
+            get: { if case .choice(let c) = value { c } else { spec.defaultValue.keyString } },
+            set: { settings[spec.name] = .choice($0) }
+        )
+    }
+
+    private var colorBinding: Binding<Color> {
+        Binding(
+            get: {
+                switch value {
+                case .color(let c), .reactive(let c?): Color(rgb: c)
+                default: Color(rgb: .off)
+                }
+            },
+            set: {
+                let rgb = RGB(color: $0)
+                settings[spec.name] = spec.valueType == .reactiveRGBColor ? .reactive(rgb) : .color(rgb)
+            }
+        )
+    }
+
+    private var reactiveOnBinding: Binding<Bool> {
+        Binding(
+            get: { if case .reactive(let c) = value { c != nil } else { false } },
+            set: { settings[spec.name] = .reactive($0 ? RGB(red: 255, green: 0, blue: 0) : nil) }
+        )
+    }
+}
+
+private struct ChoiceEditor: View {
+    let spec: SettingSpec
+    @Binding var selection: String
+
+    var body: some View {
+        let choices = spec.choices.map(\.key)
+        let segmented = choices.count <= 5 && choices.allSatisfy { $0.count <= 6 }
+        Picker(spec.label, selection: $selection) {
+            ForEach(choices, id: \.self) { Text(title(for: $0)).tag($0) }
         }
+        .modify { picker in
+            if segmented { picker.pickerStyle(.segmented) } else { picker.pickerStyle(.menu) }
+        }
+    }
+
+    private func title(for key: String) -> String {
+        if spec.name.contains("polling"), let hz = Int(key) { return hz.formatted() + " Hz" }
+        return key.replacingOccurrences(of: "-", with: " ").capitalized
+    }
+}
+
+private struct NumberEditor: View {
+    let spec: SettingSpec
+    @Binding var value: Int
+
+    private var range: (start: Int, stop: Int, step: Int) { spec.inputRange ?? (0, 100, 1) }
+    /// The unit from the description, e.g. "(minutes)".
+    private var unit: String {
+        guard let open = spec.description.lastIndex(of: "("), let close = spec.description.lastIndex(of: ")"),
+              open < close else { return "" }
+        return String(spec.description[spec.description.index(after: open)..<close])
+    }
+
+    var body: some View {
+        HStack {
+            Text(spec.label).frame(minWidth: 140, alignment: .leading)
+            Slider(value: Binding(get: { Double(value) }, set: { value = Int($0) }),
+                   in: Double(range.start)...Double(max(range.stop, range.start + 1)),
+                   step: Double(max(range.step, 1)))
+                .labelsHidden()
+            Text("\(value)\(unit.isEmpty ? "" : " " + unit)")
+                .monospacedDigit()
+                .frame(minWidth: 70, alignment: .trailing)
+            Stepper("", value: $value, in: range.start...max(range.stop, range.start), step: max(range.step, 1))
+                .labelsHidden()
+        }
+    }
+}
+
+private struct GradientEditor: View {
+    let spec: SettingSpec
+    @Binding var value: SettingValue?
+
+    var body: some View {
+        HStack {
+            Text(spec.label)
+            Spacer()
+            Picker("", selection: isGradient) {
+                Text("Solid").tag(false)
+                Text("Gradient").tag(true)
+            }
+            .labelsHidden()
+            .pickerStyle(.segmented)
+            .frame(width: 160)
+            if case .gradient(let g) = value {
+                HStack(spacing: 2) {
+                    ForEach(g.stops.indices, id: \.self) { i in
+                        RoundedRectangle(cornerRadius: 2).fill(Color(rgb: g.stops[i].color)).frame(width: 12, height: 16)
+                    }
+                }
+                .help("rivalcfg's default gradient. Editing gradients isn't supported yet.")
+            } else {
+                ColorPicker("", selection: color, supportsOpacity: false).labelsHidden()
+            }
+        }
+    }
+
+    private var isGradient: Binding<Bool> {
+        Binding(
+            get: { if case .gradient = value { true } else { false } },
+            set: { gradient in
+                if gradient {
+                    value = (try? SettingValue.parse(spec.defaultValue, for: spec)).flatMap {
+                        if case .gradient = $0 { $0 } else { nil }
+                    } ?? .gradient(Gradient(stops: [
+                        GradientStop(position: 0, color: RGB(red: 255, green: 0, blue: 0)),
+                        GradientStop(position: 33, color: RGB(red: 0, green: 255, blue: 0)),
+                        GradientStop(position: 66, color: RGB(red: 0, green: 0, blue: 255)),
+                    ]))
+                } else {
+                    value = .color(.off)
+                }
+            }
+        )
+    }
+
+    private var color: Binding<Color> {
+        Binding(
+            get: { if case .color(let c) = value { Color(rgb: c) } else { Color(rgb: .off) } },
+            set: { value = .color(RGB(color: $0)) }
+        )
+    }
+}
+
+/// CPI presets: one row per preset, with the active one marked.
+private struct PresetsEditor: View {
+    let spec: SettingSpec
+    let table: CPITable
+    @Binding var value: (presets: [DPIPreset], active: Int)
+
+    var body: some View {
+        ForEach(value.presets.indices, id: \.self) { index in
+            HStack {
+                Button {
+                    value.active = index
+                } label: {
+                    Image(systemName: value.active == index ? "largecircle.fill.circle" : "circle")
+                }
+                .buttonStyle(.borderless)
+                .help("Make this the active stage")
+
+                Text("Stage \(index + 1)").frame(width: 60, alignment: .leading)
+                CPISlider(table: table, value: cpiBinding(index))
+                CPIField(value: cpiBinding(index), table: table)
+                Text("CPI").foregroundStyle(.secondary)
+
+                Button {
+                    remove(index)
+                } label: {
+                    Image(systemName: "minus.circle")
+                }
+                .buttonStyle(.borderless)
+                .disabled(value.presets.count <= 1)
+                .help("Remove stage")
+            }
+        }
+        HStack {
+            Button("Add Stage", systemImage: "plus") {
+                value.presets.append(value.presets.last ?? DPIPreset(800))
+            }
+            .disabled(value.presets.count >= spec.maxPresetCount)
+            Spacer()
+            Text("\(table.minimum)–\(table.maximum) CPI, up to \(spec.maxPresetCount) stages. The filled circle marks the active stage; the mouse's CPI button cycles through them.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.trailing)
+        }
+    }
+
+    /// Edits X and Y together.
+    private func cpiBinding(_ index: Int) -> Binding<Int> {
+        Binding(
+            get: { value.presets[index].x },
+            set: { value.presets[index] = DPIPreset($0) }
+        )
+    }
+
+    private func remove(_ index: Int) {
+        value.presets.remove(at: index)
+        if value.active >= value.presets.count {
+            value.active = value.presets.count - 1
+        } else if value.active > index {
+            value.active -= 1
+        }
+    }
+}
+
+private struct CPISlider: View {
+    let table: CPITable
+    @Binding var value: Int
+
+    var body: some View {
+        Slider(value: Binding(get: { Double(value) }, set: { value = table.nearestCPI(to: Int($0)) }),
+               in: Double(table.minimum)...Double(table.maximum))
+            .labelsHidden()
     }
 }
 
@@ -180,7 +502,7 @@ private struct CPIField: View {
             .onChange(of: focused) { _, isFocused in if !isFocused { commit() } }
             .onChange(of: value) { _, newValue in if !focused { text = String(newValue) } }
             .onAppear { text = String(value) }
-            .help(note ?? "\(table.minimum)–\(table.maximum), steps of \(table.step). Press Return to set.")
+            .help(note ?? "\(table.minimum)–\(table.maximum) CPI. Press Return to set.")
             .overlay(alignment: .bottomTrailing) {
                 if let note {
                     Text(note)
@@ -207,54 +529,17 @@ private struct CPIField: View {
     }
 }
 
-private struct LightingSection: View {
-    @Binding var settings: MouseSettings
-    let capability: LightingCapability
-
-    var body: some View {
-        Section("Lighting") {
-            Picker("Effect", selection: $settings.effect) {
-                ForEach(capability.effects) { Text($0.name).tag($0.key) }
-            }
-
-            ForEach(capability.leds) { led in
-                ColorPicker(led.name, selection: colorBinding(led.address), supportsOpacity: false)
-            }
-
-            HStack {
-                Text("Brightness")
-                Slider(value: brightnessBinding,
-                       in: Double(capability.brightnessRange.lowerBound)...Double(capability.brightnessRange.upperBound),
-                       step: 1)
-                Text("\(settings.brightness)%").monospacedDigit().frame(width: 44, alignment: .trailing)
-            }
-
-            Button("Turn All Off") {
-                for led in capability.leds { settings.ledColors[led.address] = .off }
-                settings.effect = "steady"
-            }
-        }
-    }
-
-    private var brightnessBinding: Binding<Double> {
-        Binding(get: { Double(settings.brightness) }, set: { settings.brightness = UInt8($0) })
-    }
-
-    private func colorBinding(_ address: UInt8) -> Binding<Color> {
-        Binding(
-            get: { Color(rgb: settings.ledColors[address] ?? .off) },
-            set: { settings.ledColors[address] = LEDColor(color: $0) }
-        )
-    }
+extension View {
+    @ViewBuilder func modify(@ViewBuilder _ transform: (Self) -> some View) -> some View { transform(self) }
 }
 
 extension Color {
-    init(rgb: LEDColor) {
+    init(rgb: RGB) {
         self.init(.sRGB, red: Double(rgb.red) / 255, green: Double(rgb.green) / 255, blue: Double(rgb.blue) / 255)
     }
 }
 
-extension LEDColor {
+extension RGB {
     init(color: Color) {
         let ns = NSColor(color).usingColorSpace(.sRGB) ?? .black
         func byte(_ v: CGFloat) -> UInt8 { UInt8((min(max(v, 0), 1) * 255).rounded()) }

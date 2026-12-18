@@ -10,10 +10,24 @@ struct ContentView: View {
         VStack(spacing: 0) {
             NavigationSplitView {
                 List(model.devices, selection: $model.selection) { device in
-                    DeviceRow(device: device, hasChanges: model.hasUnappliedChanges(device))
+                    DeviceRow(device: device, hasChanges: model.hasUnappliedChanges(device),
+                              isActive: model.activeDevices.contains(device.id))
                         .tag(device.id)
                 }
-                .navigationSplitViewColumnWidth(min: 200, ideal: 230)
+                .navigationSplitViewColumnWidth(min: 200, ideal: 240)
+                .safeAreaInset(edge: .bottom) {
+                    if !model.activityAvailable && !model.devices.isEmpty {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Allow Input Monitoring to see which mouse is moving.")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                            Button("Open Settings…") { model.requestInputMonitoring() }
+                                .controlSize(.small)
+                        }
+                        .padding(10)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                }
                 .overlay {
                     if model.devices.isEmpty {
                         ContentUnavailableView("No Mice Connected",
@@ -57,15 +71,24 @@ struct ContentView: View {
 struct DeviceRow: View {
     let device: MouseDevice
     let hasChanges: Bool
+    /// The mouse is moving or clicking right now.
+    let isActive: Bool
 
     var body: some View {
         HStack {
             Image(systemName: "computermouse.fill")
+                .symbolEffect(.bounce, value: isActive)
+                .foregroundStyle(isActive ? Color.accentColor : .primary)
             VStack(alignment: .leading) {
                 Text(device.displayName)
                 Text("PID \(String(format: "0x%04X", device.productID)) · \(device.locationDescription)")
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                if !device.profile.isTested {
+                    Text("Untested model")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(.orange)
+                }
             }
             if hasChanges {
                 Spacer()
@@ -73,5 +96,13 @@ struct DeviceRow: View {
                     .help("Changes not applied yet")
             }
         }
+        .padding(.vertical, 2)
+        .background {
+            RoundedRectangle(cornerRadius: 6)
+                .fill(Color.accentColor.opacity(isActive ? 0.35 : 0))
+                .padding(.horizontal, -6)
+                .animation(isActive ? .easeOut(duration: 0.08) : .easeIn(duration: 0.4), value: isActive)
+        }
+        .help(isActive ? "This mouse is moving" : "")
     }
 }

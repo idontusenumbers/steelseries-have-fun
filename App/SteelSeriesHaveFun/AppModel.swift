@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 import Observation
 import SteelSeriesKit
@@ -8,12 +9,18 @@ final class AppModel {
     var devices: [MouseDevice] = []
     var selection: MouseDevice.ID?
     /// Edited settings per device (persistence key).
-    var settings: [String: MouseSettings] = [:]
+    var settings: [String: DeviceSettings] = [:]
     /// Last-applied settings per device, so the UI can show unapplied changes.
-    private(set) var applied: [String: MouseSettings] = [:]
+    private(set) var applied: [String: DeviceSettings] = [:]
     var log: [TransportLogEntry] = []
     var lastError: String?
     var isBusy = false
+
+    /// Devices (by id) that moved or clicked in the last moment.
+    private(set) var activeDevices: Set<String> = []
+    private var activityClears: [String: Task<Void, Never>] = [:]
+    /// Whether the activity highlight can work (Input Monitoring allowed).
+    private(set) var activityAvailable = false
 
     /// Debug option (View › Dry Run): log the bytes instead of sending them. Off by default.
     var dryRun = UserDefaults.standard.bool(forKey: "dryRun") {
@@ -26,12 +33,19 @@ final class AppModel {
     private let presetStore = PresetStore()
     var presets: [Preset] = []
     private let monitor = DeviceMonitor()
+    private let activity = ActivityMonitor()
 
     init() {
         presets = presetStore.load()
         monitor.onChange = { [weak self] devices in self?.devicesChanged(devices) }
         monitor.start()
         devicesChanged(monitor.devices)
+        activity.onActivity = { [weak self] location in self?.activityAt(location) }
+        startActivityMonitor()
+        NotificationCenter.default.addObserver(forName: NSApplication.didBecomeActiveNotification,
+                                               object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.startActivityMonitor() }
+        }
     }
 
     var selectedDevice: MouseDevice? {
@@ -42,7 +56,7 @@ final class AppModel {
         devices = newDevices
         for device in newDevices where settings[device.id] == nil {
             let saved = store.load(for: device)
-            settings[device.id] = saved ?? .defaults(for: device.model)
+            settings[device.id] = saved ?? .initial(for: device.profile)
             if let saved { applied[device.id] = saved }
         }
         if selection == nil || !devices.contains(where: { $0.id == selection }) {
@@ -55,15 +69,54 @@ final class AppModel {
     }
 
     func resetToDefaults(_ device: MouseDevice) {
-        settings[device.id] = .defaults(for: device.model)
+        settings[device.id] = .initial(for: device.profile)
     }
 
-    /// Sends every setting to the mouse (through the dry-run transport for now).
+    // MARK: Activity highlight
+
+    func startActivityMonitor() {
+        activityAvailable = activity.start()
+    }
+
+    func requestInputMonitoring() {
+        if !MotionCounter.hasPermission { MotionCounter.requestPermission() }
+        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent") {
+            NSWorkspace.shared.open(url)
+        }
+    }
+
+    private func activityAt(_ location: Int) {
+        for device in devices where device.locationID == location {
+            let id = device.id
+            activeDevices.insert(id)
+            activityClears[id]?.cancel()
+            activityClears[id] = Task { [weak self] in
+                try? await Task.sleep(for: .milliseconds(350))
+                guard !Task.isCancelled else { return }
+                self?.activeDevices.remove(id)
+            }
+        }
+    }
+
+    // MARK: Untested models
+
+    /// Untested profiles the user has agreed to send to (remembered per profile).
+    func needsUntestedConfirmation(_ device: MouseDevice) -> Bool {
+        !dryRun && !device.profile.isTested
+            && !UserDefaults.standard.bool(forKey: "confirmedUntested." + device.profile.key)
+    }
+
+    func confirmUntested(_ device: MouseDevice) {
+        UserDefaults.standard.set(true, forKey: "confirmedUntested." + device.profile.key)
+    }
+
+    // MARK: Sending
+
+    /// Sends every setting to the mouse.
     func apply(_ device: MouseDevice) async {
         guard let current = settings[device.id] else { return }
         await run(device) {
-            let commands = try CommandEncoder(model: device.model).commands(for: current)
-            for command in commands { try await self.send(command, to: device) }
+            for command in try current.commands(for: device.profile) { try await self.send(command, to: device) }
             // Only a real send changes what is on the mouse.
             guard !self.transport.isDryRun else { return }
             self.applied[device.id] = current
@@ -73,9 +126,14 @@ final class AppModel {
 
     /// Writes the applied settings to the mouse's onboard memory.
     func saveToMouse(_ device: MouseDevice) async {
+        guard let save = SettingEncoder.save(device.profile) else { return }
+        await run(device) { try await self.send(save, to: device) }
+    }
+
+    /// Runs a setting that has no value (for example a lighting effect), right away.
+    func runAction(_ spec: SettingSpec, on device: MouseDevice) async {
         await run(device) {
-            let payload = try CommandEncoder(model: device.model).save()
-            try await self.send(EncodedCommand(label: "Save to onboard memory", payload: payload), to: device)
+            try await self.send(SettingEncoder.command(for: spec, value: .action), to: device)
         }
     }
 
@@ -84,17 +142,17 @@ final class AppModel {
     // MARK: Presets
 
     func presets(for device: MouseDevice) -> [Preset] {
-        presets.filter { $0.modelKey == device.model.key }
+        presets.filter { $0.profileKey == device.profile.key }
     }
 
     func savePreset(named name: String, from device: MouseDevice) {
         guard let current = settings[device.id] else { return }
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
-        if let index = presets.firstIndex(where: { $0.name == trimmed && $0.modelKey == device.model.key }) {
+        if let index = presets.firstIndex(where: { $0.name == trimmed && $0.profileKey == device.profile.key }) {
             presets[index].settings = current
         } else {
-            presets.append(Preset(name: trimmed, modelKey: device.model.key, settings: current))
+            presets.append(Preset(name: trimmed, profileKey: device.profile.key, settings: current))
         }
         presetStore.save(presets)
     }
@@ -114,7 +172,8 @@ final class AppModel {
         log.append(TransportLogEntry(
             device: device.displayName,
             label: (transport.isDryRun ? "" : "SENT · ") + command.label,
-            report: paddedReport(command.payload, length: device.model.outputReportLength)
+            reportType: command.reportType,
+            report: device.report(for: command)
         ))
     }
 
