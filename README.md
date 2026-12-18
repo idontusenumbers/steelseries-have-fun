@@ -137,7 +137,12 @@ team from Xcode's signed-in account (or `$SSHF_TEAM`), so no team ID is stored i
 A free Apple ID is enough: Xcode › Settings › Accounts, sign in, then Manage Certificates › + ›
 Apple Development. Without a certificate it signs ad hoc.
 
-To publish a release: `scripts/make-release.sh v1.0` builds, makes `dist/*.zip` and `dist/*.dmg`,
+Releases are built by GitHub Actions (`.github/workflows/release.yml`) when a `v*` tag is pushed,
+and signed with a self-signed certificate used only for this app (stored as a repository secret;
+the public certificate is `docs/release-signing-cert.pem`, SHA-1
+`DD:BC:4C:D2:94:6E:43:41:2D:CF:D1:FA:A9:3C:84:C2:E5:37:0D:64`).
+
+To publish a release from your own Mac instead: `scripts/make-release.sh v1.0` builds, makes `dist/*.zip` and `dist/*.dmg`,
 and creates the GitHub Release with `scripts/release-notes.md` (needs `gh`).
 
 ## SteelSeries GG
