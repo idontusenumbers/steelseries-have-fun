@@ -23,9 +23,11 @@ writing to the same mouse. The Rival 3 tests are logged in
 
 Why it exists: SteelSeries is focusing GG development on Windows, leaving the Mac app behind.
 
+From the official [SteelSeries FAQ](https://support.steelseries.com/hc/en-us/articles/44041424345741-MacOS-SteelSeries-GG-2026):
+
 ![SteelSeries FAQ: "Why is SteelSeries focusing GG updates on Windows?"](docs/screenshots/steelseries-faq.jpg)
 
-This seems like a load of malarkey. Claude was able to create what you see here, whith guidance (and admittedly little real-hardware testing) in 3 hours.
+This seems like a load of malarkey. Claude was able to create what you see here, with guidance (and admittedly little real-hardware testing) in 3 hours.
 
 ## Supported devices
 
