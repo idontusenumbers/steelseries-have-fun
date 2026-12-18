@@ -204,6 +204,10 @@ app has recorded per mouse).
 
 ## Credits and acknowledgements
 
+Updates use [Sparkle](https://sparkle-project.org) (MIT licence). Each release's `appcast.xml`
+is signed with an EdDSA key kept only as the `SPARKLE_ED_PRIVATE_KEY` repository secret.
+
+
 This app would not exist without **[rivalcfg](https://github.com/flozz/rivalcfg)** by
 **Fabien Loison ([flozz](https://github.com/flozz))** and its contributors, a command-line tool
 and Python library for configuring SteelSeries mice on Linux, macOS and Windows.
