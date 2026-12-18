@@ -115,7 +115,32 @@ struct DeviceDetailView: View {
                         Button(preset.name) { model.load(preset, into: device) }
                     }
                     Divider()
-                    Menu("Save To") {
+                    Button("Save Current Settings as Preset…") {
+                        presetName = ""
+                        namingPreset = true
+                    }
+                    if !presets.isEmpty {
+                        Menu("Delete Preset") {
+                            ForEach(presets) { preset in
+                                Button(preset.name, role: .destructive) { model.deletePreset(preset) }
+                            }
+                        }
+                    }
+                }
+                .help("Load a preset into the editor (then press Apply), or save the current settings as one. To send what's on screen to several mice, use Save To.")
+                Button("Measure CPI", systemImage: "ruler") { openWindow(id: "measure", value: device.id) }
+                    .help("Measure the mouse's real CPI with a ruler (read-only)")
+                Button("Reset to Defaults") { model.resetToDefaults(device) }
+                Button("Apply") { send(.apply) }
+                    .help("Send these settings to the mouse")
+                if device.profile.saveCommand != nil {
+                    Button("Save to Mouse") { send(.save) }
+                        // Saving stores what the mouse is running, so unapplied edits would be lost.
+                        .disabled(!model.canSave(device))
+                        .help(model.canSave(device)
+                              ? "Store the applied settings in the mouse's onboard memory"
+                              : "Apply your changes first")
+                    Menu("Save To", systemImage: "square.and.arrow.down.on.square") {
                         ForEach(sameModelMice) { mouse in
                             Button(mouse.id == device.id
                                    ? "\(mouse.displayName) (this mouse) · \(mouse.locationDescription)"
@@ -133,32 +158,7 @@ struct DeviceDetailView: View {
                             Text("\(others) other mouse model\(others == 1 ? "" : "s") can't take these settings")
                         }
                     }
-                    .help("Apply the settings shown here to these mice and save them to each mouse's memory")
-                    Button("Save Current Settings as Preset…") {
-                        presetName = ""
-                        namingPreset = true
-                    }
-                    if !presets.isEmpty {
-                        Menu("Delete Preset") {
-                            ForEach(presets) { preset in
-                                Button(preset.name, role: .destructive) { model.deletePreset(preset) }
-                            }
-                        }
-                    }
-                }
-                .help("Load a preset into the editor (then press Apply), or save the current settings as one")
-                Button("Measure CPI", systemImage: "ruler") { openWindow(id: "measure", value: device.id) }
-                    .help("Measure the mouse's real CPI with a ruler (read-only)")
-                Button("Reset to Defaults") { model.resetToDefaults(device) }
-                Button("Apply") { send(.apply) }
-                    .help("Send these settings to the mouse")
-                if device.profile.saveCommand != nil {
-                    Button("Save to Mouse") { send(.save) }
-                        // Saving stores what the mouse is running, so unapplied edits would be lost.
-                        .disabled(!model.canSave(device))
-                        .help(model.canSave(device)
-                              ? "Store the applied settings in the mouse's onboard memory"
-                              : "Apply your changes first")
+                    .help("Apply the settings on screen to these mice and save them to each one's memory. No preset needed.")
                 }
             }
         }
