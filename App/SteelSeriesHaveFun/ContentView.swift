@@ -103,8 +103,13 @@ struct DeviceRow: View {
 
     var body: some View {
         HStack {
-            Image(systemName: "computermouse.fill")
-                .symbolEffect(.bounce, value: isActive)
+            // Jiggles only while reports are arriving and stops as soon as they do: the angle is
+            // computed per frame, so there's no fixed-length animation to finish or queue up.
+            TimelineView(.animation(paused: !isActive)) { context in
+                let t = context.date.timeIntervalSinceReferenceDate
+                Image(systemName: "computermouse.fill")
+                    .rotationEffect(.degrees(isActive ? sin(t * 45) * 12 : 0))
+            }
             VStack(alignment: .leading) {
                 Text(label)
                 if let serial = device.serialNumber {

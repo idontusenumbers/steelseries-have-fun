@@ -133,7 +133,7 @@ final class AppModel {
             activeDevices.insert(id)
             activityClears[id]?.cancel()
             activityClears[id] = Task { [weak self] in
-                try? await Task.sleep(for: .milliseconds(350))
+                try? await Task.sleep(for: .milliseconds(150))
                 guard !Task.isCancelled else { return }
                 self?.activeDevices.remove(id)
             }

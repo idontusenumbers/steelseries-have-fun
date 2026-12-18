@@ -13,7 +13,7 @@ public final class ActivityMonitor {
 
     private var manager: IOHIDManager?
     private var lastReport: [Int: ContinuousClock.Instant] = [:]
-    private let interval: Duration = .milliseconds(150)
+    private let interval: Duration = .milliseconds(50)
 
     public init() {}
 
