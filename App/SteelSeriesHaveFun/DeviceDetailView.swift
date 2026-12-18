@@ -52,7 +52,7 @@ struct DeviceDetailView: View {
                 LabeledContent("USB location", value: device.locationDescription)
                 if device.storageKey == nil {
                     Label {
-                        Text("This mouse has no serial number, so the app can't tell it apart from another \(device.profile.name) and doesn't remember its settings after it's unplugged or the app quits. Mice can't report their settings, so the values shown may not match the mouse until you press Apply.")
+                        Text("This mouse has no serial number, so the app forgets its settings when it's unplugged or the app quits. Mice can't report their settings, so the values shown may not match the mouse until you press Apply.")
                     } icon: {
                         Image(systemName: "info.circle").foregroundStyle(.secondary)
                     }
