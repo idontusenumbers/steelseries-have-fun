@@ -11,9 +11,32 @@ struct SettingsStoreTests {
     }
 
     private func record(_ key: String, serial: String? = nil, profile: String = "rival3",
-                        applied: TimeInterval = 0) -> SavedMouse {
+                        applied: TimeInterval = 0, port: Int? = nil) -> SavedMouse {
         SavedMouse(key: key, name: "SteelSeries Rival 3", profileKey: profile, serialNumber: serial,
-                   lastApplied: Date(timeIntervalSince1970: applied))
+                   lastApplied: Date(timeIntervalSince1970: applied), lastLocationID: port)
+    }
+
+    @Test func lastPortPicksBetweenIdenticalMice() {
+        let records = [record("mouse-a", port: 0x100), record("mouse-b", port: 0x200)]
+        #expect(MouseMatcher.match(device(location: 0x200), records: records, inUse: [],
+                                   unmatchedSameModel: 2) == .record("mouse-b"))
+        // On a port neither was last on: ask.
+        #expect(MouseMatcher.match(device(location: 0x300), records: records, inUse: [],
+                                   unmatchedSameModel: 2) == .ask(["mouse-a", "mouse-b"]))
+        // The other mouse took its record: the one left is this one.
+        #expect(MouseMatcher.match(device(location: 0x300), records: records, inUse: ["mouse-a"],
+                                   unmatchedSameModel: 1) == .record("mouse-b"))
+    }
+
+    @Test func storeKeepsLastPort() throws {
+        let defaults = try #require(UserDefaults(suiteName: "sshf-test-\(UUID().uuidString)"))
+        let store = SettingsStore(defaults: defaults)
+        store.save(.initial(for: .rival3), key: "mouse-a", for: device(location: 0x100))
+        #expect(store.savedMice().first?.lastLocationID == 0x100)
+        store.setNickname("Daily", key: "mouse-a")
+        store.setLocation(0x200, key: "mouse-a")
+        #expect(store.savedMice().first?.lastLocationID == 0x200)
+        #expect(store.savedMice().first?.nickname == "Daily")
     }
 
     @Test func storesNamesAndForgets() throws {
@@ -40,35 +63,35 @@ struct SettingsStoreTests {
     @Test func singleMouseFollowsToAnyPort() {
         let records = [record("mouse-a")]
         #expect(MouseMatcher.match(device(location: 0x0110_0000), records: records, inUse: [],
-                                   sameModelConnected: 1) == .record("mouse-a"))
+                                   unmatchedSameModel: 1) == .record("mouse-a"))
     }
 
     @Test func asksWhenAmbiguous() {
         // Two remembered, one plugged in: ask, most recently applied first.
         let records = [record("mouse-a", applied: 1), record("mouse-b", applied: 2)]
         #expect(MouseMatcher.match(device(location: 1), records: records, inUse: [],
-                                   sameModelConnected: 1) == .ask(["mouse-b", "mouse-a"]))
+                                   unmatchedSameModel: 1) == .ask(["mouse-b", "mouse-a"]))
         // One remembered, two identical plugged in: ask.
         #expect(MouseMatcher.match(device(location: 1), records: [record("mouse-a")], inUse: [],
-                                   sameModelConnected: 2) == .ask(["mouse-a"]))
+                                   unmatchedSameModel: 2) == .ask(["mouse-a"]))
         // Records already taken by another connected mouse aren't offered.
         #expect(MouseMatcher.match(device(location: 1), records: records, inUse: ["mouse-b"],
-                                   sameModelConnected: 2) == .ask(["mouse-a"]))
+                                   unmatchedSameModel: 2) == .ask(["mouse-a"]))
     }
 
     @Test func newWhenNothingFits() {
         let records = [record("mouse-a", profile: "rival100"), record("serial-X", serial: "X")]
         #expect(MouseMatcher.match(device(location: 1), records: records, inUse: [],
-                                   sameModelConnected: 1) == .new)
+                                   unmatchedSameModel: 1) == .new)
         #expect(MouseMatcher.match(device(location: 1), records: [record("mouse-a")], inUse: ["mouse-a"],
-                                   sameModelConnected: 2) == .new)
+                                   unmatchedSameModel: 2) == .new)
     }
 
     @Test func serialMiceUseTheirOwnRecord() {
         let records = [record("mouse-a"), record("serial-ABC", serial: "ABC")]
         #expect(MouseMatcher.match(device(location: 5, serial: "ABC"), records: records, inUse: [],
-                                   sameModelConnected: 0) == .record("serial-ABC"))
+                                   unmatchedSameModel: 0) == .record("serial-ABC"))
         #expect(MouseMatcher.match(device(location: 5, serial: "XYZ"), records: records, inUse: [],
-                                   sameModelConnected: 0) == .new)
+                                   unmatchedSameModel: 0) == .new)
     }
 }

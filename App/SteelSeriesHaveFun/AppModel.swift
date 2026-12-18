@@ -86,12 +86,18 @@ final class AppModel {
             applied[id] = nil
         }
         savedMice = store.savedMice()
-        for device in newDevices where settings[device.id] == nil {
-            // Mice can't report their settings. The starting values are the best guess of what's
-            // on the mouse, so they count as applied: the orange dot only appears after an edit.
-            let sameModel = newDevices.filter { $0.serialNumber == nil && $0.profile.key == device.profile.key }.count
+        // Mice can't report their settings. The starting values are the best guess of what's on
+        // the mouse, so they count as applied: the orange dot only appears after an edit.
+        // Mice back on their last port are matched first, so the rest choose among what's left.
+        let fresh = newDevices.filter { settings[$0.id] == nil }
+        let onKnownPort = Set(savedMice.compactMap(\.lastLocationID))
+        for device in fresh.sorted(by: { onKnownPort.contains($0.locationID) && !onKnownPort.contains($1.locationID) }) {
+            let unmatched = newDevices.filter {
+                $0.serialNumber == nil && $0.profile.key == device.profile.key && recordKeys[$0.id] == nil
+                    && (settings[$0.id] == nil || pendingIdentity[$0.id] != nil || neverApplied.contains($0.id))
+            }.count
             switch MouseMatcher.match(device, records: savedMice, inUse: Set(recordKeys.values),
-                                      sameModelConnected: sameModel) {
+                                      unmatchedSameModel: unmatched) {
             case .record(let key):
                 use(key, for: device)
             case .ask(let keys):
@@ -108,6 +114,7 @@ final class AppModel {
 
     private func use(_ key: String, for device: MouseDevice) {
         let values = store.load(key: key) ?? .initial(for: device.profile)
+        store.setLocation(device.locationID, key: key)
         recordKeys[device.id] = key
         settings[device.id] = values
         applied[device.id] = values
@@ -126,6 +133,7 @@ final class AppModel {
     func identify(_ device: MouseDevice, as key: String?) {
         if let key {
             use(key, for: device)
+            savedMice = store.savedMice()
             // Another connected mouse that was waiting on the same record can't be this one.
             for (id, keys) in pendingIdentity where keys.contains(key) {
                 let rest = keys.filter { $0 != key }
@@ -134,6 +142,22 @@ final class AppModel {
         } else {
             pendingIdentity[device.id] = nil
         }
+    }
+
+    /// Other remembered mice this one could be (for "Not this mouse?").
+    func alternatives(for device: MouseDevice) -> [String] {
+        guard device.serialNumber == nil else { return [] }
+        let others = Set(recordKeys.filter { $0.key != device.id }.values)
+        return savedMice.filter {
+            $0.serialNumber == nil && $0.profileKey == device.profile.key && !others.contains($0.key)
+                && $0.key != recordKeys[device.id]
+        }.map(\.key)
+    }
+
+    /// Reopens "Which mouse is this?" for a mouse that was matched automatically.
+    func reconsider(_ device: MouseDevice) {
+        guard let current = recordKeys[device.id] else { return }
+        pendingIdentity[device.id] = [current] + alternatives(for: device)
     }
 
     /// Names a connected mouse, remembering it (with its applied settings) if it wasn't yet.
@@ -146,6 +170,7 @@ final class AppModel {
         pendingIdentity[device.id] = nil
         neverApplied.remove(device.id)
         store.setNickname(name, key: key)
+        store.setLocation(device.locationID, key: key)
         savedMice = store.savedMice()
     }
 

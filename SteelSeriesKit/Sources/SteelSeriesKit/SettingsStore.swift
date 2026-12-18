@@ -6,8 +6,8 @@ import Foundation
 /// - A mouse with a serial number has one record, keyed by the serial ("serial-<serial>").
 /// - Mice without one (like the Rival 3) can't be told apart between connections, so their
 ///   records are per model ("mouse-<uuid>", tagged with the model) and optionally named by the
-///   user. `MouseMatcher` decides which record a newly connected mouse uses. The USB port and
-///   product ID are never used as keys.
+///   user. Each record also notes the USB port the mouse was last on, as a hint: `MouseMatcher`
+///   uses it to pick between identical mice. The port and product ID are never used as keys.
 public struct SettingsStore: @unchecked Sendable {
     private let defaults: UserDefaults
     private let prefix = "settings.v3."
@@ -35,16 +35,21 @@ public struct SettingsStore: @unchecked Sendable {
         let existing = info(key: key)
         write(SavedMouse(key: key, name: device.displayName, nickname: existing?.nickname,
                          profileKey: device.profile.key, serialNumber: device.serialNumber,
-                         lastApplied: Date()))
+                         lastApplied: Date(), lastLocationID: device.locationID))
+    }
+
+    /// Notes the port a remembered mouse is on now.
+    public func setLocation(_ locationID: Int, key: String) {
+        guard let current = info(key: key), current.lastLocationID != locationID else { return }
+        write(current.with(nickname: current.nickname, lastLocationID: locationID))
     }
 
     /// Names (or, with nil, unnames) a remembered mouse.
     public func setNickname(_ nickname: String?, key: String) {
         guard let current = info(key: key) else { return }
         let trimmed = nickname?.trimmingCharacters(in: .whitespacesAndNewlines)
-        write(SavedMouse(key: key, name: current.name, nickname: trimmed?.isEmpty == false ? trimmed : nil,
-                         profileKey: current.profileKey, serialNumber: current.serialNumber,
-                         lastApplied: current.lastApplied))
+        write(current.with(nickname: trimmed?.isEmpty == false ? trimmed : nil,
+                           lastLocationID: current.lastLocationID))
     }
 
     /// Every remembered mouse, plugged in or not.
@@ -84,17 +89,25 @@ public struct SavedMouse: Codable, Hashable, Identifiable, Sendable {
     public let profileKey: String
     public let serialNumber: String?
     public let lastApplied: Date?
+    /// USB port it was last on: a hint for telling identical mice apart, never a key.
+    public let lastLocationID: Int?
 
     public var label: String { nickname ?? name }
 
     public init(key: String, name: String, nickname: String? = nil, profileKey: String,
-                serialNumber: String?, lastApplied: Date? = nil) {
+                serialNumber: String?, lastApplied: Date? = nil, lastLocationID: Int? = nil) {
         self.key = key
         self.name = name
         self.nickname = nickname
         self.profileKey = profileKey
         self.serialNumber = serialNumber
         self.lastApplied = lastApplied
+        self.lastLocationID = lastLocationID
+    }
+
+    func with(nickname: String?, lastLocationID: Int?) -> SavedMouse {
+        SavedMouse(key: key, name: name, nickname: nickname, profileKey: profileKey,
+                   serialNumber: serialNumber, lastApplied: lastApplied, lastLocationID: lastLocationID)
     }
 
     /// Key for a new record of a mouse without a serial number.
@@ -115,9 +128,10 @@ public enum MouseMatcher {
     /// - Parameters:
     ///   - records: every remembered mouse.
     ///   - inUse: record keys already matched to other connected mice.
-    ///   - sameModelConnected: connected mice of this model without a serial number, this one included.
+    ///   - unmatchedSameModel: connected mice of this model without a serial number that aren't
+    ///     matched to a record yet, this one included.
     public static func match(_ device: MouseDevice, records: [SavedMouse], inUse: Set<String>,
-                             sameModelConnected: Int) -> Result {
+                             unmatchedSameModel: Int) -> Result {
         if let key = device.storageKey {
             return records.contains { $0.key == key } ? .record(key) : .new
         }
@@ -125,8 +139,11 @@ public enum MouseMatcher {
             .filter { $0.serialNumber == nil && $0.profileKey == device.profile.key && !inUse.contains($0.key) }
             .sorted { ($0.lastApplied ?? .distantPast) > ($1.lastApplied ?? .distantPast) }
         if candidates.isEmpty { return .new }
+        // Back on the port it was last on: most likely the same mouse.
+        let samePort = candidates.filter { $0.lastLocationID == device.locationID }
+        if samePort.count == 1 { return .record(samePort[0].key) }
         // One remembered mouse of this model and only one plugged in: it's that one, on any port.
-        if candidates.count == 1 && sameModelConnected == 1 { return .record(candidates[0].key) }
+        if candidates.count == 1 && unmatchedSameModel == 1 { return .record(candidates[0].key) }
         return .ask(candidates.map(\.key))
     }
 }

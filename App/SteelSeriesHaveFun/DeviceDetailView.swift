@@ -53,6 +53,15 @@ struct DeviceDetailView: View {
                 LabeledContent("USB location", value: device.locationDescription)
                 if let keys = model.pendingIdentity[device.id] {
                     IdentityPrompt(device: device, keys: keys)
+                } else if let record = model.record(for: device), device.serialNumber == nil,
+                          !model.alternatives(for: device).isEmpty {
+                    HStack {
+                        Text("Recognized as \(record.label).")
+                            .foregroundStyle(.secondary)
+                        Button("Not This Mouse?") { model.reconsider(device) }
+                            .buttonStyle(.link)
+                    }
+                    .font(.callout)
                 } else if model.neverApplied.contains(device.id) {
                     Label {
                         Text("Not set by this app yet. Mice can't report their settings, so the values shown may not match the mouse. Press Apply to be sure.")
