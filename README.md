@@ -90,9 +90,9 @@ scripts/import-rivalcfg.py /path/to/rivalcfg
   while you move or click it. This only reads the mouse.
 - **Measure CPI** (ruler button): slide the mouse a known distance along a ruler to measure its real CPI.
   It only reads the mouse. It needs **Input Monitoring** permission
-  (System Settings › Privacy & Security › Input Monitoring). The app is signed ad hoc, so macOS
-  ties that permission to one build: grant it to the copy in /Applications, and remove and
-  re-grant the entry after reinstalling.
+  (System Settings › Privacy & Security › Input Monitoring). Grant it to the copy in /Applications.
+  If the app was signed ad hoc (no certificate), macOS ties the permission to that one build, so
+  remove and re-grant the entry after each reinstall.
 - **View › Dry Run** (off by default) logs the bytes instead of sending them. **View › Show Output Log** (⌥⌘L)
   shows those bytes.
 
@@ -102,8 +102,11 @@ scripts/import-rivalcfg.py /path/to/rivalcfg
 scripts/build-release.sh
 ```
 
-This builds the Release app and installs it as `/Applications/SteelSeries Have Fun.app`. It uses
-your Developer ID or Apple Development certificate if you have one, otherwise it signs ad hoc.
+This builds the Release app and installs it as `/Applications/SteelSeries Have Fun.app`.
+It signs with your Apple Development (or Developer ID) certificate if you have one, and takes the
+team from Xcode's signed-in account (or `$SSHF_TEAM`), so no team ID is stored in the repo.
+A free Apple ID is enough: Xcode › Settings › Accounts, sign in, then Manage Certificates › + ›
+Apple Development. Without a certificate it signs ad hoc.
 
 ## SteelSeries GG
 
