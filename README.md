@@ -78,6 +78,13 @@ Device profiles are generated from rivalcfg's sources:
 scripts/import-rivalcfg.py /path/to/rivalcfg
 ```
 
+### Tested by others
+
+Untested models show a **This Mouse Works…** button. It opens a pre-filled GitHub issue (model,
+product ID, firmware, app and macOS versions only); submitting it makes a workflow open a pull
+request adding the model to `tested-models.json`. Once merged and released, the app stops warning
+about that model.
+
 ## Using it
 
 - **Apply** sends every setting shown to the selected mouse.

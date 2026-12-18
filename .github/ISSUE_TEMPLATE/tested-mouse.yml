@@ -1,0 +1,50 @@
+name: This mouse works
+description: Report that an untested model works with the app, so it can be marked as tested.
+title: "Works: "
+labels: ["tested-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! The app filled in these fields. A pull request marking the model as tested is opened automatically and reviewed before it ships.
+  - type: input
+    id: profile
+    attributes:
+      label: Profile
+      description: rivalcfg profile key (filled in by the app)
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model
+  - type: input
+    id: product-id
+    attributes:
+      label: Product ID
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware
+  - type: input
+    id: app-version
+    attributes:
+      label: App version
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+  - type: checkboxes
+    id: worked
+    attributes:
+      label: What worked
+      options:
+        - label: Sensitivity (CPI)
+        - label: Polling rate
+        - label: Lighting
+        - label: Save to Mouse (settings kept after unplugging)
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything that didn't work, or other comments (optional)

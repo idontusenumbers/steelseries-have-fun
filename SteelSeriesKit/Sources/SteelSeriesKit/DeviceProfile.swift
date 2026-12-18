@@ -14,7 +14,14 @@ public struct DeviceProfile: Sendable, Hashable, Identifiable {
     public var id: String { key }
 
     /// Only these profiles have been tried on real hardware with this app.
-    public static let testedKeys: Set<String> = ["rival3"]
+    /// Models confirmed working on real hardware (Resources/tested-models.json: profile key → note).
+    /// Reports from users ("This Mouse Works") are added there by pull request.
+    public static let testedKeys: Set<String> = {
+        guard let url = Bundle.module.url(forResource: "tested-models", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let notes = try? JSONDecoder().decode([String: String].self, from: data) else { return ["rival3"] }
+        return Set(notes.keys)
+    }()
     public var isTested: Bool { Self.testedKeys.contains(key) }
 
     public struct Model: Sendable, Hashable {
