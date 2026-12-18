@@ -1,4 +1,4 @@
-# Steel Series Have Fun
+# SteelSeries Have Fun
 
 *GG, HF.* A small native macOS app (Swift 6, SwiftUI, macOS 15+) that replaces the mouse-settings
 part of SteelSeries GG: CPI stages, polling rate and lighting, saved to the mouse's onboard memory.
@@ -46,7 +46,7 @@ To add a device, add a `MouseModel` to `MouseModel.catalog` in
 scripts/build-release.sh
 ```
 
-This builds the Release app and installs it as `/Applications/Steel Series Have Fun.app`. It uses
+This builds the Release app and installs it as `/Applications/SteelSeries Have Fun.app`. It uses
 your Developer ID or Apple Development certificate if you have one, otherwise it signs ad hoc.
 
 ## SteelSeries GG
@@ -84,7 +84,7 @@ xcodebuild -project SteelSeriesHaveFun.xcodeproj -scheme SteelSeriesHaveFun -der
 cd SteelSeriesKit && swift test
 ```
 
-The app lands in `build/DerivedData/Build/Products/Debug/Steel Series Have Fun.app`.
+The app lands in `build/DerivedData/Build/Products/Debug/SteelSeries Have Fun.app`.
 
 ## Command-line tool
 

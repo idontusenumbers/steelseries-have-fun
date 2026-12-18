@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Builds a Release "Steel Series Have Fun.app" and installs it in /Applications.
+# Builds a Release "SteelSeries Have Fun.app" and installs it in /Applications.
 #
 # Signing: uses the first "Developer ID Application" or "Apple Development" identity in the
 # keychain if there is one, otherwise ad-hoc. With ad-hoc signing, macOS ties the Input
@@ -8,7 +8,7 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-APP_NAME="Steel Series Have Fun.app"
+APP_NAME="SteelSeries Have Fun.app"
 DERIVED="build/ReleaseDerivedData"
 DEST="/Applications/$APP_NAME"
 
@@ -24,10 +24,18 @@ xcodebuild -project SteelSeriesHaveFun.xcodeproj -scheme SteelSeriesHaveFun \
 BUILT="$DERIVED/Build/Products/Release/$APP_NAME"
 codesign --verify --deep --strict "$BUILT"
 
-if pgrep -x "Steel Series Have Fun" >/dev/null; then
+if pgrep -x "SteelSeries Have Fun" >/dev/null; then
   echo "==> Quitting the running app"
-  osascript -e 'quit app "Steel Series Have Fun"' || true
+  osascript -e 'quit app "SteelSeries Have Fun"' || true
   sleep 1
+fi
+
+# The app used to be called "Steel Series Have Fun"; move that old copy to the Trash.
+OLD="/Applications/Steel Series Have Fun.app"
+if [[ -d "$OLD" ]]; then
+  pkill -x "Steel Series Have Fun" || true
+  echo "==> Moving the old $OLD to the Trash"
+  osascript -e "tell application \"Finder\" to delete POSIX file \"$OLD\"" >/dev/null
 fi
 
 echo "==> Installing to $DEST"

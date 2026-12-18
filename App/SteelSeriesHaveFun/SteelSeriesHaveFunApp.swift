@@ -7,7 +7,7 @@ struct SteelSeriesHaveFunApp: App {
 
     var body: some Scene {
         @Bindable var model = model
-        Window("Steel Series Have Fun", id: "main") {
+        Window("SteelSeries Have Fun", id: "main") {
             ContentView()
                 .environment(model)
                 .frame(minWidth: 820, minHeight: 600)

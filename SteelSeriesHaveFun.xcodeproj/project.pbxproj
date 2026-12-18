@@ -11,7 +11,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		A1000000000000000000F001 /* Steel Series Have Fun.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Steel Series Have Fun.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1000000000000000000F001 /* SteelSeries Have Fun.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "SteelSeries Have Fun.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -45,7 +45,7 @@
 		A10000000000000000006001 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A1000000000000000000F001 /* Steel Series Have Fun.app */,
+				A1000000000000000000F001 /* SteelSeries Have Fun.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -73,7 +73,7 @@
 				A1000000000000000000D001 /* SteelSeriesKit */,
 			);
 			productName = SteelSeriesHaveFun;
-			productReference = A1000000000000000000F001 /* Steel Series Have Fun.app */;
+			productReference = A1000000000000000000F001 /* SteelSeries Have Fun.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -185,7 +185,7 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Steel Series Have Fun";
+				INFOPLIST_KEY_CFBundleDisplayName = "SteelSeries Have Fun";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -194,7 +194,7 @@
 				);
 				MARKETING_VERSION = 0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = net.idontusenumbers.SteelSeriesHaveFun;
-				PRODUCT_NAME = "Steel Series Have Fun";
+				PRODUCT_NAME = "SteelSeries Have Fun";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 6.0;
 			};
@@ -210,7 +210,7 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Steel Series Have Fun";
+				INFOPLIST_KEY_CFBundleDisplayName = "SteelSeries Have Fun";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -219,7 +219,7 @@
 				);
 				MARKETING_VERSION = 0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = net.idontusenumbers.SteelSeriesHaveFun;
-				PRODUCT_NAME = "Steel Series Have Fun";
+				PRODUCT_NAME = "SteelSeries Have Fun";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 6.0;
 			};
