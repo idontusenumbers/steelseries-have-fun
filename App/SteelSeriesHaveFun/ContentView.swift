@@ -13,6 +13,8 @@ struct ContentView: View {
                     DeviceRow(device: device, hasChanges: model.hasUnappliedChanges(device),
                               isActive: model.activeDevices.contains(device.id),
                               isSelected: model.selection == device.id)
+                        // The row fills the whole cell so its flash has the selection's exact shape.
+                        .listRowInsets(EdgeInsets())
                         .tag(device.id)
                 }
                 .navigationSplitViewColumnWidth(min: 200, ideal: 240)
@@ -79,6 +81,9 @@ struct DeviceRow: View {
     let isSelected: Bool
     @Environment(\.appearsActive) private var windowFocused
 
+    /// `-debugFlashAllRows YES` keeps every row highlighted, for checking the look.
+    private var showsActivity: Bool { isActive || UserDefaults.standard.bool(forKey: "debugFlashAllRows") }
+
     private var highlight: Color {
         guard isSelected else { return .accentColor }
         return windowFocused ? .white : Color(white: 0.2)
@@ -106,12 +111,16 @@ struct DeviceRow: View {
                     .help("Changes not applied yet")
             }
         }
-        .padding(.vertical, 2)
+        .padding(.horizontal, 8)
+        .padding(.vertical, 4)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .background {
-            RoundedRectangle(cornerRadius: 6)
-                .fill(highlight.opacity(isActive ? (isSelected ? 0.45 : 0.35) : 0))
-                .padding(.horizontal, -6)
-                .animation(isActive ? .easeOut(duration: 0.08) : .easeIn(duration: 0.4), value: isActive)
+            // Same shape as the sidebar's selection highlight.
+            RoundedRectangle(cornerRadius: 5, style: .continuous)
+                .fill(highlight.opacity(showsActivity ? (isSelected ? 0.45 : 0.35) : 0))
+                // The selection is drawn 5 pt wider than the cell on each side.
+                .padding(.horizontal, -5)
+                .animation(showsActivity ? .easeOut(duration: 0.08) : .easeIn(duration: 0.4), value: showsActivity)
         }
         .help(isActive ? "This mouse is moving" : "")
     }
