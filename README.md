@@ -246,3 +246,7 @@ Many thanks to its authors.
 
 Have Fun is not affiliated with or endorsed by SteelSeries. SteelSeries, Rival,
 Aerox, Prime, Sensei, Kana and Kinzu are trademarks of their owners.
+
+## License
+
+MIT. See [LICENSE](LICENSE). Device definitions are derived from rivalcfg (WTFPL), and Sparkle is MIT.
